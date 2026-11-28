@@ -14,13 +14,13 @@ CAT_ORDER = ['rika', 'shakai', 'kokugo', 'sansu']
 
 # 四科演習（11/30）向け：11月の「過去問演習」から各教科5問（subject_id, 単元内の番号0始まり）
 CAT_ORDER = ['rika', 'shakai', 'sansu']
-PICK = {
-    'rika': [('tane1_kakomon', 3), ('tane1_kakomon', 4), ('tane2_kakomon', 0),
-             ('jouken1_kakomon', 0), ('jouken2_kakomon', 4)],
-    'shakai': [('nougyou5_kakomon', 2), ('nougyou6_kakomon', 3), ('ringyo_kakomon', 2),
-               ('suisan_kakomon', 0), ('suisan_kakomon', 3)],
-    'sansu': [('suiri10_kakomon', 1), ('tkk11_kakomon', 3), ('tkk11_kakomon', 6),
-              ('en11a_kakomon', 0), ('en11b_kakomon', 1)],
+PICK = {  # 範囲：算 円とおうぎ形1・2／理 発芽や成長の条件1・2／社 林業・水産業
+    'rika': [('jouken1_kakomon', 0), ('jouken1_kakomon', 1), ('jouken1_kakomon', 2),
+             ('jouken2_kakomon', 0), ('jouken2_kakomon', 4)],
+    'shakai': [('ringyo_kakomon', 0), ('ringyo_kakomon', 2),
+               ('suisan_kakomon', 0), ('suisan_kakomon', 1), ('suisan_kakomon', 3)],
+    'sansu': [('en11a_kakomon', 0), ('en11a_kakomon', 2), ('en11a_kakomon', 4),
+              ('en11b_kakomon', 1), ('en11b_kakomon', 3)],
 }
 
 by_subject = {}
