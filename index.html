@@ -3185,6 +3185,27 @@ const GOUHAN_SCOPE = {
 };
 const GOUHAN_COUNT = { rika: 10, shakai: 10 };
 
+// ============================================================
+// 合格判定模試 第2回（12/5）の出題範囲（https://www.ena.co.jp/s4gouhan/）
+//   12月の画面の タイルから、前の月の 単元も まとめて とける。きろくは 12月の ぶんとして つける
+//   missing＝範囲表に あるのに アプリに まだ 単元が ないもの
+// ============================================================
+const GOUHAN2_MONTH = '202612';
+const GOUHAN2 = [
+  { cat: 'sansu',
+    keys: ['shosu_calc','shosu_kake','bunsu_calc','shobun9','yakusu9','baisu9','chokuho10','wariai10','suiri10','tkk11','en11a','en11b'],
+    missing: ['差集め算','方陣算','場合の数','角柱と円柱'] },
+  { cat: 'kokugo',
+    keys: ['kanji9','goi8','kanyou8','wago11','meishi9','doushi9','keiyoushi10','fukushi10','bunkei11'],
+    missing: ['読解問題','主語・述語・修飾語（文の要素）','文節と文節の関係','接続語'] },
+  { cat: 'rika',
+    keys: ['medaka','nagareru1','chisou','chisou2','chisou3','denryu','denryu2','denryu3','natsu','natsu2','tsuki1','tsuki2','tsukimie','tsukimie2','hoshi10','hoshi10b','tane1','tane2','jouken1','jouken2'],
+    missing: [] },
+  { cat: 'shakai',
+    keys: ['tohoku_hokkaido','chubu','kanto','kinki','chugoku','shikoku','kyushu','nougyou1','nougyou2','nougyou3','nougyou4','nougyou5','nougyou6','ringyo','suisan','kogyo1','kogyo2'],
+    missing: [] },
+];
+
 // 8月 国語「和語・漢語・慣用句・ことわざ」練習問題で使いまわす選択肢
 const WAGO_IMI_OPTS = ['腹立たしいこと。','考えが足りないさま。','上品で心をひかれるさま。','親しくないさま。','自分に悪い点があって、気がとがめること。','幼子や弱者のふるまいが健気なさま。','ゆっくりなさま。','あわただしいさま。','おぼつかないさま。','がまんできないさま。','はがゆいさま。','ぴったりなさま。','あっけないさま。'];
 const KANYOU_OPTS = ['高嶺の花','虫の息','虎の子','道草を食う','青菜に塩','鶴の一声','馬が合う','猫の額','雀の涙','鼻を折る','口が軽い','耳が痛い','目に余る','あごを出す','骨を折る','肩を持つ','腹を割る','手に余る','足が出る','歯が立たない'];
@@ -24061,6 +24082,24 @@ function monthQuestions() {
   return QUESTIONS.filter(q => q.month === state.selectedMonth);
 }
 
+// 合格判定模試 第2回の 範囲の 問題（ぜんぶの月から）
+let _gouhan2Pool = null;
+function gouhan2Pool() {
+  if (!_gouhan2Pool) _gouhan2Pool = gouhanPool(GOUHAN2.flatMap(g => g.keys));
+  return _gouhan2Pool;
+}
+// 単元の 画面で つかう 問題。合格判定模試の 中だけ 範囲の 問題に する
+function unitPool() {
+  return state.currentCategory === 'gouhan2' ? gouhan2Pool() : monthQuestions();
+}
+// 12月の 苦手・超苦手・完璧：模試の 中で ついた ぶんも 12月の ホームから 復習できる
+function reviewPool() {
+  const qs = monthQuestions();
+  if (state.selectedSchool !== 'ena' || state.selectedMonth !== GOUHAN2_MONTH) return qs;
+  const have = new Set(qs.map(q => q.id));
+  return qs.concat(gouhan2Pool().filter(q => !have.has(q.id)));
+}
+
 // ============================================================
 // 月選択画面
 // ============================================================
@@ -24379,7 +24418,7 @@ function startQuiz(subject) {
     const answered = r.current;
     const total = r.queueIds.length;
     if (confirm(`前回の途中から再開しますか？\n（${answered}問目 / 全${total}問）\n\n「キャンセル」で最初からスタート`)) {
-      const allQs = monthQuestions();
+      const allQs = unitPool();
       const qMap = Object.fromEntries(allQs.map(q => [q.id, q]));
       state.mode = r.mode;
       state.currentSubject = r.subject;
@@ -24395,7 +24434,7 @@ function startQuiz(subject) {
     }
     localStorage.removeItem(resumeKey);
   }
-  const qs = monthQuestions();
+  const qs = unitPool();
   const mastered = loadMasteredSet();
   state.mode = subject === 'all' ? 'all' : 'subject';
   state.currentSubject = subject;
@@ -24455,6 +24494,14 @@ function renderCategoryTiles() {
     tile.onclick = () => showCategoryTopics(catKey);
     tileGrid.appendChild(tile);
   });
+  if (state.selectedSchool === 'ena' && state.selectedMonth === GOUHAN2_MONTH) {
+    const tile = document.createElement('button');
+    tile.className = 'cat-tile';
+    tile.style.background = '#be123c';
+    tile.innerHTML = `<div class="cat-tile-icon">🎯</div><div class="cat-tile-label">合格判定模試</div><div class="cat-tile-count">12/5　${gouhan2Pool().length}問</div>`;
+    tile.onclick = () => showCategoryTopics('gouhan2');
+    tileGrid.appendChild(tile);
+  }
   grid.appendChild(tileGrid);
 
   // 教科キャラの育成画面へのボタン（押しまちがえないよう、タイルとは別の段に置く）
@@ -24480,25 +24527,30 @@ function showCategoryTopics(catKey) {
   document.getElementById('quote-banner').style.display = 'none';
   document.getElementById('test-countdown').style.display = 'none';
   document.getElementById('pet-card').style.display = 'none';
-  renderStatsBar(catKey);
-  const cat = CATEGORIES[catKey];
+  const isGouhan = catKey === 'gouhan2';
+  if (isGouhan) document.getElementById('stats-container').innerHTML = '';
+  else renderStatsBar(catKey);
+  const cat = isGouhan ? { label: '合格判定模試（12/5）', icon: '🎯', color: '#be123c' } : CATEGORIES[catKey];
   const grid = document.getElementById('subject-grid');
   grid.innerHTML = '';
   const stats = loadStats();
-  const qs = monthQuestions();
+  const qs = unitPool();
 
   // 戻るヘッダー
   const backRow = document.createElement('div');
   backRow.className = 'cat-back-row';
   backRow.innerHTML = `<button class="cat-back-btn" onclick="renderCategoryTiles()">◀ もどる</button>
     <span class="cat-back-title" style="color:${cat.color}">${cat.icon} ${cat.label}</span>
-    <button class="category-all-btn" onclick="startQuizCategory('${catKey}')">全部やる ▶</button>`;
+    ${isGouhan ? '' : `<button class="category-all-btn" onclick="startQuizCategory('${catKey}')">全部やる ▶</button>`}`;
   grid.appendChild(backRow);
 
-  const section = document.createElement('div');
-  section.className = 'category-section';
-  const topicGrid = document.createElement('div');
-  topicGrid.className = 'category-topics';
+  let section, topicGrid;
+  const newSection = () => {
+    section = document.createElement('div');
+    section.className = 'category-section';
+    topicGrid = document.createElement('div');
+    topicGrid.className = 'category-topics';
+  };
 
   const mastered = loadMasteredSet();
   const wrongSet = loadWrongSet();
@@ -24555,9 +24607,9 @@ function showCategoryTopics(catKey) {
     return nearestTest.covers.includes(key) ? `<span class="topic-test-badge">${nearestTest.name}</span>` : '';
   };
 
-  catTopics.forEach(([topicKey, topic]) => {
+  const renderTopic = ([topicKey, topic]) => {
     if (topic.parent) return;
-    if (topic.month && topic.month !== state.selectedMonth) return;
+    if (!isGouhan && topic.month && topic.month !== state.selectedMonth) return;
     if (topic.isGroup) {
       const children = Object.entries(SUBJECTS).filter(([, v]) => v.parent === topicKey);
       const childKeys = children.map(([k]) => k);
@@ -24668,14 +24720,40 @@ function showCategoryTopics(catKey) {
       }
       topicGrid.appendChild(actionArea);
     }
-  });
+  };
 
-  section.appendChild(topicGrid);
-  grid.appendChild(section);
+  const addSection = () => { section.appendChild(topicGrid); grid.appendChild(section); };
+  if (!isGouhan) { newSection(); catTopics.forEach(renderTopic); addSection(); return; }
+  // 単元が 多いので、上に 教科へ とぶ ボタン
+  const jump = document.createElement('div');
+  jump.style.cssText = 'display:flex;gap:6px;width:100%;max-width:400px;margin-bottom:10px;';
+  grid.appendChild(jump);
+  GOUHAN2.forEach(g => {
+    const c = CATEGORIES[g.cat];
+    newSection();
+    const head = document.createElement('div');
+    head.style.cssText = `background:${c.color};color:#fff;font-weight:800;border-radius:10px;padding:8px 14px;margin:6px 0 10px;`;
+    head.textContent = `${c.icon} ${c.label}`;
+    section.appendChild(head);
+    const jb = document.createElement('button');
+    jb.style.cssText = `flex:1;border:0;border-radius:10px;padding:10px 0;background:${c.color};color:#fff;font-weight:800;font-size:14px;cursor:pointer;`;
+    jb.textContent = `${c.icon} ${c.label}`;
+    const target = section;
+    jb.onclick = () => target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    jump.appendChild(jb);
+    g.keys.forEach(k => { if (SUBJECTS[k]) renderTopic([k, SUBJECTS[k]]); });
+    addSection();
+    if (g.missing.length) {
+      const note = document.createElement('div');
+      note.style.cssText = 'font-size:12px;color:#6b7280;margin:-4px 0 14px;';
+      note.textContent = 'まだ アプリに ない 範囲：' + g.missing.join('・');
+      section.appendChild(note);
+    }
+  });
 }
 
 function startQuizGroup(groupKey) {
-  const qs = monthQuestions();
+  const qs = unitPool();
   const mastered = loadMasteredSet();
   const childKeys = Object.entries(SUBJECTS).filter(([,v]) => v.parent === groupKey).map(([k]) => k);
   state.mode = 'subject';
@@ -24739,7 +24817,7 @@ function startGouhanExam() {
 function startSuperWrongQuiz() {
   const superWrong = loadSuperWrongSet();
   if (superWrong.size === 0) { alert('超苦手な問題はまだないよ！'); return; }
-  const qs = monthQuestions();
+  const qs = reviewPool();
   state.mode = 'review';
   state.currentSubject = 'super_wrong';
   state.queue = shuffle(qs.filter(q => superWrong.has(q.id)));
@@ -24753,7 +24831,7 @@ function startSuperWrongQuiz() {
 function startMasteredQuiz() {
   const mastered = loadMasteredSet();
   if (mastered.size === 0) { alert('まだ完璧な問題がないよ。ちがう日に2回正解すると「⭐ もう完璧にする」が押せるよ！'); return; }
-  const qs = monthQuestions();
+  const qs = reviewPool();
   state.mode = 'review';
   state.currentSubject = 'mastered';
   state.queue = shuffle(qs.filter(q => mastered.has(q.id)));
@@ -24767,7 +24845,7 @@ function startMasteredQuiz() {
 function startReview() {
   const wrongSet = loadWrongSet();
   if (wrongSet.size === 0) { alert('苦手問題がまだありません。'); return; }
-  const qs = monthQuestions();
+  const qs = reviewPool();
   const superWrongAll = loadSuperWrongSet();
   state.mode = 'review';
   state.currentSubject = null;
@@ -24782,7 +24860,7 @@ function startReview() {
 
 function startSubjectReview(subjectKey) {
   const wrongSet = loadWrongSet();
-  const qs = monthQuestions();
+  const qs = unitPool();
   const queue = shuffle(qs.filter(q => q.subject === subjectKey && wrongSet.has(q.id)));
   if (queue.length === 0) { alert('この科目の苦手問題はありません。'); return; }
   state.mode = 'review';
@@ -24794,7 +24872,7 @@ function startSubjectReview(subjectKey) {
 
 function startSubjectMastered(subjectKey) {
   const mastered = loadMasteredSet();
-  const qs = monthQuestions();
+  const qs = unitPool();
   const queue = shuffle(qs.filter(q => q.subject === subjectKey && mastered.has(q.id)));
   if (queue.length === 0) { alert('この科目にまだ完璧な問題がないよ。ちがう日に2回正解すると「⭐ もう完璧にする」が押せるよ！'); return; }
   state.mode = 'review';
@@ -24806,7 +24884,7 @@ function startSubjectMastered(subjectKey) {
 
 function startSubjectSuperWrong(subjectKey) {
   const superWrong = loadSuperWrongSet();
-  const qs = monthQuestions();
+  const qs = unitPool();
   const queue = shuffle(qs.filter(q => q.subject === subjectKey && superWrong.has(q.id)));
   if (queue.length === 0) { alert('この科目の超苦手問題はまだないよ！'); return; }
   state.mode = 'review';
@@ -25176,7 +25254,7 @@ function closeKakiTest() {
   kt = null; ktPad = null;
   document.getElementById('kakitest').style.display = 'none';
   document.body.style.overflow = '';
-  try { showCategoryTopics(cat); } catch (e) {}
+  try { showCategoryTopics(state.currentCategory === 'gouhan2' ? 'gouhan2' : cat); } catch (e) {}
 }
 
 function ktStart() {
@@ -26142,7 +26220,7 @@ function updateStats(q, isCorrect) {
 
   // 教科ごとの正答率を「最後の結果」から再計算
   const stats = {};
-  monthQuestions().forEach(question => {
+  QUESTIONS.forEach(question => {
     if (!(question.id in lastResults)) return;
     const sub = question.subject;
     if (!stats[sub]) stats[sub] = { correct:0, total:0 };
@@ -30194,6 +30272,7 @@ function hideChara() {
 function retryQuiz() {
   if (state.mode === 'review') startReview();
   else if (state.mode === 'exam') startGouhanExam();
+  else if (state.mode === 'subject' && (SUBJECTS[state.currentSubject] || {}).isGroup) startQuizGroup(state.currentSubject);
   else startQuiz(state.mode === 'all' ? 'all' : state.currentSubject);
 }
 
