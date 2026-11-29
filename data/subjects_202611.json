@@ -386,6 +386,14 @@
 "month": "202611",
 "parent": "jouken1"
 },
+"jouken1_color": {
+"label": "カラー問題",
+"icon": "🎨",
+"tag": "tag-jouken1",
+"category": "rika",
+"month": "202611",
+"parent": "jouken1"
+},
 "jouken2": {
 "label": "成長の条件2",
 "icon": "🌸",
@@ -416,6 +424,14 @@
 "jouken2_kakomon": {
 "label": "過去問演習",
 "icon": "📋",
+"tag": "tag-jouken2",
+"category": "rika",
+"month": "202611",
+"parent": "jouken2"
+},
+"jouken2_color": {
+"label": "カラー問題",
+"icon": "🎨",
 "tag": "tag-jouken2",
 "category": "rika",
 "month": "202611",
