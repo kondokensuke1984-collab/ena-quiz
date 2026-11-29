@@ -1,0 +1,266 @@
+# data/questions_202611.json + data/subjects_202611.json から
+# 成長の条件1・2のカラー問題（12問）を紙用に作る。
+import json, os, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SP = os.path.dirname(os.path.abspath(__file__))
+
+questions = json.load(open(os.path.join(ROOT, 'data/questions_202611.json'), encoding='utf-8'))
+subjects = json.load(open(os.path.join(ROOT, 'data/subjects_202611.json'), encoding='utf-8'))
+
+CAT_LABEL = {'shakai': '社会', 'rika': '理科', 'kokugo': '国語', 'sansu': '算数'}
+CAT_COLOR = {'shakai': '#1d4ed8', 'rika': '#065f46', 'kokugo': '#3730a3', 'sansu': '#be185d'}
+CAT_ORDER = ['rika', 'shakai', 'kokugo', 'sansu']
+
+# 成長の条件1・2 カラー問題（jouken1_color・jouken2_color 各6問）
+CAT_ORDER = ['jouken1', 'jouken2']
+CAT_LABEL = {'jouken1': '理科　成長の条件1', 'jouken2': '理科　成長の条件2'}
+CAT_COLOR = {'jouken1': '#065f46', 'jouken2': '#047857'}
+PICK = {
+    'jouken1': [('jouken1_color', i) for i in range(6)],
+    'jouken2': [('jouken2_color', i) for i in range(6)],
+}
+
+by_subject = {}
+for q in questions:
+    by_subject.setdefault(q['subject'], []).append(q)
+
+
+def select(subject_id, n, k_img):
+    items = by_subject.get(subject_id, [])
+    has_img = lambda q: bool(q.get('qImage') or q.get('qImage2'))
+    image_items = [q for q in items if has_img(q)]
+    text_items = [q for q in items if not has_img(q)]
+    chosen = image_items[:k_img] + text_items[:n - k_img]
+    chosen_ids = {q['id'] for q in chosen}
+    return [q for q in items if q['id'] in chosen_ids]  # 元の並び順に戻す
+
+
+def clean_question(q):
+    """模試用に整形したコピーを返す（元のqは変更しない）"""
+    out = dict(q)
+    text = out['q']
+    if '\n' in text:
+        first, rest = text.split('\n', 1)
+        m = re.search(r'（([^）]*\d{4}[^）]*)）', first)
+        out['q'] = rest + (f'\n（{m.group(1)}）' if m and m.group(1) not in rest else '')
+    for k in ('qImage', 'qImage2'):
+        if out.get(k, '').startswith('/images/'):
+            out[k] = '../images/' + out[k][len('/images/'):]
+    return out
+
+
+exam_by_cat = {}
+for cat in CAT_ORDER:
+    picked = []
+    for subject_id, idx in PICK[cat]:
+        picked.append(by_subject[subject_id][idx])
+    exam_by_cat[cat] = [clean_question(q) for q in picked]
+
+total = sum(len(v) for v in exam_by_cat.values())
+total_img = sum(1 for v in exam_by_cat.values() for q in v if q.get('qImage'))
+print(f'選定: 合計{total}問（画像{total_img}問）')
+for cat in CAT_ORDER:
+    print(f'  {CAT_LABEL[cat]}: {len(exam_by_cat[cat])}問')
+
+EXAM_JSON = json.dumps(exam_by_cat, ensure_ascii=False)
+
+# ── 模試本体 ──────────────────────────────────────────────
+EXAM_HTML = '''<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ena 成長の条件1・2　カラー問題</title>
+<style>
+  :root{ --cat-shakai:#1d4ed8; --cat-rika:#065f46; --cat-kokugo:#3730a3; --cat-sansu:#be185d; }
+  @page { size: A4 portrait; margin: 0; }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ width:210mm; }
+  body{
+    font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;
+    color:#111; -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  section.page{ padding:11mm 14mm 8mm; box-sizing:border-box; break-after:page; }
+  section.page:last-child{ break-after:auto; }
+
+  /* 表紙 */
+  .cover{ display:flex; flex-direction:column; align-items:center; padding-top:40mm; }
+  .cover h1{ font-size:28pt; letter-spacing:.05em; margin-bottom:4mm; }
+  .cover .sub{ font-size:11pt; color:#555; margin-bottom:20mm; }
+  .cover table{ border-collapse:collapse; font-size:12pt; margin-bottom:16mm; }
+  .cover td{ border:0.3mm solid #999; padding:3mm 8mm; }
+  .cover td.label{ background:#f2f2f2; font-weight:700; text-align:center; }
+  .cover .note{ font-size:9.5pt; color:#777; border-top:.3mm solid #ccc; padding-top:4mm; margin-top:6mm; width:140mm; text-align:center; }
+
+  .namebar{ display:flex; justify-content:space-between; align-items:flex-end; font-size:12pt; border-bottom:.5mm solid #111; padding-bottom:2mm; margin-bottom:5mm; }
+  .namebar b{ font-size:15pt; }
+  /* 大問見出し */
+  .cat-head{ color:#fff; padding:2mm 5mm; border-radius:1.5mm; margin-bottom:4mm; }
+  .cat-head h2{ font-size:15pt; }
+
+  .qb{ break-inside:avoid; margin-bottom:2mm; padding-bottom:1.5mm; border-bottom:.2mm dotted #ccc; }
+  .qb .num{ font-weight:800; font-size:11pt; }
+  .qb .qtext{ font-size:10.5pt; line-height:1.5; white-space:pre-line; margin:1.5mm 0 2.5mm; }
+  .qb .imgs{ display:flex; gap:4mm; justify-content:center; margin:2mm 0; }
+  .qb .imgs img{ max-width:65mm; max-height:55mm; border:.2mm solid #ddd; }
+  .qb .opts{ display:flex; flex-wrap:wrap; gap:2.5mm 6mm; font-size:10pt; margin-bottom:2mm; }
+  .qb .ans-box{ font-size:10pt; color:#333; }
+  .qb .line{ border-bottom:.3mm solid #999; height:6mm; margin-top:1mm; }
+  .cat-sansu .qb .work{ height:38mm; border:.2mm dashed #bbb; border-radius:1mm; margin:2mm 0; font-size:8pt; color:#999; padding:1mm 2mm; }
+</style>
+</head>
+<body>
+
+<div id="cats"></div>
+<script>
+const EXAM = %%EXAM_JSON%%;
+const CAT_LABEL = %%CAT_LABEL%%;
+const CAT_COLOR = %%CAT_COLOR%%;
+const CAT_ORDER = %%CAT_ORDER%%;
+
+function renderQ(q, n) {
+  const d = document.createElement('div');
+  d.className = 'qb';
+  let html = `<div class="num">問${n}</div><div class="qtext"></div>`;
+  if (q.qImage || q.qImage2) {
+    html += '<div class="imgs">';
+    if (q.qImage) html += `<img src="${q.qImage}">`;
+    if (q.qImage2) html += `<img src="${q.qImage2}">`;
+    html += '</div>';
+  }
+  const type = q.type || 'choice';
+  if (type === 'choice') {
+    html += '<div class="opts">' + q.options.map(o => `<span>${o}</span>`).join('') + '</div>';
+    html += '<div class="ans-box">答え（　　　　）</div>';
+  } else if (type === 'selfjudge') {
+    html += '<div class="line"></div><div class="line"></div>';
+  } else {
+    if (q.subject && q.subject.startsWith('suiri') === false && q.type === 'input') html += '<div class="work">計算スペース</div>';
+    html += '<div class="ans-box">答え</div><div class="line"></div>';
+  }
+  d.innerHTML = html;
+  d.querySelector('.qtext').textContent = q.q;
+  return d;
+}
+
+let daimon = 0;
+for (const cat of CAT_ORDER) {
+  daimon++;
+  const page = document.createElement('section');
+  page.className = 'page cat-' + cat;
+  const head = document.createElement('div');
+  head.className = 'cat-head';
+  head.style.background = CAT_COLOR[cat];
+  head.innerHTML = `<h2>大問${daimon}　${CAT_LABEL[cat]}</h2>`;
+  page.appendChild(head);
+  if (daimon === 1) { const t = document.createElement('div'); t.className = 'namebar'; t.innerHTML = '<b>成長の条件1・2 カラー問題</b><span>名前（　　　　　　　　　）　　月　　日　　　　／12</span>'; page.insertBefore(t, head); }
+  EXAM[cat].forEach((q, i) => page.appendChild(renderQ(q, i + 1)));
+  document.getElementById('cats').appendChild(page);
+}
+</script>
+</body>
+</html>
+'''
+
+EXAM_HTML = (EXAM_HTML
+             .replace('%%EXAM_JSON%%', EXAM_JSON)
+             .replace('%%CAT_LABEL%%', json.dumps(CAT_LABEL, ensure_ascii=False))
+             .replace('%%CAT_COLOR%%', json.dumps(CAT_COLOR, ensure_ascii=False))
+             .replace('%%CAT_ORDER%%', json.dumps(CAT_ORDER, ensure_ascii=False)))
+
+with open(os.path.join(SP, 'color_jouken.html'), 'w', encoding='utf-8') as f:
+    f.write(EXAM_HTML)
+
+# ── 解答・解説 ──────────────────────────────────────────────
+KAITOU_HTML = '''<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ena 成長の条件1・2　カラー問題 解答・解説（指導者用）</title>
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ width:210mm; }
+  body{
+    padding:10mm 12mm;
+    font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;
+    color:#111; -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  header{ border-bottom:1.2mm solid #111; padding-bottom:2mm; margin-bottom:4mm; }
+  h1{ font-size:15pt; }
+  h1 .warn{ font-size:9.5pt; color:#c00; font-weight:700; margin-left:3mm; }
+  .sheet{ column-count:2; column-gap:8mm; }
+  .region h2{ font-size:9.5pt; font-weight:800; color:#fff; padding:.6mm 2.5mm; margin:2mm 0 1.5mm; border-radius:.8mm; break-after:avoid; }
+  .region:first-child h2{ margin-top:0; }
+  .item{ break-inside:avoid; padding-bottom:1mm; margin-bottom:1mm; border-bottom:.2mm dotted #ddd; font-size:8.6pt; line-height:1.35; }
+  .item .n{ font-weight:800; }
+  .item .ans{ font-weight:700; color:#111; }
+  .item .exp{ color:#666; white-space:pre-line; }
+</style>
+</head>
+<body>
+<header><h1>成長の条件1・2　カラー問題　解答・解説<span class="warn">※指導者用（生徒に配布しないこと）</span></h1></header>
+<div class="sheet" id="sheet"></div>
+<script>
+const EXAM = %%EXAM_JSON%%;
+const CAT_LABEL = %%CAT_LABEL%%;
+const CAT_COLOR = %%CAT_COLOR%%;
+const CAT_ORDER = %%CAT_ORDER%%;
+
+const sheet = document.getElementById('sheet');
+let daimon = 0;
+for (const cat of CAT_ORDER) {
+  daimon++;
+  const sec = document.createElement('section');
+  sec.className = 'region';
+  const h = document.createElement('h2');
+  h.textContent = `大問${daimon}　${CAT_LABEL[cat]}`;
+  h.style.background = CAT_COLOR[cat];
+  sec.appendChild(h);
+  EXAM[cat].forEach((q, i) => {
+    const type = q.type || 'choice';
+    let ansText;
+    if (type === 'choice') {
+      const idx = q.answer;
+      ansText = `${idx + 1}番：${q.options[idx]}`;
+    } else {
+      ansText = q.answer;
+    }
+    const d = document.createElement('div');
+    d.className = 'item';
+    d.innerHTML = `<span class="n"></span> <span class="ans"></span><div class="exp"></div>`;
+    d.querySelector('.n').textContent = `問${i + 1}`;
+    d.querySelector('.ans').textContent = ansText;
+    d.querySelector('.exp').textContent = q.explanation || '';
+    sec.appendChild(d);
+  });
+  sheet.appendChild(sec);
+}
+</script>
+</body>
+</html>
+'''
+
+KAITOU_HTML = (KAITOU_HTML
+               .replace('%%EXAM_JSON%%', EXAM_JSON)
+               .replace('%%CAT_LABEL%%', json.dumps(CAT_LABEL, ensure_ascii=False))
+               .replace('%%CAT_COLOR%%', json.dumps(CAT_COLOR, ensure_ascii=False))
+               .replace('%%CAT_ORDER%%', json.dumps(CAT_ORDER, ensure_ascii=False)))
+
+with open(os.path.join(SP, 'color_jouken_kaitou.html'), 'w', encoding='utf-8') as f:
+    f.write(KAITOU_HTML)
+
+# ── 検算 ──────────────────────────────────────────────
+by_type = {}
+missing_images = []
+for cat in CAT_ORDER:
+    for q in exam_by_cat[cat]:
+        t = q.get('type', 'choice')
+        by_type[t] = by_type.get(t, 0) + 1
+        for k in ('qImage', 'qImage2'):
+            if q.get(k):
+                p = os.path.join(SP, q[k])
+                if not os.path.exists(p):
+                    missing_images.append(q[k])
+print('type内訳:', by_type)
+print('画像の欠け:', missing_images or 'なし')
