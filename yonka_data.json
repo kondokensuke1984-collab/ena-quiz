@@ -39,6 +39,10 @@
     {
       "date": "11/9",
       "label": "2026/11/9"
+    },
+    {
+      "date": "11/30",
+      "label": "2026/11/30"
     }
   ],
   "3月": {
@@ -180,5 +184,19 @@
     "kokugo_hensa": 65.5,
     "rika_hensa": 72.1,
     "shakai_hensa": 65.7
+  },
+  "11/30": {
+    "tokuten4": 383,
+    "juni4": null,
+    "ninzu4": null,
+    "sansu_ten": 93,
+    "kokugo_ten": 100,
+    "rika_ten": 100,
+    "shakai_ten": 90,
+    "hensa4": null,
+    "sansu_hensa": null,
+    "kokugo_hensa": null,
+    "rika_hensa": null,
+    "shakai_hensa": null
   }
 }
