@@ -1525,6 +1525,18 @@ body {
 }
 .cat-pet-btn svg { flex: 0 0 auto; }
 .cat-pet-btn:active { transform: scale(0.97); }
+.gkihon-box {
+  width: 100%; max-width: 400px; margin-bottom: 14px; padding: 14px; border-radius: 18px; color: #fff;
+  background: linear-gradient(135deg, #be123c, #f97316); box-shadow: 0 4px 16px rgba(0,0,0,0.15); text-align: center;
+}
+.gkihon-title { font-size: 16px; font-weight: 800; }
+.gkihon-sub { font-size: 12px; margin: 2px 0 10px; }
+.gkihon-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.gkihon-btn {
+  border: none; border-radius: 12px; padding: 12px 0; font-size: 16px; font-weight: 800; font-family: inherit;
+  background: #fff; color: #be123c; cursor: pointer;
+}
+.gkihon-btn:active { transform: scale(0.95); }
 .cat-back-row {
   display: flex; align-items: center; gap: 10px;
   width: 100%; max-width: 400px; margin-bottom: 12px;
@@ -24744,6 +24756,7 @@ function showCategoryTopics(catKey) {
 
   const addSection = () => { section.appendChild(topicGrid); grid.appendChild(section); };
   if (!isGouhan) { newSection(); catTopics.forEach(renderTopic); addSection(); return; }
+  appendGouhanKihonPanel(grid, catKey);
   if (gSub) {
     newSection();
     gSub.keys.forEach(k => { if (SUBJECTS[k]) renderTopic([k, SUBJECTS[k]]); });
@@ -24819,6 +24832,52 @@ function gouhanPool(groupKeys) {
   const accepted = new Set(groupKeys);
   Object.entries(SUBJECTS).forEach(([k, v]) => { if (v.parent && groups.has(v.parent)) accepted.add(k); });
   return QUESTIONS.filter(q => accepted.has(q.subject));
+}
+
+// 合格判定模試：基本問題だけを ランダムに 出す（catKey 'gouhan2'＝4教科を 同じ数ずつ、'gouhan2_sansu' など＝その教科だけ）
+let _gouhanKihon = { catKey: 'gouhan2', count: 20 };
+function gouhanKihonPools(catKey) {
+  return GOUHAN2.filter(g => catKey === 'gouhan2' || catKey === 'gouhan2_' + g.cat)
+    .map(g => gouhanPool(g.keys).filter(q => /^基本問題/.test(SUBJECTS[q.subject].label)));
+}
+function gouhanKihonLabel() {
+  const g = GOUHAN2.find(x => _gouhanKihon.catKey === 'gouhan2_' + x.cat);
+  return '🎲 基本問題ランダム（' + (g ? CATEGORIES[g.cat].label : '4教科') + '）';
+}
+function startGouhanKihon(catKey, count) {
+  const mastered = loadMasteredSet();
+  const all = gouhanKihonPools(catKey);
+  let pools = all.map(p => shuffle(p.filter(q => !mastered.has(q.id))));
+  let replay = false;
+  if (!pools.some(p => p.length)) {
+    if (!all.some(p => p.length) || !confirm('ぜんぶ ⭐かんぺき！\nもういちど とく？（⭐は そのまま）')) return;
+    pools = all.map(p => shuffle([...p]));
+    replay = true;
+  }
+  // 教科ごとに 1問ずつ じゅんばんに とる（たりない 教科の ぶんは ほかの 教科で うめる）
+  const picked = [];
+  while (picked.length < count && pools.some(p => p.length)) {
+    for (const p of shuffle([...pools])) if (p.length && picked.length < count) picked.push(p.pop());
+  }
+  _gouhanKihon = { catKey, count };
+  state.mode = 'gkihon';
+  state.currentSubject = 'gouhan_kihon';
+  state.queue = shuffle(picked);
+  state.replay = replay;
+  state.current = 0; state.correct = 0; state.sessionWrong = []; state.history = [];
+  showQuiz();
+}
+function appendGouhanKihonPanel(parent, catKey) {
+  const mastered = loadMasteredSet();
+  const pool = gouhanKihonPools(catKey).flat();
+  if (!pool.length) return;
+  const left = pool.filter(q => !mastered.has(q.id)).length;
+  const box = document.createElement('div');
+  box.className = 'gkihon-box';
+  box.innerHTML = `<div class="gkihon-title">🎲 基本問題ランダム</div>
+    <div class="gkihon-sub">${catKey === 'gouhan2' ? '4教科から ' : ''}全${pool.length}問${left < pool.length ? `（⭐いがい ${left}問）` : ''}</div>
+    <div class="gkihon-row">${[10, 20, 50].map(n => `<button class="gkihon-btn" onclick="startGouhanKihon('${catKey}',${n})">${n}問</button>`).join('')}</div>`;
+  parent.appendChild(box);
 }
 
 function startGouhanExam() {
@@ -24989,7 +25048,8 @@ function renderQuestion() {
 
   const sub = SUBJECTS[q.subject];
   const tag = document.getElementById('subject-tag');
-  tag.textContent = sub.label;
+  // まぜて 出すときは どの単元か わかるように
+  tag.textContent = state.mode === 'gkihon' && SUBJECTS[sub.parent] ? SUBJECTS[sub.parent].label + '・' + sub.label : sub.label;
   tag.className = 'quiz-subject-tag ' + sub.tag;
 
   document.getElementById('progress-text').textContent = `${state.current + 1} / ${state.queue.length}`;
@@ -30177,6 +30237,7 @@ function showResult() {
   document.getElementById('result-title').textContent = emoji + ' 結果発表！';
   const mode = state.mode === 'review' ? '苦手問題復習'
              : state.mode === 'exam' ? '📝 合格判定模試'
+             : state.mode === 'gkihon' ? gouhanKihonLabel()
              : state.mode === 'all' ? '全問題'
              : (CATEGORIES[state.currentSubject] || SUBJECTS[state.currentSubject])?.label || state.currentSubject;
   document.getElementById('result-subtitle').textContent = mode + '  ' + total + '問中 ' + state.correct + '問正解';
@@ -30240,6 +30301,7 @@ function showResult() {
     const count = (parseInt(localStorage.getItem(KEY) || '0')) + 1;
     localStorage.setItem(KEY, count);
     const subjectLabel = state.mode === 'exam' ? '合格判定模試'
+      : state.mode === 'gkihon' ? gouhanKihonLabel()
       : state.mode === 'all' ? '全問題'
       : (CATEGORIES[state.currentSubject] || SUBJECTS[state.currentSubject])?.label || state.currentSubject;
     if (count % 3 === 0) {
@@ -30295,6 +30357,7 @@ function hideChara() {
 function retryQuiz() {
   if (state.mode === 'review') startReview();
   else if (state.mode === 'exam') startGouhanExam();
+  else if (state.mode === 'gkihon') startGouhanKihon(_gouhanKihon.catKey, _gouhanKihon.count);
   else if (state.mode === 'subject' && (SUBJECTS[state.currentSubject] || {}).isGroup) startQuizGroup(state.currentSubject);
   else startQuiz(state.mode === 'all' ? 'all' : state.currentSubject);
 }
@@ -30313,7 +30376,7 @@ function retryWrong() {
 function goHome() {
   const dexEl = document.getElementById('dex-screen'); if (dexEl) dexEl.style.display = 'none';
   // 途中なら再開用に保存（模試は再開対象外）
-  if (state.mode !== 'exam' && state.queue.length > 0 && state.current > 0 && state.current < state.queue.length) {
+  if (state.mode !== 'exam' && state.mode !== 'gkihon' && state.queue.length > 0 && state.current > 0 && state.current < state.queue.length) {
     const resumeKey = `ena_resume_${state.selectedMonth}_${state.currentSubject}`;
     localStorage.setItem(resumeKey, JSON.stringify({
       queueIds: state.queue.map(q => q.id),
