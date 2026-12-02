@@ -1537,6 +1537,8 @@ body {
   background: #fff; color: #be123c; cursor: pointer;
 }
 .gkihon-btn:active { transform: scale(0.95); }
+.gkihon-box.renshu { background: linear-gradient(135deg, #1d4ed8, #7c3aed); }
+.gkihon-box.renshu .gkihon-btn { color: #1d4ed8; }
 .cat-back-row {
   display: flex; align-items: center; gap: 10px;
   width: 100%; max-width: 400px; margin-bottom: 12px;
@@ -24835,18 +24837,19 @@ function gouhanPool(groupKeys) {
 }
 
 // 合格判定模試：基本問題だけを ランダムに 出す（catKey 'gouhan2'＝4教科を 同じ数ずつ、'gouhan2_sansu' など＝その教科だけ）
-let _gouhanKihon = { catKey: 'gouhan2', count: 20 };
-function gouhanKihonPools(catKey) {
+// kind＝'基本問題' か '練習問題'（単元の 名前の はじまりで わける）
+let _gouhanKihon = { catKey: 'gouhan2', count: 20, kind: '基本問題' };
+function gouhanKihonPools(catKey, kind = '基本問題') {
   return GOUHAN2.filter(g => catKey === 'gouhan2' || catKey === 'gouhan2_' + g.cat)
-    .map(g => gouhanPool(g.keys).filter(q => /^基本問題/.test(SUBJECTS[q.subject].label)));
+    .map(g => gouhanPool(g.keys).filter(q => SUBJECTS[q.subject].label.startsWith(kind)));
 }
 function gouhanKihonLabel() {
   const g = GOUHAN2.find(x => _gouhanKihon.catKey === 'gouhan2_' + x.cat);
-  return '🎲 基本問題ランダム（' + (g ? CATEGORIES[g.cat].label : '4教科') + '）';
+  return (_gouhanKihon.kind === '練習問題' ? '✏️ ' : '🎲 ') + _gouhanKihon.kind + 'ランダム（' + (g ? CATEGORIES[g.cat].label : '4教科') + '）';
 }
-function startGouhanKihon(catKey, count) {
+function startGouhanKihon(catKey, count, kind = '基本問題') {
   const mastered = loadMasteredSet();
-  const all = gouhanKihonPools(catKey);
+  const all = gouhanKihonPools(catKey, kind);
   let pools = all.map(p => shuffle(p.filter(q => !mastered.has(q.id))));
   let replay = false;
   if (!pools.some(p => p.length)) {
@@ -24859,7 +24862,7 @@ function startGouhanKihon(catKey, count) {
   while (picked.length < count && pools.some(p => p.length)) {
     for (const p of shuffle([...pools])) if (p.length && picked.length < count) picked.push(p.pop());
   }
-  _gouhanKihon = { catKey, count };
+  _gouhanKihon = { catKey, count, kind };
   state.mode = 'gkihon';
   state.currentSubject = 'gouhan_kihon';
   state.queue = shuffle(picked);
@@ -24869,15 +24872,17 @@ function startGouhanKihon(catKey, count) {
 }
 function appendGouhanKihonPanel(parent, catKey) {
   const mastered = loadMasteredSet();
-  const pool = gouhanKihonPools(catKey).flat();
-  if (!pool.length) return;
-  const left = pool.filter(q => !mastered.has(q.id)).length;
-  const box = document.createElement('div');
-  box.className = 'gkihon-box';
-  box.innerHTML = `<div class="gkihon-title">🎲 基本問題ランダム</div>
-    <div class="gkihon-sub">${catKey === 'gouhan2' ? '4教科から ' : ''}全${pool.length}問${left < pool.length ? `（⭐いがい ${left}問）` : ''}</div>
-    <div class="gkihon-row">${[10, 20, 50].map(n => `<button class="gkihon-btn" onclick="startGouhanKihon('${catKey}',${n})">${n}問</button>`).join('')}</div>`;
-  parent.appendChild(box);
+  ['基本問題', '練習問題'].forEach(kind => {
+    const pool = gouhanKihonPools(catKey, kind).flat();
+    if (!pool.length) return;
+    const left = pool.filter(q => !mastered.has(q.id)).length;
+    const box = document.createElement('div');
+    box.className = 'gkihon-box' + (kind === '練習問題' ? ' renshu' : '');
+    box.innerHTML = `<div class="gkihon-title">${kind === '練習問題' ? '✏️' : '🎲'} ${kind}ランダム</div>
+      <div class="gkihon-sub">${catKey === 'gouhan2' ? '4教科から ' : ''}全${pool.length}問${left < pool.length ? `（⭐いがい ${left}問）` : ''}</div>
+      <div class="gkihon-row">${[10, 20, 50].map(n => `<button class="gkihon-btn" onclick="startGouhanKihon('${catKey}',${n},'${kind}')">${n}問</button>`).join('')}</div>`;
+    parent.appendChild(box);
+  });
 }
 
 function startGouhanExam() {
@@ -30357,7 +30362,7 @@ function hideChara() {
 function retryQuiz() {
   if (state.mode === 'review') startReview();
   else if (state.mode === 'exam') startGouhanExam();
-  else if (state.mode === 'gkihon') startGouhanKihon(_gouhanKihon.catKey, _gouhanKihon.count);
+  else if (state.mode === 'gkihon') startGouhanKihon(_gouhanKihon.catKey, _gouhanKihon.count, _gouhanKihon.kind);
   else if (state.mode === 'subject' && (SUBJECTS[state.currentSubject] || {}).isGroup) startQuizGroup(state.currentSubject);
   else startQuiz(state.mode === 'all' ? 'all' : state.currentSubject);
 }
