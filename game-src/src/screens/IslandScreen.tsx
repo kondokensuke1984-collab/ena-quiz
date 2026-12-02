@@ -2025,31 +2025,31 @@ export function IslandScreen() {
       {/* ── ごはんを えらぶ ── */}
       {modal === 'feed' && (
         <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/60 p-3" onClick={() => setModal(null)}>
-          <div className="panel w-full max-w-[440px]" onClick={(e) => e.stopPropagation()}>
+          <div className="panel flex max-h-[85dvh] w-full max-w-[440px] flex-col" onClick={(e) => e.stopPropagation()}>
             <div className="mb-2 text-[14px] font-black text-ink">🍚 なにを あげる？</div>
             {foods.length === 0 ? (
               <p className="py-3 text-center text-[12px] font-bold text-indigo-900/60">
                 ごはんが ないよ。ショップで かってきてね
               </p>
             ) : (
-              <div className="flex flex-col gap-2">
+              <div className="-mx-1 grid min-h-0 flex-1 grid-cols-2 gap-1.5 overflow-y-auto overscroll-contain px-1 py-0.5">
                 {foods.map((it) => (
                   <button
                     key={it.id}
-                    className="btn flex items-center gap-2"
+                    className="btn flex items-center gap-1.5 !px-2 !py-1.5 text-[13px] leading-tight"
                     onClick={() => { g.feedMonster(it.id); setModal(null); }}
                   >
                     <span className="text-xl">{it.emoji}</span>
-                    <span className="flex-1 text-left">
+                    <span className="min-w-0 flex-1 text-left">
                       {it.name}
-                      <span className="ml-1 text-[11px] font-bold text-indigo-900/50">{it.desc}</span>
+                      <span className="block truncate text-[10px] font-bold text-indigo-900/50">{it.desc}</span>
                     </span>
-                    <span className="text-[12px] font-black text-indigo-500">×{save.inventory[it.id]}</span>
+                    <span className="shrink-0 text-[12px] font-black text-indigo-500">×{save.inventory[it.id]}</span>
                   </button>
                 ))}
               </div>
             )}
-            <button className="btn-main mt-3" onClick={() => setModal(null)}>とじる</button>
+            <button className="btn-main mt-3 shrink-0" onClick={() => setModal(null)}>とじる</button>
           </div>
         </div>
       )}
@@ -2057,7 +2057,7 @@ export function IslandScreen() {
       {/* ── プレゼントを えらぶ ── */}
       {giftFor && (
         <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/60 p-3" onClick={() => setGiftFor(null)}>
-          <div className="panel w-full max-w-[440px]" onClick={(e) => e.stopPropagation()}>
+          <div className="panel flex max-h-[85dvh] w-full max-w-[440px] flex-col" onClick={(e) => e.stopPropagation()}>
             <div className="mb-1 text-[14px] font-black text-ink">🎁 {giftFor.name}に なにを あげる？</div>
             <div className="mb-2 text-[11px] font-bold text-indigo-900/55">
               きょう あと {g.giftsLeft(giftFor.char)}かい あげられるよ（1にち {GIFTS_PER_DAY}かいまで）
@@ -2067,23 +2067,23 @@ export function IslandScreen() {
                 プレゼントが ないよ。ショップの「🎁 プレゼント」で かってきてね
               </p>
             ) : (
-              <div className="flex flex-col gap-2">
+              <div className="-mx-1 grid min-h-0 flex-1 grid-cols-2 gap-1.5 overflow-y-auto overscroll-contain px-1 py-0.5">
                 {gifts.map((it) => (
-                  <button key={it.id} className="btn flex items-center gap-2" onClick={() => give(giftFor, it.id)}>
+                  <button key={it.id} className="btn flex items-center gap-1.5 !px-2 !py-1.5 text-[13px] leading-tight" onClick={() => give(giftFor, it.id)}>
                     <span className="text-xl">{it.emoji}</span>
-                    <span className="flex-1 text-left">
+                    <span className="min-w-0 flex-1 text-left">
                       {it.name}
-                      <span className="ml-1 text-[11px] font-bold text-indigo-900/50">{it.desc}</span>
+                      <span className="block truncate text-[10px] font-bold text-indigo-900/50">{it.desc}</span>
                       {(save.friendsPlay[giftFor.char]?.pts ?? 0) > 0 && FAVORITE[giftFor.char] === it.id && (
-                        <span className="ml-1 text-[11px] font-black text-rose-500">💖だいすき</span>
+                        <span className="block text-[10px] font-black text-rose-500">💖だいすき</span>
                       )}
                     </span>
-                    <span className="text-[12px] font-black text-indigo-500">×{save.inventory[it.id]}</span>
+                    <span className="shrink-0 text-[12px] font-black text-indigo-500">×{save.inventory[it.id]}</span>
                   </button>
                 ))}
               </div>
             )}
-            <button className="btn-main mt-3" onClick={() => setGiftFor(null)}>とじる</button>
+            <button className="btn-main mt-3 shrink-0" onClick={() => setGiftFor(null)}>とじる</button>
           </div>
         </div>
       )}
