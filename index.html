@@ -24762,6 +24762,7 @@ function showCategoryTopics(catKey) {
   if (gSub) {
     newSection();
     gSub.keys.forEach(k => { if (SUBJECTS[k]) renderTopic([k, SUBJECTS[k]]); });
+    appendChannelVideoBtns(topicGrid, catKey);   // 単元が まだ ない 範囲の 動画（subject:'gouhan2_sansu' など）
     addSection();
     if (gSub.missing.length) {
       const note = document.createElement('div');
@@ -30773,6 +30774,9 @@ const CHANNEL_VIDEOS = [
   { id:'denryu3', src:'/videos/denryu3.mp4', thumb:'/videos/denryu3.jpg', title:'【小5理科】豆電球の明るさは？9通りの回路と部分ショート（電流と回路３ 要点のまとめ）｜ずんだもん探偵', subject:'denryu3_kihon', month:'202608' },
   { id:'moshi-en', src:'/videos/moshi-en.mp4', thumb:'/videos/moshi-en.jpg', title:'【小5算数】円とおうぎ形1｜白いところをパタンと折り返す！正方形と2つの円（白百合学園中）｜ずんだもん探偵',
     subject:'en11a', month:'202611' },
+  // 合格判定模試（12/5）の算数：アプリに まだ 単元が ない 差集め算（12/5 ケンさん）
+  { id:'rAedajxbpSU', title:'【小4算数】差集め算｜答えは個数？お金？ 本数がちがったら「よけて」そろえる！｜ずんだもん探偵',
+    subject:'gouhan2_sansu', month:'202612' },
 ];
 // ── 開いたら自動で おすすめ動画 ──
 //   id を入れると、アプリを開いたときに「ふくしゅう どうがだよ！」の案内が出る（見るまで、1日1回）。
@@ -30897,7 +30901,7 @@ function showVideoList(school) {
   // 1本の動画を複数の単元に出すときは同じ id を何行か書く。一覧では1回だけ出す
   // 教科ごとに見出しをつける（社会→理科→国語→英語→算数）。教科の中は 新しい月が上、同じ月は入れた順
   const catOrder = Object.keys(CATEGORIES);
-  const catOf = v => { const c = (SUBJECTS[v.subject] || {}).category; return catOrder.includes(c) ? c : '_other'; };
+  const catOf = v => { const c = v.subject.startsWith('gouhan2_') ? v.subject.slice(8) : (SUBJECTS[v.subject] || {}).category; return catOrder.includes(c) ? c : '_other'; };
   // 学校（ena／栄光）ごとにタブで分ける。動画がどちらの学校かは、その月（MONTHS）の school で決まる
   const SCHOOL_TABS = [{ id: 'ena', label: '🌟 ena' }, { id: 'eikoh', label: '📘 栄光' }];
   const schoolOf = v => (MONTHS[v.month] || {}).school === 'eikoh' ? 'eikoh' : 'ena';
@@ -30942,7 +30946,7 @@ function showVideoList(school) {
     // その教科に直近の月の動画がなければ、その教科でいちばん新しい月を出す
     const newest = [uniq.map(v => v.month || '').sort().pop(), g.list[0].month || ''].find(m => g.list.some(v => (v.month || '') === m));
     const addCard = (v, parent) => {
-      const sub = SUBJECTS[v.subject] || {};
+      const sub = SUBJECTS[v.subject] || (v.subject.startsWith('gouhan2_') ? { label: '合格判定模試' } : {});
       const mon = MONTHS[v.month] || {};
       const meta = [mon.emoji && mon.label ? `${mon.emoji}${mon.label}` : '', sub.label || ''].filter(Boolean).join('・');
       const card = document.createElement('button');
