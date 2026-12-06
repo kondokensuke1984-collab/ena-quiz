@@ -676,11 +676,11 @@ const MEMBERS = [
   { name: "たすく", number: 16, position: "GK", skill: "save" },
   { name: "とあ", number: 17, position: "DF", skill: "defense" },
   { name: "たくと", number: 18, position: "DF", skill: "defense" },
-  { name: "ごろう", number: 19, position: "MF", skill: "stamina" },
+  { name: "ごろう", number: 19, position: "MF", skill: ["stamina", "speed"] },
   { name: "としひろ", number: 20, position: "FW", skill: ["shoot", "pass"] },
   { name: "げん", number: 22, position: "MF", skill: ["shoot", "speed"] },
   { name: "こうき", number: 23, position: "FW", skill: "speed" },
-  { name: "勇誠", number: 24, position: "DF", skill: "defense", yomi: "ゆうせい", special: "obo" },
+  { name: "勇誠", number: 24, position: "DF", skill: ["defense", "stamina", "speed"], yomi: "ゆうせい", special: "obo" },
   { name: "ゆう", number: 25, position: "MF", skill: "dribble" },
   { name: "がく", number: 26, position: "FW", skill: "speed" },
   { name: "かずま", number: 27, position: "DF", skill: "header" },
@@ -706,9 +706,10 @@ const SKILLS = {
 const skillsOf = (x) => (x ? (Array.isArray(x) ? x : [x]) : []).filter((k) => SKILLS[k]);
 const has = (p, id) => !!p && skillsOf(p.skill).includes(id);
 // 必殺技（その子だけ。1試合2回まで）
-const SPECIALS = { obo: { icon: "🌟", label: "オボサイド・オボガード" } };
+const SPECIALS = { obo: { icon: "🌟", label: "オボサイド・オボガード・オボターン" } };
 const OBO_FILL = [70, 95];    // ゲージが たまる秒数（1回目・2回目）
 const OBO_TIME = 1.6;         // つづく秒数
+const OBOT_TIME = 0.8;         // オボターン（目の前の相手を くるっと回って かわす）のつづく秒数。ゲージは同じ
 const OBOG_TIME = 4.5;        // オボガード（まもりの必殺技）のつづく秒数。ゲージはオボサイドと同じ・1試合2回まで
 // とくいが 効いたとき、ヒントで 1回 教える（端末ごと 3回まで）
 function skillTip(p, id) { if (p && p.team === 0 && has(p, id)) tip("skill_" + id, `${SKILLS[id].icon} ${p.name}は ${SKILLS[id].line}！`, null, true); }
@@ -2570,7 +2571,7 @@ function human(p, dt) {
   const own = b.owner === p;
   if (runupOn(p)) { g.charge = -1; return; }   // 助走中は 走りこみに まかせる
   if (p.oboT > 0) return oboRun(p, dt, d);
-  if (input.press.s && oboReady(p)) return own ? startObo(p, d) : startGuard(p);
+  if (input.press.s && oboReady(p)) { if (!own) return startGuard(p); const q = turnTarget(p, d); return q ? startTurn(p, d, q) : startObo(p, d); }
   const dash = useDash(p, dt);
   let sp = p.speed * (dash ? 1.6 : 1) * (own ? 0.9 : 1.02) * (p.guardT > 0 ? 1.3 : 1);
   // パスを受ける選手は、ボールが届くまで自動でボールへ向かう（スティックを倒したままでも離れない）
@@ -2611,11 +2612,11 @@ function oboCharge(dt) {
   const k = b.owner === p ? 2 : 1;     // 持っているときは はやく たまる
   const was = o.charge;
   o.charge = Math.min(1, o.charge + dt * k / OBO_FILL[o.used]);
-  if (was < 1 && o.charge >= 1) { SFX.obo(true); tip("obo", `🌟 ${p.name}の 必殺技が つかえる！ ボールを持って＝オボサイド、相手が持っているとき＝オボガード（金のボタン）`, "btnS", true); }
+  if (was < 1 && o.charge >= 1) { SFX.obo(true); tip("obo", `🌟 ${p.name}の 必殺技が つかえる！ ボールを持って＝オボサイド（目の前に相手がいたら オボターン）、相手が持っているとき＝オボガード（金のボタン）`, "btnS", true); }
 }
 function startObo(p, d) {
   const g = game, o = g.obo, b = g.ball;
-  o.used++; o.charge = 0; o.lastT = g.clock;
+  o.used++; o.charge = 0; o.lastT = g.clock; o.lastKind = "side"; p.oboKind = "side";
   p.oboT = OBO_TIME; p.oboDir = d.mag > 0.3 ? [d.x / d.mag, d.z / d.mag] : [p.dir, -p.z * 0.03];
   p.stamina = 1; p.tired = false;
   b.immune = OBO_TIME + 0.4;
@@ -2633,7 +2634,7 @@ function guardReady() {
 }
 function startGuard(p) {
   const g = game, o = g.obo;
-  o.used++; o.charge = 0; o.lastT = g.clock;
+  o.used++; o.charge = 0; o.lastT = g.clock; o.lastKind = "guard";
   p.guardT = OBOG_TIME; p.stamina = 1; p.tired = false;
   banner("必殺！ オボガード！", "obo");
   bannerTimer = setTimeout(hideBanner, 1800);
@@ -2654,8 +2655,68 @@ function guardTick(dt) {
     sayF("obog2", 1, "オボガードで ボールをうばった！");
   }
 }
+// オボターン：ボールを持っていて、目の前（3.4m いない）に相手がいるとき。くるっと1回転して かわし、相手は まよって止まる
+function turnTarget(p, d) {
+  const g = game;
+  const fx = d.mag > 0.3 ? d.x / d.mag : p.fx, fz = d.mag > 0.3 ? d.z / d.mag : p.fz;
+  let best = null, bd = 3.4;
+  for (const q of g.teams[1 - p.team]) {
+    if (q.isGK) continue;
+    const dx = q.x - p.x, dz = q.z - p.z, dd = Math.hypot(dx, dz);
+    if (dd < bd && (dx * fx + dz * fz) / (dd || 1) > 0.2) { best = q; bd = dd; }
+  }
+  return best;
+}
+function startTurn(p, d, q) {
+  const g = game, o = g.obo, b = g.ball;
+  o.used++; o.charge = 0; o.lastT = g.clock; o.lastKind = "turn"; p.oboKind = "turn";
+  // すすむ向き：スティック、なければ 相手ゴールの方へ
+  let fx = d.mag > 0.3 ? d.x / d.mag : p.dir, fz = d.mag > 0.3 ? d.z / d.mag : 0;
+  // 回る がわ：相手と反対の がわ（スティックを横に たおしていれば その がわ）
+  const px = -fz, pz = fx;
+  const cross = (q.x - p.x) * px + (q.z - p.z) * pz;
+  let side = cross > 0 ? -1 : 1;
+  if (Math.abs(p.z) > HW - 3) side = Math.sign(-p.z * pz) || side;   // タッチラインの近くでは 内がわへ
+  p.oboT = OBOT_TIME; p.turnFwd = [fx, fz]; p.turnSide = side; p.turnA0 = Math.atan2(p.fx, p.fz);
+  p.stamina = 1; p.tired = false;
+  b.immune = OBOT_TIME + 0.6;
+  g.charge = -1;
+  banner("必殺！ オボターン！", "obo");
+  bannerTimer = setTimeout(hideBanner, 1600);
+  SFX.obo(false); SFX.cheer(false);
+  sayF("obot1", 2, "出たー！ 勇誠の必殺技、オボターン！");
+  for (let i = 0; i < 16; i++) g.oboFx.push({ x: p.x, z: p.z, t: 0.8, a: rand(0, 6.28), r: rand(0.3, 1.4) });
+}
+function turnRun(p, dt, d) {
+  const g = game, b = g.ball;
+  p.oboT = Math.max(0, p.oboT - dt);
+  const u = 1 - p.oboT / OBOT_TIME;               // 0 → 1
+  const [fx, fz] = p.turnFwd, s = p.turnSide, px = -fz * s, pz = fx * s;
+  // はじめは よこへ、だんだん まえへ（相手を まわりこむ）
+  const kx = px * (1 - u) + fx * (0.35 + u), kz = pz * (1 - u) + fz * (0.35 + u), km = Math.hypot(kx, kz) || 1;
+  const sp = p.speed * 1.35;
+  p.vx = kx / km * sp; p.vz = kz / km * sp; p.dashing = false;
+  // 体は くるっと1回転（ボールも足もとで いっしょに回る）
+  const a = p.turnA0 - s * Math.PI * 2 * Math.min(1, u * 1.15);
+  p.fx = Math.sin(a); p.fz = Math.cos(a);
+  if (b.owner === p) b.immune = Math.max(b.immune, 0.5);
+  // 近くの相手は まよって 止まる（ころばない）
+  for (const q of g.teams[1 - p.team]) {
+    if (q.isGK || q.oboHit === g.obo.used) continue;
+    if (dist(q, p) < 2.8) { q.oboHit = g.obo.used; q.stun = 1.3; q.vx = q.vz = 0; q.slide = 0; q.tackling = 0; q.fx = -q.fx; q.fz = -q.fz; }
+  }
+  if (Math.random() < dt * 30) g.oboFx.push({ x: p.x, z: p.z, t: 0.5, a: rand(0, 6.28), r: rand(0.2, 0.9) });
+  if (p.oboT <= 0) { p.fx = fx; p.fz = fz; p.oboKind = null; if (Math.random() < 0.6) sayF("obot2", 1, "オボターンで かわした！"); }
+  if (b.owner === p) {
+    if (input.press.a) { p.oboT = 0; p.oboKind = null; return pass(p, false, true); }
+    if (input.press.y) { p.oboT = 0; p.oboKind = null; return pass(p, true, true); }
+    if (input.held.b) { if (g.charge < 0) g.charge = 0; g.charge = Math.min(1, g.charge + dt * 1.4); }
+    else if (g.charge >= 0) { const pw = Math.max(0.3, g.charge); g.charge = -1; p.oboT = 0; p.oboKind = null; return shoot(p, pw, d.z); }
+  } else { p.oboT = 0; p.oboKind = null; }
+}
 function oboRun(p, dt, d) {
   const g = game, b = g.ball;
+  if (p.oboKind === "turn") return turnRun(p, dt, d);
   p.oboT = Math.max(0, p.oboT - dt);
   // スティックで 少しだけ 向きを かえられる
   let [dx, dz] = p.oboDir;
@@ -3415,7 +3476,7 @@ function goal(team) {
   if (team === 0) {
     SFX.cheer(true); SFX.fanfare();
     if (scorer) sayM(scorer, b.headShot ? "head_goal" : "goal", 2); else sayF("owngoal", 2);
-    if (scorer && g.obo && scorer === g.obo.p && g.clock - (g.obo.lastT ?? -99) < 5) setTimeout(() => { if (game === g && g.phase === "goal") sayF("obo_goal", 2); }, 2200);
+    if (scorer && g.obo && scorer === g.obo.p && g.obo.lastKind !== "guard" && g.clock - (g.obo.lastT ?? -99) < 5) setTimeout(() => { if (game === g && g.phase === "goal") { if (g.obo.lastKind === "turn") sayF("obot_goal", 2, "オボターンからのゴール！"); else sayF("obo_goal", 2); } }, 2200);
     // 同点・逆転は ゴールの声のあとに
     const s0 = g.score[0], s1 = g.score[1];
     const next = s0 === s1 ? "equalize" : s0 === s1 + 1 && g.wasBehind && !g.saidTurn ? "go_ahead" : null;
