@@ -1,32 +1,12 @@
 {
  "units": [
-  "nougyou3",
-  "menseki10",
-  "chokuho10",
-  "hoshi10",
-  "keiyoushi10",
-  "wariai10",
-  "suiri10",
-  "fukushi10",
-  "hoshi10b",
-  "hibi10"
+  "kumo1",
+  "kumo2",
+  "kogyo1",
+  "kogyo2",
+  "kosan"
  ],
  "periods": [
-  {
-   "from": "2026-10-23",
-   "to": "2026-10-26",
-   "note": "4科演習（10/26）の はんいだけ",
-   "units": [
-    "chokuho10",
-    "wariai10",
-    "hoshi10",
-    "hoshi10b",
-    "keiyoushi10",
-    "fukushi10",
-    "nougyou3",
-    "nougyou4"
-   ]
-  },
   {
    "from": "2026-11-01",
    "to": "2026-11-09",
@@ -56,6 +36,31 @@
     "kumo1",
     "tane1",
     "tane2"
+   ]
+  },
+  {
+   "from": "2026-12-01",
+   "to": "2026-12-14",
+   "month": "202612",
+   "note": "4科演習（12/14）の はんいだけ（理科 雲と雨1・2／社会 工業1・2）",
+   "units": [
+    "kumo1",
+    "kumo2",
+    "kogyo1",
+    "kogyo2"
+   ]
+  },
+  {
+   "from": "2026-12-15",
+   "to": "2026-12-31",
+   "month": "202612",
+   "note": "学力判定テスト（12/18）の はんい（＋鉱産資源）",
+   "units": [
+    "kumo1",
+    "kumo2",
+    "kogyo1",
+    "kogyo2",
+    "kosan"
    ]
   }
  ]
