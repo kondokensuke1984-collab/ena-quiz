@@ -43,10 +43,13 @@ GROUPS = {
     # 国語11月：文の基本形・和語（本文は 読まない。問題・選択肢・こたえ・解説だけ）
     # 成長の条件1・2（基本問題・過去問演習。練習問題は ena_renshu11 にある）
     'jouken11': ('questions_202611.json', ('jouken1_kihon', 'jouken1_kakomon', 'jouken2_kihon', 'jouken2_kakomon')),
+    # 12月：雲と雨1（過去問だけ。基本・練習は rika11・ena_renshu11 にある）・雲と雨2／工業1・2・鉱産資源（基本・練習・過去問）
+    'rika12': ('questions_202612.json', ('kumo1_kakomon', 'kumo2_kihon', 'kumo2_renshu', 'kumo2_kakomon')),
+    'shakai12': ('questions_202612.json', tuple(f'{g}_{k}' for g in ('kogyo1', 'kogyo2', 'kosan') for k in ('kihon', 'renshu', 'kakomon'))),
     'kokugo11': ('questions_202611.json', tuple(f'{g}_{k}' for g in ('bunkei11', 'wago11') for k in ('kihon', 'hojuu', 'youten', 'imi', 'dokkai', 'kakomon', 'tokikata'))),
 }
-LEAN = {'eikoh11', 'ena_renshu11', 'nougyou5', 'kakomon11', 'kokugo11', 'jouken11'}                 # a（こたえ）の 音声は 書いて答える（selfjudge）問題だけ。e が こたえも 読む
-DROP_LABEL = {'eikoh11', 'ena_renshu11', 'nougyou5', 'kakomon11', 'jouken11'}           # 1行目の「漢字01」「プリント②-1-(1)」のような 見出しは 読まない
+LEAN = {'rika12', 'shakai12', 'eikoh11', 'ena_renshu11', 'nougyou5', 'kakomon11', 'kokugo11', 'jouken11'}                 # a（こたえ）の 音声は 書いて答える（selfjudge）問題だけ。e が こたえも 読む
+DROP_LABEL = {'rika12', 'shakai12', 'eikoh11', 'ena_renshu11', 'nougyou5', 'kakomon11', 'jouken11'}           # 1行目の「漢字01」「プリント②-1-(1)」のような 見出しは 読まない
 NO_OPTIONS = {'kifuyu_kanji'}      # 漢字の 書きとりは 選択肢（漢字）を 読んでも 意味がないので 読まない
 GROUP = sys.argv[sys.argv.index('--group') + 1] if '--group' in sys.argv else 'shakai11'
 OUT = ROOT / 'audio' / GROUP
@@ -76,6 +79,8 @@ YOMI_WORD = [
     (r'下（草）がり', 'したくさがり'),
     (r'（例）', '、例として、'),
     (r'三大美林', 'さんだいびりん'),
+    (r'寒気', 'かんき'), (r'陸風', 'りくふう'), (r'豊田市', 'とよたし'), (r'塩田', 'えんでん'), (r'大気圧', 'たいきあつ'),
+    (r'電熱球', 'でんねつきゅう'), (r'日本(?!海)', 'にほん'),   # 12月 雲と雨・工業
     (r'光屈性', 'こうくっせい'), (r'傾性', 'けいせい'), (r'光けいせい', 'こうけいせい'), (r'負の', 'ふの'),   # 成長の条件
     (r'実肥', 'みごえ'), (r'白色', 'しろいろ'), (r'黄色っぽ', 'きいろっぽ'),
     (r'そのため', 'そのため、'),
@@ -110,6 +115,8 @@ YOMI_WORD = [
 ]
 # 問題ごとの 言いなおし（キーは id、値は {'q'|'a'|'e': 読み文}）
 YOMI_ID = {
+    'km2_r09': {'a': 'こたえは、1番、やす。2番、やす。3番、おも。4番、りく。',
+                'e': '陸は、温まりやすく、冷めやすい。同じ体積なら、冷たい空気の方が重いので下へ、暖かい空気は上へ動きます。陸から海へふく風は、りくふうです。'},
     'wg11_31': {'q': '過去問演習、問1の1。後の意味のことばになるように、しかくにあてはまるひらがなを補って、全部のひらがなで書きなさい。「あ」、しかく4つ、「く」。意味は、何事につけても人の言動に逆らう人。ひねくれ者。'},
     'wg11_32': {'q': '過去問演習、問1の2。後の意味のことばになるように、しかくにあてはまるひらがなを補って、全部のひらがなで書きなさい。「た」、しかく3つ、「ん」。意味は、まちがいがないことや確かであることの保証。'},
     'wg11_33': {'q': '過去問演習、問1の3。後の意味のことばになるように、しかくにあてはまるひらがなを補って、全部のひらがなで書きなさい。「ぶ」、しかく5つ、「ら」。意味は、ぶあいそうな顔つき。'},
@@ -127,6 +134,13 @@ def clean(text: str) -> str:
     if GROUP == 'kokugo11':   # 国語の「あさましい＝見苦しい」は 「は、」と読む。「なんと〜だろう」の〜は「何々」。「線①」は「線の1」
         text = text.replace('＝', 'は、').replace('〜', '、何々、')
         text = re.sub(r'線([①-④])', lambda m: '線の' + '1234'['①②③④'.index(m.group(1))], text)
+    if GROUP in ('rika12', 'shakai12'):   # 空らんの「①大きな製品」を「1番大きな」（いちばん）と読まないよう ひと呼吸
+        text = re.sub(r'([①-⑧])', r'\1、', text)
+        text = re.sub(r'(mm|hPa|kL)（(?=ミリ|ヘクト|キロ)', '（', text)            # 「mm（ミリメートル）」は カナだけ読む
+        text = re.sub(r'(?<![A-Za-z])mm(?![A-Za-z])', 'ミリメートル', text)
+        text = re.sub(r'(?<=[\d％])\s*→\s*', 'から', text)                       # 26.5％→46.5％
+        text = re.sub(r'\s*→\s*', '、', text)                                    # う→い→く→お
+        text = re.sub(r'(高い|残る)([あいう])＝', r'\1、\2、が、', text)              # 高いあ＝北海道
     for pat, rep in YOMI_WORD:
         text = re.sub(pat, rep, text)
     return text.replace('　', '').strip()
