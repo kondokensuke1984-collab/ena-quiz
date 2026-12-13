@@ -24121,7 +24121,7 @@ function reviewPool() {
 // 月選択画面
 // ============================================================
 // 過去の月（ENA）は「📚 過去」カードの 中に しまう。新しい月が すすんだら ここへ足す
-const PAST_MONTHS = ['202605', '202606', '202607', '202608', '202609', '202610'];
+const PAST_MONTHS = ['202605', '202606', '202607', '202608', '202609', '202610', '202611'];
 let _monthPastOpen = false;   // 「過去」の 中を ひらいているか（月を えらんで もどってきても そのまま）
 function togglePastMonths(open) { _monthPastOpen = open; initMonthSelect(); }
 function initMonthSelect() {
@@ -24152,7 +24152,7 @@ function initMonthSelect() {
     if (!m.comingSoon) card.onclick = () => selectMonth(id);
     grid.appendChild(card);
   });
-  if (isEna && !pastOpen) addCard('📚', '過去', '5月〜10月', '', () => togglePastMonths(true));
+  if (isEna && !pastOpen) addCard('📚', '過去', '5月〜11月', '', () => togglePastMonths(true));
 }
 
 function selectMonth(monthId) {
