@@ -2189,7 +2189,7 @@ function startForestBattle(kind, who) {
   bt = {
     boss: false, key: '__forest__', char,
     name: kind === 'boss' ? CHAR_NAME[char] || FOREST_BOSS_NAME : kind === 'guard' ? FOREST_GUARD_NAME : CHAR_NAME[char] || 'モンスター',
-    queue: shuffle(forestPool()).slice(0, n), idx: 0,
+    queue: freshPick(forestPool(), n), idx: 0,
     maxHp: n * DMG_HIT, hp: n * DMG_HIT, streak: 0, correct: 0, medals: 0, answered: false,
     tt: null, ttMedals: 0, ttIn: 0, ttAnswered: 0,
     forest: { kind, boss: isBoss, label: kind === 'boss' ? '🏰 もりのぬし' : kind === 'umi' ? '🐙 うみのぬし' : kind === 'volcano' ? '🐲 かざんのぬし' : kind === 'sky' ? '⚡ そらのぬし' : kind === 'guard' ? '🕳 どうくつ'

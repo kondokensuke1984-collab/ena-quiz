@@ -589,7 +589,7 @@ function startRush() {
   persist();
   bt = {
     boss: false, key: '__rush__', char: 'luna', name: '⏱️ 3ぷん チャレンジ',
-    queue: shuffle(QUESTIONS.slice()), idx: 0, maxHp: 1, hp: 1,
+    queue: freshPick(QUESTIONS, QUESTIONS.length), idx: 0, maxHp: 1, hp: 1,
     streak: 0, correct: 0, medals: 0, answered: false,
     tt: 'rush', endsAt: Date.now() + TT_RUSH_SEC * 1000, ttMedals: 0, ttIn: 0, ttAnswered: 0
   };
@@ -968,6 +968,29 @@ function showMap() {
 
 function pct(a, b) { return Math.max(0, Math.min(100, Math.round(a / b * 100))); }
 
+// 🎲 出題は「まだ でていない 問題」から先に（ぜんぶ でたら また さいしょから）。
+//   前は 戦いごとに ぜんぶから くじびき ⇒ 同じ問題が 何回も でた（2026-12-14）
+const SEEN_KEY = 'ena_quest_seen_v1';
+function seenLoad() { try { return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]')); } catch (e) { return new Set(); } }
+function seenSave(set) { try { localStorage.setItem(SEEN_KEY, JSON.stringify([...set].slice(-3000))); } catch (e) {} }
+function freshPick(pool, n) {
+  const seen = seenLoad();
+  const idOf = q => q.id || q.q || q.question;
+  if (n >= pool.length) {                     // ぜんぶ ならべるとき（3ぷん チャレンジ）：まだの 問題を まえに。きろくは かえない
+    return shuffle(pool.filter(q => !seen.has(idOf(q)))).concat(shuffle(pool.filter(q => seen.has(idOf(q)))));
+  }
+  const fresh = shuffle(pool.filter(q => !seen.has(idOf(q))));
+  let out = fresh.slice(0, n);
+  if (out.length < n) {                       // この範囲は ひとまわりした ⇒ 範囲の きろくを けして つぎの ひとまわり
+    pool.forEach(q => seen.delete(idOf(q)));
+    const got = new Set(out.map(idOf));
+    out = out.concat(shuffle(pool.filter(q => !got.has(idOf(q)))).slice(0, n - out.length));
+  }
+  out.forEach(q => seen.add(idOf(q)));
+  seenSave(seen);
+  return out;
+}
+
 // ── 戦闘 ────────────────────────────────────────────────────
 function startBattle(key, tt) {
   if (tt === 'q30' && ttUsed('q30')) tt = null;
@@ -984,7 +1007,7 @@ function startBattle(key, tt) {
     boss, key,
     char: boss ? BOSS_KEY : det ? 'fox' : st.char,
     name: boss ? 'つきのぬし カブたろう' : det ? 'なぞの かいとう' : 'かげの' + CHAR_NAME[st.char],
-    queue: shuffle(pool.slice()).slice(0, n),
+    queue: det ? shuffle(pool.slice()).slice(0, n) : freshPick(pool, n),
     idx: 0,
     maxHp: n * DMG_HIT,
     hp: n * DMG_HIT,
@@ -1470,7 +1493,7 @@ function nextTurn() {
     if (bt.ended) return;
     if (Date.now() >= bt.endsAt) return endRush();
     bt.idx++;
-    if (bt.idx >= bt.queue.length) bt.queue = bt.queue.concat(shuffle(QUESTIONS.slice()));
+    if (bt.idx >= bt.queue.length) bt.queue = bt.queue.concat(freshPick(QUESTIONS, QUESTIONS.length));
     renderBattle();
     setMsg('');
     return;
