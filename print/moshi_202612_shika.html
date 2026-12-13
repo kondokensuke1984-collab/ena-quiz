@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ena 四科演習 直前模試（理科・社会）</title>
+<style>
+  :root{ --cat-shakai:#1d4ed8; --cat-rika:#065f46; --cat-kokugo:#3730a3; --cat-sansu:#be185d; }
+  @page { size: A4 portrait; margin: 0; }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ width:210mm; }
+  body{
+    font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;
+    color:#111; -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  section.page{ padding:14mm 14mm 12mm; min-height:297mm; box-sizing:border-box; break-after:page; }
+  section.page:last-child{ break-after:auto; }
+
+  /* 表紙 */
+  .cover{ display:flex; flex-direction:column; align-items:center; padding-top:40mm; }
+  .cover h1{ font-size:28pt; letter-spacing:.05em; margin-bottom:4mm; }
+  .cover .sub{ font-size:11pt; color:#555; margin-bottom:20mm; }
+  .cover table{ border-collapse:collapse; font-size:12pt; margin-bottom:16mm; }
+  .cover td{ border:0.3mm solid #999; padding:3mm 8mm; }
+  .cover td.label{ background:#f2f2f2; font-weight:700; text-align:center; }
+  .cover .note{ font-size:9.5pt; color:#777; border-top:.3mm solid #ccc; padding-top:4mm; margin-top:6mm; width:140mm; text-align:center; }
+
+  /* 大問見出し */
+  .cat-head{ color:#fff; padding:2.5mm 5mm; border-radius:1.5mm; margin-bottom:6mm; }
+  .cat-head h2{ font-size:15pt; }
+
+  .qb{ break-inside:avoid; margin-bottom:6mm; padding-bottom:4mm; border-bottom:.2mm dotted #ccc; }
+  .qb .num{ font-weight:800; font-size:11pt; }
+  .qb .qtext{ font-size:10.5pt; line-height:1.6; white-space:pre-line; margin:1.5mm 0 2.5mm; }
+  .qb .imgs{ display:flex; gap:4mm; justify-content:center; margin:2mm 0; }
+  .qb .imgs img{ max-width:65mm; max-height:55mm; border:.2mm solid #ddd; }
+  .qb .opts{ display:flex; flex-wrap:wrap; gap:2.5mm 6mm; font-size:10pt; margin-bottom:2mm; }
+  .qb .ans-box{ font-size:10pt; color:#333; }
+  .qb .line{ border-bottom:.3mm solid #999; height:7mm; margin-top:1mm; }
+  .cat-sansu .qb .work{ height:38mm; border:.2mm dashed #bbb; border-radius:1mm; margin:2mm 0; font-size:8pt; color:#999; padding:1mm 2mm; }
+</style>
+</head>
+<body>
+<section class="page cover">
+  <h1>四科演習 直前模試（理科・社会）</h1>
+  <div class="sub">12/14 四科演習の範囲（雲と雨1・2／工業1・2）から各教科10問</div>
+  <table>
+    <tr><td class="label">名前</td><td style="width:60mm;">&nbsp;</td><td class="label">組</td><td style="width:30mm;">&nbsp;</td></tr>
+    <tr><td class="label">日付</td><td colspan="3">&nbsp;</td></tr>
+  </table>
+  <div class="note">理科10問・社会10問（1問5点・100点満点／目安30〜35分）。算数・国語はこの模試には入れていません。</div>
+</section>
+<div id="cats"></div>
+<script>
+const EXAM = {"rika": [{"id": "km1_b02", "subject": "kumo1_kihon", "month": "202612", "type": "selfjudge", "q": "空気中にふくむことのできる水蒸気の最大量を何といいますか。", "answer": "飽和水蒸気量", "explanation": "空気中にふくむことのできる水蒸気の最大量が飽和水蒸気量です。気温が高くなるほど大きくなります。\n湿度＝（今ふくまれている水蒸気量）÷（飽和水蒸気量）×100 で表されます。"}, {"id": "km1_b03", "subject": "kumo1_kihon", "month": "202612", "q": "湿球温度計が、乾球温度計よりも低い温度を示す理由として正しいものはどれですか。", "options": ["ア：水が蒸発するときに周りから熱をうばうから。", "イ：湿球の温度が周囲の気温より高くなるから。", "ウ：湿球の温度が周囲の気温と同じになるから。", "エ：湿球は温度を正確に測ることができないから。"], "answer": 0, "explanation": "湿球は水でぬらした布を巻いてあり、水が蒸発するときに周りから熱（気化熱）をうばうので、乾球より低い温度を示します。"}, {"id": "km1_b10", "subject": "kumo1_kihon", "month": "202612", "q": "強い雨を短時間に降らせることが多い雲はどれですか。", "options": ["ア：巻雲", "イ：乱層雲", "ウ：積雲", "エ：積乱雲"], "answer": 3, "explanation": "積乱雲は、にわか雨や雷雨のように、強い雨を短時間・せまい範囲に降らせます。"}, {"id": "km1_r08", "subject": "kumo1_renshu", "month": "202612", "type": "input", "qImage": "../images/kumo1_r2_hyo.jpg", "q": "あるとき、乾球温度計が23.0℃、湿球温度計が20.0℃を示していました。このときの湿度は何％ですか。図（湿度表）をもとに答えなさい。", "answer": "75%", "explanation": "乾球が23℃の行と、温度の差が3℃の列が交わるところが湿度です。表の23℃の行は「91・83・75・67・59」なので、差3℃は75％です。"}, {"id": "km1_k02", "subject": "kumo1_kakomon", "month": "202612", "qImage": "../images/kumo1_k1_fig.jpg", "q": "テレビの天気予報で「大気の状態が不安定のため、急な雷雨に警戒して下さい」といわれる。「大気の状態が不安定」とは、空気が自然に上昇しやすい状態をいう。\n日本のある地点のある日（A、B、C）の気温の分布を図に示した（高度0km・0.5km・1.0kmの気温）。それぞれの日、高度0kmにある空気を風船に入れて高度1kmまで持ち上げた。風船の中の空気の温度は、周囲の空気の温度と関係なく、100m持ち上げるたびに1℃ずつ下がる。風船は自由に伸び縮みし、重さは無視できる。いずれの日も高度1kmまでの範囲では雲は発生しなかった。\n\nAの日、0kmの21℃の空気が入った風船を1kmまで持ち上げました。風船の中の空気の温度は11℃です。1kmの周囲の空気の温度（14.5℃）とくらべて、風船の中の空気の温度はどうなりますか。\n（2019 女子学院中）", "options": ["周囲の空気の温度より高くなる", "周囲の空気の温度と同じになる", "周囲の空気の温度より低くなる"], "answer": 2, "explanation": "風船の中は11℃、周囲は14.5℃なので、風船の方が周囲より低くなります。"}, {"id": "km2_b05", "subject": "kumo2_kihon", "month": "202612", "q": "次の文の（　）にあてはまる言葉を、ア〜クから選びなさい。\n風は、気圧の（　⑤　）ところから（　⑥　）ところに向かってふきます。\n⑤にあてはまる言葉は？", "options": ["ア：気圧", "イ：雨量", "ウ：雨量計", "エ：循環", "オ：高い", "カ：低い", "キ：近い", "ク：遠い"], "answer": 4, "explanation": "風は、気圧の高いところから低いところに向かってふきます。"}, {"id": "km2_b12", "subject": "kumo2_kihon", "month": "202612", "q": "「海風」について、正しく説明しているものはどれですか。", "options": ["ア：陸から海に向かってふく風。", "イ：海から陸に向かってふく風。", "ウ：上空で海の方から陸の方に向かってふく風。", "エ：上空で陸の方から海の方に向かってふく風。"], "answer": 1, "explanation": "海風は、昼に海から陸に向かってふく風です。風の名前は「ふいてくる方」でつけます（海からくる風＝海風）。"}, {"id": "km2_r05", "subject": "kumo2_renshu", "month": "202612", "type": "selfjudge", "qImage": "../images/kumo2_r1_fig3.jpg", "q": "図3は、海岸付近でふく風と空気の流れを、あ〜くの矢印で表したものです。\n図3のお、かの風をそれぞれ何といいますか。", "answer": "お：陸風　か：海風", "explanation": "地表付近で陸から海へふく「お」が陸風、海から陸へふく「か」が海風です。\n風の名前は、ふいてくる方の名前をつけます。"}, {"id": "km2_r07", "subject": "kumo2_renshu", "month": "202612", "qImage": "../images/kumo2_r1_fig4.jpg", "q": "日本付近でふく季節風も、大陸と海洋の温度差によって起こる風です。冬にふく風を図4のA〜Dから1つ選び、記号で答えなさい。", "options": ["A", "B", "C", "D"], "answer": 3, "explanation": "冬は大陸が海洋よりも冷えて気圧が高くなるので、大陸から海洋に向かって北西の季節風がふきます。図4では、北西から日本へ向かう D です。"}, {"id": "km2_k01", "subject": "kumo2_kakomon", "month": "202612", "qImage": "../images/kumo2_k_fig1.jpg", "q": "海陸風や季節風の仕組みを理解するために、図1に示した実験を行いました。大きな水そうの底に仕切りをつけ、仕切りの左側に砂をしき、右側に水を入れました。水そうの上側に電球を取りつけ、仕切りの上に線香を立て煙の流れる方向を観察しました。\n電球を点灯させると砂の方が水より早く温まりました。十分に砂と水が温まってから電球を消灯すると砂の方が水より早く冷めました。これは、水にはどのような性質があるためですか。\n（2016 大妻多摩中）", "options": ["①：水は砂より温まりやすく、冷めやすい性質があるため。", "②：水は砂より温まりやすく、冷めにくい性質があるため。", "③：水は砂より温まりにくく、冷めやすい性質があるため。", "④：水は砂より温まりにくく、冷めにくい性質があるため。"], "answer": 3, "explanation": "砂の方が早く温まり、早く冷めたので、水は砂に比べて「温まりにくく、冷めにくい」性質があります。"}], "shakai": [{"id": "kg1_b02", "subject": "kogyo1_kihon", "month": "202612", "type": "selfjudge", "q": "重化学工業の中でも、自動車・船・通信機器・電子部品をつくる工業を何といいますか。", "answer": "機械工業", "explanation": "自動車や船（輸送用機械）、テレビやパソコン（情報通信機械）、カメラや時計（精密機械）、半導体などの電子部品をつくるのが機械工業です。"}, {"id": "kg1_b06", "subject": "kogyo1_kihon", "month": "202612", "type": "selfjudge", "q": "石油から取り出したナフサを使って、さまざまな製品をつくる工業を何といいますか。", "answer": "化学工業（石油化学工業）", "explanation": "石油から取り出したナフサを原料にプラスチックなどをつくるのが石油化学工業（化学工業）です。「石油化学工業」「化学工業」どちらでも正解。"}, {"id": "kg1_r04", "subject": "kogyo1_renshu", "month": "202612", "type": "selfjudge", "qImage": "../images/kogyo1_r1_map.jpg", "q": "地図の工場（製鉄所）が海沿いに多い理由を、「原料」・「製品」という言葉を使って簡潔にまとめなさい。", "answer": "（例）原料や製品の輸出入に船を利用しているから。", "explanation": "製鉄所の原料（鉄鉱石・石炭）はほとんど輸入で、重い鉄鋼製品も船で運びます。そのため船が使える海ぞいに多くあります。\n「原料」「製品」を使って、船で運ぶ（輸入・輸出）ことが書けていれば正解。"}, {"id": "kg1_k01", "subject": "kogyo1_kakomon", "month": "202612", "qImage": "../images/kogyo1_k1_maps.jpg", "q": "ア〜エは、ある工場の分布を示したものです。このうち、IC工場の分布を示しているものはどれですか。\n（2016 駒場東邦中）", "options": ["ア", "イ", "ウ", "エ"], "answer": 0, "explanation": "IC（集積回路）は小さく軽くて高いので、飛行機やトラックで運んでも利益が出ます。そのため、九州や東北の空港・高速道路の近くなど、内陸にも全国に広く散らばっているアがIC工場です。\nイ・エのように海ぞいの決まった場所に集まっているのは、製鉄所や石油化学コンビナートです。"}, {"id": "kg1_k03", "subject": "kogyo1_kakomon", "month": "202612", "qImage": "../images/kogyo1_k3_maps.jpg", "q": "資料は、日本国内の石油化学コンビナート、自動車組立工場、高炉一貫製鉄所の所在地を示したものです。①〜③の工場の組み合わせとして正しいものはどれですか。\n（2020 洗足学園中）", "options": ["A：①石油化学コンビナート　②自動車組立工場　③高炉一貫製鉄所", "B：①石油化学コンビナート　②高炉一貫製鉄所　③自動車組立工場", "C：①自動車組立工場　②石油化学コンビナート　③高炉一貫製鉄所", "D：①自動車組立工場　②高炉一貫製鉄所　③石油化学コンビナート", "E：①高炉一貫製鉄所　②石油化学コンビナート　③自動車組立工場", "F：①高炉一貫製鉄所　②自動車組立工場　③石油化学コンビナート"], "answer": 5, "explanation": "①は北海道（室蘭）にもあり、海ぞいの数か所に限られるので高炉一貫製鉄所。\n②は東北や九州にもあり、愛知県や関東に集まっているので自動車組立工場。\n③は太平洋ベルトの海ぞい（臨海部）に集まっているので石油化学コンビナートです。"}, {"id": "kg2_b01", "subject": "kogyo2_kihon", "month": "202612", "type": "selfjudge", "q": "日本で最も工業生産額が高く、とくに自動車工業がさかんな工業地帯はどこですか。", "answer": "中京工業地帯", "explanation": "中京工業地帯（愛知県・三重県・岐阜県南部）は全国の約18％をしめる日本一の工業地帯です（2020年）。豊田市の自動車工業を中心に、機械工業が約7割（68.1％）をしめます。"}, {"id": "kg2_b05", "subject": "kogyo2_kihon", "month": "202612", "type": "selfjudge", "q": "関東地方の北側に広がる、1990年以降発達した比較的新しい工業地域はどこですか。", "answer": "関東内陸工業地域", "explanation": "関東内陸工業地域（埼玉県・栃木県・群馬県）は、京浜の工場用地不足から内陸に工場が進出し、高速道路の整備とともに自動車・電気機械・電子工業が発達しました。「北関東工業地域」とよぶこともあります。"}, {"id": "kg2_b15", "subject": "kogyo2_kihon", "month": "202612", "qImage": "../images/kogyo2_b2_map.jpg", "q": "地図の④にあてはまる工業地帯・工業地域はどれですか。", "options": ["中京工業地帯", "阪神工業地帯", "京浜工業地帯", "北九州工業地帯（地域）", "関東内陸工業地域", "京葉工業地域", "東海工業地域", "瀬戸内工業地域"], "answer": 5, "explanation": "④は千葉県の東京湾沿岸に広がる京葉工業地域です。\n赤っぽい色が工業地帯（三大工業地帯と北九州）、青っぽい色が工業地域です。"}, {"id": "kg2_r10", "subject": "kogyo2_renshu", "month": "202612", "qImage": "../images/kogyo2_r2_map.jpg", "q": "次の文は、地図中のア〜ケのいずれかの工業地帯・工業地域について述べたものです。説明している工業地帯・地域を選びなさい。\nⅥ…瀬戸内海に面した地域に広がる工業地域である。", "options": ["ア", "イ", "ウ", "エ", "オ", "カ", "キ", "ク", "ケ"], "answer": 1, "explanation": "イは瀬戸内工業地域です。\n地図：ア北九州・イ瀬戸内・ウ阪神・エ北陸・オ中京・カ東海・キ京浜・ク京葉・ケ関東内陸。"}, {"id": "kg2_k01", "subject": "kogyo2_kakomon", "month": "202612", "q": "産業別人口は、仕事をしている人を産業ごとに分けて人数（割合）を示したものです。\n第一次産業：農業・漁業など／第二次産業：工業・建設業など／第三次産業：商業・サービス業など\n表のあ〜うは、北海道・神奈川県・愛知県の2005年の産業別人口の割合です（同じ記号は2度使えません）。\nあ：第一次7.7％・第二次19.0％・第三次71.3％\nい：第一次1.0％・第二次23.7％・第三次72.1％\nう：第一次2.8％・第二次34.4％・第三次61.3％\n北海道を示しているものはどれですか。\n（2013 桐朋中）", "options": ["あ", "い", "う"], "answer": 0, "explanation": "第一次産業（農業・漁業）が7.7％と高いあ＝北海道。\n第二次産業（工業）が34.4％と高いう＝工業出荷額日本一の中京工業地帯がある愛知県。\n残るい＝神奈川県（第一次が1.0％と低く、第三次が高い都会）。"}]};
+const CAT_LABEL = {"shakai": "社会", "rika": "理科", "kokugo": "国語", "sansu": "算数"};
+const CAT_COLOR = {"shakai": "#1d4ed8", "rika": "#065f46", "kokugo": "#3730a3", "sansu": "#be185d"};
+const CAT_ORDER = ["rika", "shakai"];
+
+function renderQ(q, n) {
+  const d = document.createElement('div');
+  d.className = 'qb';
+  let html = `<div class="num">問${n}</div><div class="qtext"></div>`;
+  if (q.qImage || q.qImage2) {
+    html += '<div class="imgs">';
+    if (q.qImage) html += `<img src="${q.qImage}">`;
+    if (q.qImage2) html += `<img src="${q.qImage2}">`;
+    html += '</div>';
+  }
+  const type = q.type || 'choice';
+  if (type === 'choice') {
+    html += '<div class="opts">' + q.options.map(o => `<span>${o}</span>`).join('') + '</div>';
+    html += '<div class="ans-box">答え（　　　　）</div>';
+  } else if (type === 'selfjudge') {
+    html += '<div class="line"></div><div class="line"></div>';
+  } else {
+    if (q.subject && q.subject.startsWith('suiri') === false && q.type === 'input') html += '<div class="work">計算スペース</div>';
+    html += '<div class="ans-box">答え</div><div class="line"></div>';
+  }
+  d.innerHTML = html;
+  d.querySelector('.qtext').textContent = q.q;
+  return d;
+}
+
+let daimon = 0;
+for (const cat of CAT_ORDER) {
+  daimon++;
+  const page = document.createElement('section');
+  page.className = 'page cat-' + cat;
+  const head = document.createElement('div');
+  head.className = 'cat-head';
+  head.style.background = CAT_COLOR[cat];
+  head.innerHTML = `<h2>大問${daimon}　${CAT_LABEL[cat]}</h2>`;
+  page.appendChild(head);
+  EXAM[cat].forEach((q, i) => page.appendChild(renderQ(q, i + 1)));
+  document.getElementById('cats').appendChild(page);
+}
+</script>
+</body>
+</html>
