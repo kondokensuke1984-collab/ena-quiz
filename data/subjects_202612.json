@@ -173,5 +173,141 @@
 "category": "shakai",
 "month": "202612",
 "parent": "kosan"
+},
+"kakuchu12": {
+"label": "角柱と円柱",
+"icon": "🧊",
+"tag": "tag-kakuchu12",
+"category": "sansu",
+"month": "202612",
+"isGroup": true
+},
+"kakuchu12_kihon": {
+"label": "基本問題",
+"icon": "📝",
+"tag": "tag-kakuchu12",
+"category": "sansu",
+"month": "202612",
+"parent": "kakuchu12"
+},
+"kakuchu12_renshu": {
+"label": "練習問題",
+"icon": "✏️",
+"tag": "tag-kakuchu12",
+"category": "sansu",
+"month": "202612",
+"parent": "kakuchu12"
+},
+"kakuchu12_kakomon": {
+"label": "過去問演習",
+"icon": "📋",
+"tag": "tag-kakuchu12",
+"category": "sansu",
+"month": "202612",
+"parent": "kakuchu12"
+},
+"hayasa12a": {
+"label": "速さ１",
+"icon": "🏃",
+"tag": "tag-hayasa12a",
+"category": "sansu",
+"month": "202612",
+"isGroup": true
+},
+"hayasa12a_kihon": {
+"label": "基本問題",
+"icon": "📝",
+"tag": "tag-hayasa12a",
+"category": "sansu",
+"month": "202612",
+"parent": "hayasa12a"
+},
+"hayasa12a_renshu": {
+"label": "練習問題",
+"icon": "✏️",
+"tag": "tag-hayasa12a",
+"category": "sansu",
+"month": "202612",
+"parent": "hayasa12a"
+},
+"hayasa12a_kakomon": {
+"label": "過去問演習",
+"icon": "📋",
+"tag": "tag-hayasa12a",
+"category": "sansu",
+"month": "202612",
+"parent": "hayasa12a"
+},
+"hayasa12b": {
+"label": "速さ２",
+"icon": "⏱️",
+"tag": "tag-hayasa12b",
+"category": "sansu",
+"month": "202612",
+"isGroup": true
+},
+"hayasa12b_kihon": {
+"label": "基本問題",
+"icon": "📝",
+"tag": "tag-hayasa12b",
+"category": "sansu",
+"month": "202612",
+"parent": "hayasa12b"
+},
+"hayasa12b_renshu": {
+"label": "練習問題",
+"icon": "✏️",
+"tag": "tag-hayasa12b",
+"category": "sansu",
+"month": "202612",
+"parent": "hayasa12b"
+},
+"hayasa12b_kakomon": {
+"label": "過去問演習",
+"icon": "📋",
+"tag": "tag-hayasa12b",
+"category": "sansu",
+"month": "202612",
+"parent": "hayasa12b"
+},
+"mainichi12": {
+"label": "毎日の計算",
+"icon": "📅",
+"tag": "tag-mainichi12",
+"category": "sansu",
+"month": "202612",
+"isGroup": true
+},
+"mainichi12_no1": {
+"label": "No.1",
+"icon": "1️⃣",
+"tag": "tag-mainichi12",
+"category": "sansu",
+"month": "202612",
+"parent": "mainichi12"
+},
+"mainichi12_no2": {
+"label": "No.2",
+"icon": "2️⃣",
+"tag": "tag-mainichi12",
+"category": "sansu",
+"month": "202612",
+"parent": "mainichi12"
+},
+"mainichi12_no3": {
+"label": "No.3",
+"icon": "3️⃣",
+"tag": "tag-mainichi12",
+"category": "sansu",
+"month": "202612",
+"parent": "mainichi12"
+},
+"mainichi12_no4": {
+"label": "No.4",
+"icon": "4️⃣",
+"tag": "tag-mainichi12",
+"category": "sansu",
+"month": "202612",
+"parent": "mainichi12"
 }
 }
