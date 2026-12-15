@@ -2305,6 +2305,69 @@ function renderArmadilloSVG(level, fillPct, size, opts) {
   return petWrapSVG(L, size, bg, deco, body);
 }
 
+function renderKangarooSVG(level, fillPct, size, opts) {
+  opts = opts || {};
+  const sil = !!opts.silhouette, L = Math.max(1, level | 0);
+  const pal = { fur:'#d6a46c', furDark:'#a8713d', belly:'#fbe7c6', head:'#deb07a', line:'#4a2c14', eye:'#1c1917',
+                nose:'#5b3a1e', blush:'#fda4af', inEar:'#f9c6b4', watch:'#f1f5f9', watchLine:'#334155', hand:'#ef4444',
+                block:'#7dd3fc', blockDark:'#0284c7', can:'#fcd34d', canDark:'#b45309', meter:'#22c55e',
+                crown:'#fbbf24', star:'#fde68a', egg:'#fff7ed' };
+  const c = sil ? petSilPalette(pal) : pal;
+  const bg = petRingBG(fillPct, '#f97316', sil);
+  const deco = petCommonDeco(L, opts.stars, c.star, sil);
+  let body;
+  if (L === 1) {
+    body = petEggBody(c, `
+      <circle cx="100" cy="76" r="11" fill="${c.watch}" stroke="${c.watchLine}" stroke-width="2"/>
+      <path d="M97 63 h6" stroke="${c.watchLine}" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M100 76 v-7 M100 76 l5 3" stroke="${c.hand}" stroke-width="1.8" stroke-linecap="round"/>`);
+  } else {
+    const watch = L >= 3 ? `<g transform="translate(44 146)">
+        <path d="M-3 -17 h6" stroke="${c.watchLine}" stroke-width="3" stroke-linecap="round"/>
+        <circle r="14" fill="${c.watch}" stroke="${c.watchLine}" stroke-width="2.2"/>
+        <path d="M0 -10 v2 M10 0 h-2 M0 10 v-2 M-10 0 h2" stroke="${c.watchLine}" stroke-width="1.6"/>
+        <path d="M0 0 v-8 M0 0 l6 4" stroke="${c.hand}" stroke-width="2" stroke-linecap="round"/>
+        <circle r="1.8" fill="${c.watchLine}"/>
+      </g>` : '';
+    const blocks = L >= 4 ? `<g>
+        <path d="M146 186 v-22 l8 -6 h18 v22 l-8 6 z" fill="${c.block}" stroke="${c.blockDark}" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M146 164 h18 l8 -6 M164 164 v22" fill="none" stroke="${c.blockDark}" stroke-width="1.6"/>
+        <ellipse cx="164" cy="138" rx="10" ry="4" fill="${c.can}" stroke="${c.canDark}" stroke-width="1.6"/>
+        <path d="M154 138 v18 q10 6 20 0 v-18" fill="${c.can}" stroke="${c.canDark}" stroke-width="1.6"/>
+      </g>` : '';
+    const meter = L >= 5 ? `<g transform="translate(160 104)">
+        <path d="M-16 6 a16 16 0 0 1 32 0 z" fill="#ffffff" stroke="${c.watchLine}" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M-12 4 a12 12 0 0 1 6 -9" fill="none" stroke="${c.meter}" stroke-width="3"/>
+        <path d="M6 -9 a12 12 0 0 1 6 13" fill="none" stroke="${c.hand}" stroke-width="3"/>
+        <path d="M0 5 L9 -6" stroke="${c.watchLine}" stroke-width="2" stroke-linecap="round"/>
+      </g>` : '';
+    const crown = L >= 6 ? `<path d="M84 86 L88 70 L96 80 L100 66 L104 80 L112 70 L116 86 Z" fill="${c.crown}" stroke="${c.line}" stroke-width="1.6" stroke-linejoin="round"/>` : '';
+    const lines = L >= 3 ? `<path d="M24 120 h14 M20 130 h12 M26 110 h10" stroke="${c.furDark}" stroke-width="2" stroke-linecap="round" opacity="0.6"/>` : '';
+    body = `
+      ${lines}
+      <path d="M124 164 q30 4 34 22 q-18 -2 -36 -12 z" fill="${c.furDark}" stroke="${c.line}" stroke-width="2.2" stroke-linejoin="round"/>
+      <ellipse cx="100" cy="152" rx="30" ry="32" fill="${c.fur}" stroke="${c.line}" stroke-width="3"/>
+      <ellipse cx="100" cy="158" rx="19" ry="22" fill="${c.belly}"/>
+      <path d="M86 162 q14 10 28 0" fill="none" stroke="${c.furDark}" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="80" cy="184" rx="16" ry="6" fill="${c.furDark}" stroke="${c.line}" stroke-width="2"/>
+      <ellipse cx="120" cy="184" rx="16" ry="6" fill="${c.furDark}" stroke="${c.line}" stroke-width="2"/>
+      <path d="M78 138 q-8 6 -6 14 M122 138 q8 6 6 14" fill="none" stroke="${c.line}" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="84" cy="78" rx="7" ry="20" fill="${c.head}" stroke="${c.line}" stroke-width="2" transform="rotate(-14 84 78)"/>
+      <ellipse cx="84" cy="80" rx="3.4" ry="13" fill="${c.inEar}" transform="rotate(-14 84 80)"/>
+      <ellipse cx="116" cy="78" rx="7" ry="20" fill="${c.head}" stroke="${c.line}" stroke-width="2" transform="rotate(14 116 78)"/>
+      <ellipse cx="116" cy="80" rx="3.4" ry="13" fill="${c.inEar}" transform="rotate(14 116 80)"/>
+      <circle cx="100" cy="110" r="25" fill="${c.head}" stroke="${c.line}" stroke-width="2.5"/>
+      <ellipse cx="100" cy="122" rx="12" ry="9" fill="${c.belly}" stroke="${c.line}" stroke-width="1.6"/>
+      <ellipse cx="81" cy="118" rx="5" ry="3.5" fill="${c.blush}" opacity="0.75"/>
+      <ellipse cx="119" cy="118" rx="5" ry="3.5" fill="${c.blush}" opacity="0.75"/>
+      ${petEyes(c, sil, 90, 110, 106, 4.2)}
+      <ellipse cx="100" cy="118" rx="4" ry="2.8" fill="${c.nose}"/>
+      <path d="M95 125 q5 4 10 0" fill="none" stroke="${c.line}" stroke-width="1.6" stroke-linecap="round"/>
+      ${crown}${watch}${blocks}${meter}`;
+  }
+  return petWrapSVG(L, size, bg, deco, body);
+}
+
 // ホームの育成カード
 // ============================================================
 
@@ -2347,4 +2410,5 @@ window.CHARS = {
   mole: renderMoleSVG,
   seal: renderSealSVG,
   armadillo: renderArmadilloSVG,
+  kangaroo: renderKangarooSVG,
 };

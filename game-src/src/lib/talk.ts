@@ -48,6 +48,7 @@ export const PERSONA: Record<CharKey, { type: Persona; tag: string }> = {
   mole: { type: 'nonbiri', tag: 'ほりほり…' },
   seal: { type: 'yasashi', tag: 'キュ〜♪' },
   armadillo: { type: 'shikkari', tag: 'カチッ！' },
+  kangaroo: { type: 'genki', tag: 'ピョーン！' },
 };
 
 export interface TalkCtx {
