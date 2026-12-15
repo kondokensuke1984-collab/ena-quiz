@@ -13,12 +13,12 @@
 // ============================================================
 const FOREST_W = 34, FOREST_H = 26;
 const FOREST_ENC_MIN = 4;                                   // たたかいの あと この歩数は 出ない
-const FOREST_ENC = { '.': 0.05, '"': 0.10, 'T': 0.12, 'o': 0.07, 'r': 0.03, 's': 0.07, 'c': 0.08, 'v': 0.08, 'y': 0.09 };   // 1歩ごとの 出やすさ（みち・はしは 出ない。o r おしろ・s うみべ・c うみの どうくつ・v かざん・y そらの くも）
+const FOREST_ENC = { '.': 0.05, '"': 0.10, 'T': 0.12, 'o': 0.07, 'r': 0.03, 's': 0.07, 'c': 0.08, 'v': 0.08, 'y': 0.09, '7': 0.07 };   // 1歩ごとの 出やすさ（みち・はしは 出ない。o r おしろ・s うみべ・c うみの どうくつ・v かざん・y そらの くも）
 const FOREST_STEP = 0.2;                                    // 1マス あるく 秒
 const FOREST_BOSS_DAILY = 5, FOREST_BOSS_FIRST = 10;
 const FOREST_BOSS_CHAR = 'bear', FOREST_BOSS_NAME = 'もりのぬし ビッグベア';
 const FOREST_GUARD_NAME = 'どうくつの ばんにん';
-const FOREST_WALK = '.";T=Borscahveyt8246j';                        // あるける マス（o いしの ゆか・r じゅうたん は おしろ、s すなはま・c どうくつ・v かざんの ゆか・e かざんの はし、y くも・t いしだたみ・8246 かぜ・j にじの はし は そらの しろ）
+const FOREST_WALK = '.";T=Borscahveyt8246j57';                        // あるける マス（o いしの ゆか・r じゅうたん は おしろ、s すなはま・c どうくつ・v かざんの ゆか・e かざんの はし、y くも・t いしだたみ・8246 かぜ・j にじの はし は そらの しろ）
 // 🏰 おしろに はいる じょうけん（かぎ ＋ 島の たてもの ＋ これまでに たおした モンスター）
 const FOREST_CASTLE_BUILD = 7, FOREST_CASTLE_KILLS = 30;
 let fz = null;          // いまの ちず（森＝forestBuild／おしろ＝forestCastleMap。fz.area で わかる）
@@ -366,7 +366,7 @@ function forestMusic() {
   return a === 'castle' ? (forestPeace() ? 'peace' : 'castle') : a === 'beach' ? 'beach' : a === 'seacave' ? (forestUmiPeace() ? 'peace' : 'seacave')
     : a === 'base' ? (forestBasePeace() ? 'peace' : 'base')
     : a === 'volcano' ? (forestVolcanoPeace() ? 'peace' : 'volcano')
-    : a === 'sky' ? (forestSkyPeace() ? 'peace' : 'sky') : 'field';
+    : a === 'sky' ? (forestSkyPeace() ? 'peace' : 'sky') : a === 'special' ? 'snow' : 'field';
 }
 
 // 🏰 おしろに はいる じょうけん
@@ -406,6 +406,7 @@ function forestCastleTodo() {
 function forestGoal() {
   const f = save.forest, a = forestArea(), today = todayKey();
   if (a === 'sky') return forestSkyGoal();
+  if (a === 'special') return forestSpecialGoal();
   if (a === 'volcano') {
     if (forestVolcanoPeace() && !forestSkyPeace()) return { at: VOLCANO_BALLOON, h: 2.4, text: '🎈 ききゅうに のって、雲の 上の そらの しろへ いこう！' };
     if (forestVolcanoPeace() && f.volcanoDay !== today) return { at: VOLCANO_SPOTS.boss, h: 2.8, text: '🕊 へいわな かざん。おくの フレイムドラゴンに 2かい はなしかけると しょうぶ！' };
@@ -470,6 +471,7 @@ function forestLoad() {
     : a === 'base' ? forestBaseMap()
     : a === 'volcano' ? forestVolcanoMap()
     : a === 'sky' ? forestSkyMap()
+    : a === 'special' ? forestSpecialMap()
     : a === 'seacave' ? forestVillagers(forestFixedMap(SEACAVE_ROWS, 'seacave', SEACAVE_SPOTS.start, 'G'), SEACAVE_VILLAGERS, save.umiPeace)
     : fzField;
   if (fz !== fzField) fz.day = f.day;
@@ -494,7 +496,7 @@ function forestSeen(x, y) {
   return f.tower || (f.seen || '')[y * FOREST_W + x] === '1';
 }
 // あけた たからばこ（おしろ 'c:x,y'・うみべ 'b:x,y'・うみの どうくつ 's:x,y'・かざん 'v:x,y' で 森と わける）
-function forestChestPrefix() { return { castle: 'c:', beach: 'b:', seacave: 's:', base: 'a:', volcano: 'v:', sky: 'y:' }[forestArea()] || ''; }
+function forestChestPrefix() { return { castle: 'c:', beach: 'b:', seacave: 's:', base: 'a:', volcano: 'v:', sky: 'y:', special: 'x:' }[forestArea()] || ''; }
 function forestChestKey(x, y) { return forestChestPrefix() + x + ',' + y; }
 function forestChestOpened(x, y) { return (save.forest.opened || []).includes(forestChestKey(x, y)); }
 
@@ -512,6 +514,7 @@ function forestMapPanel() {
     '</button>' +
     (typeof FOREST_DEX_ORDER !== 'undefined'
       ? '<button class="btn" onclick="forestDexOpen()" style="text-align:center; background:#fff; margin-top:8px;">📖 モンスターずかん ' + forestDexCount() + ' / ' + FOREST_DEX_ORDER.length + '</button>' : '') +
+    (typeof forestSpecialPanel === 'function' ? forestSpecialPanel() : '') +
     '<div style="margin-top:7px; font-size:11.5px; color:#14532d; font-weight:800;">🏰 おしろに はいる じょうけん：' +
       (forestPeace() ? '🕊 へいわに なった！ おうざのまの ひみつの とびらから うみべへ いけるよ'
       : forestCastleNeed() ? forestCastleNeed().line : '🏝 たてもの✓　⚔️ モンスター✓（あとは 🗝 かぎ！）') + '</div>' +
@@ -525,12 +528,12 @@ function enterForest() {
   forestLoad();
   forestMapOpen = false;
   persist();
-  forestShow(forestArea() === 'sky' ? 'そらの しろに もどってきた。' : forestArea() === 'volcano' ? 'マグマの かざんに もどってきた。'
+  forestShow(forestArea() === 'special' ? '❄️ ゆきの しれんに もどってきた。' : forestArea() === 'sky' ? 'そらの しろに もどってきた。' : forestArea() === 'volcano' ? 'マグマの かざんに もどってきた。'
     : forestArea() === 'beach' ? 'うみべに もどってきた。' : forestArea() === 'seacave' ? 'うみの どうくつに もどってきた。'
     : forestInBase() ? (forestBasePeace() ? 'さばくの まちに もどってきた。' : '🏜 アジトに もどってきた。みつからないように…')
     : forestInCastle() ? 'おしろの なかに もどってきた。'
     : save.forest.key ? 'もりに もどってきた。おしろへ いこう！' : 'もりに はいった。どうくつの ばんにんが しろの かぎを もっているらしい…');
-  if (forestPeace()) forestWarpOpen(true);   // 🧭 おしろを クリアした ひとは はじめる ばしょを えらべる
+  if (forestPeace() && forestArea() !== 'special') forestWarpOpen(true);   // 🧭 おしろを クリアした ひとは はじめる ばしょを えらべる
 }
 
 // ── 🧭 いどう（クリアした ステージから はじめられる）──
@@ -544,7 +547,7 @@ function forestWarps() {
     { area: 'base', icon: '🏜', name: 'さばくの アジト', pos: BASE_SPOTS.start, dir: 'up', on: forestUmiPeace(), lock: 'うみのぬしを たおすと えらべるよ', msg: '' },
     { area: 'volcano', icon: '🌋', name: 'マグマの かざん', pos: VOLCANO_SPOTS.start, dir: 'up', on: forestBasePeace(), lock: 'さばくの アジトを クリアすると えらべるよ', msg: '🌋 マグマの かざんに きた。' },
     { area: 'sky', icon: '☁️', name: 'そらの しろ', pos: SKY_SPOTS.start, dir: 'left', on: forestSkyPeace(), lock: 'かざんの 🎈 ききゅうで のぼって、そらのぬしを たおすと えらべるよ', msg: '☁️ そらの しろに きた。' },
-  ];
+  ].concat(forestSpecialOpen() ? [{ area: 'special', icon: '❄️', name: 'スペシャルステージ（12/18 学力判定）', pos: SPECIAL_SPOTS.start, dir: 'up', on: true, msg: '' }] : []);
 }
 function forestWarpOpen(onEnter) {
   forestWarpClose();
@@ -573,6 +576,7 @@ function forestWarpGo(i) {
   if (p.area === forestArea() && p.area !== 'field') return;
   forestMapOpen = false;
   if (p.area === 'base') return forestBaseGo();   // 🏜 さくせんの むせんから
+  if (p.area === 'special') return forestSpecialGo();   // ❄️ js/forest_special.js
   forestGoArea(p.area, p.pos, p.dir, p.msg);
 }
 
@@ -647,11 +651,11 @@ function forestHud() {
   lv.textContent = 'ルナ Lv ' + save.lv + '　HP ' + Math.max(0, save.hp) + ' / ' + maxHp();
   document.getElementById('fz-hpbar').style.width = pct(save.hp, maxHp()) + '%';
   const wb = document.getElementById('fz-warpbtn');
-  if (wb) wb.style.display = forestPeace() ? '' : 'none';
+  if (wb) wb.style.display = forestPeace() || forestSpecialOpen() ? '' : 'none';
   const f = save.forest;
   forestBaseHudButtons();
   if (forestInBase()) { document.getElementById('fz-items').textContent = forestBaseHudText(); document.getElementById('fz-goal').textContent = forestGoal().text; return; }
-  const volInfo = forestArea() === 'sky' ? forestSkyHud() : forestArea() === 'volcano'
+  const volInfo = forestArea() === 'special' ? forestSpecialHud() : forestArea() === 'sky' ? forestSkyHud() : forestArea() === 'volcano'
     ? (forestVolcanoPeace() ? '🕊 へいわな かざん　' : '🌋 マグマの かざん　❄️ クリスタル ' + forestVolcanoCrystals().length + ' / ' + VOLCANO_CRYSTALS.length + '　')
     : '';
   document.getElementById('fz-items').textContent =
@@ -679,9 +683,10 @@ function forestDrawMap() {
   if (!forestMapOpen) { box.innerHTML = ''; return; }
   box.innerHTML = '<div class="fz-mapwrap" onclick="toggleForestMap()">' +
     '<div class="panel" style="text-align:center;" onclick="event.stopPropagation()">' +
-      '<b>🗺️ ' + ({ castle: 'おしろ', beach: 'うみべ', seacave: 'うみの どうくつ', base: 'さばくの アジト', volcano: 'マグマの かざん', sky: 'そらの しろ' }[forestArea()] || 'まよいの森') + 'の ちず</b>' +
+      '<b>🗺️ ' + ({ castle: 'おしろ', beach: 'うみべ', seacave: 'うみの どうくつ', base: 'さばくの アジト', volcano: 'マグマの かざん', sky: 'そらの しろ', special: 'ゆきの しれん' }[forestArea()] || 'まよいの森') + 'の ちず</b>' +
       '<canvas id="fz-mini" class="fz-mini"></canvas>' +
-      (forestArea() === 'sky' ? '<div style="font-size:11px; color:#64748b;">🔴 ルナ　🟡 いま いく ところ　⚡ そらのぬし　🔔 かね　⬆ かぜ　🌈 にじの はし　📖 ほんだい　🎈 ききゅう</div>'
+      (forestArea() === 'special' ? '<div style="font-size:11px; color:#64748b;">🔴 ルナ　🟡 いま いく ところ　🧊 こおりの もん　🐉 ふゆのぬし　🎄 もみの き　☕ ココア　📦 たからばこ　🚪 もりへ</div>'
+      : forestArea() === 'sky' ? '<div style="font-size:11px; color:#64748b;">🔴 ルナ　🟡 いま いく ところ　⚡ そらのぬし　🔔 かね　⬆ かぜ　🌈 にじの はし　📖 ほんだい　🎈 ききゅう</div>'
       : forestArea() === 'volcano' ? '<div style="font-size:11px; color:#64748b;">🔴 ルナ　🟡 いま いく ところ　🐉 かざんのぬし　❄️ クリスタル　⛲ おんせん　📦 たからばこ　🚁 ヘリ</div>'
       : forestArea() === 'beach' ? '<div style="font-size:11px; color:#64748b;">🔴 ルナ　🟡 いま いく ところ　🕳 うみの どうくつ　🪜 おしろへ　📦 たからばこ　🌴 やしの き</div>'
       : forestArea() === 'seacave' ? '<div style="font-size:11px; color:#64748b;">🔴 ルナ　🟡 いま いく ところ　🐙 うみのぬし　📦 たからばこ　🪜 でぐち</div>'
@@ -712,11 +717,13 @@ const FOREST_COLOR = { '#': '#14532d', '^': '#8d7b68', '~': '#3b82f6', 'X': '#9c
   'v': '#5c3a30', 'e': '#a8a29e', 'g': '#291d1a', 'm': '#f97316', 'i': '#38bdf8', 'd': '#5c3a30', 'z': '#374151', 'l': '#5c3a30',
   // そらの しろ
   'x': '#7dd3fc', 'y': '#f8fafc', 't': '#e7e5e4', 'n': '#f8fafc', 'j': '#f9a8d4', 'q': '#e7e5e4', 'f': '#f8fafc',
-  '8': '#a5f3fc', '2': '#a5f3fc', '4': '#a5f3fc', '6': '#a5f3fc' };
+  '8': '#a5f3fc', '2': '#a5f3fc', '4': '#a5f3fc', '6': '#a5f3fc',
+  // ❄️ ゆきの しれん
+  '9': '#7dd3fc', '5': '#cbd5e1', '7': '#f8fafc', '1': '#38bdf8', '0': '#f8fafc', '%': '#92400e', '&': '#f8fafc' };
 const FOREST_EMOJI = { '#': '🌲', '^': '⛰️', 'T': '🌳', 'X': '', 'K': '🏰', 'C': '🕳️', 'R': '🗼', 'W': '⛲', 'F': '⛺', 'P': '🪧', '$': '📦',
   'L': '🔥', 'N': '👑', 'D': '🚪', 'M': '📦', 'I': '🏛️', 'V': '😊', 'k': '🪨', 'p': '🌴', 'U': '🕳️', 'E': '🪜', 'Q': '🐙', 'Y': '🪜',
   'h': '🌾', 'J': '🔒', 'A': '📦', 'O': '🕶️', 'Z': '🚁', 'u': '🚤', 'i': '❄️', 'd': '🐉', 'z': '🚁',
-  'l': '🎈', 'n': '🔔', 'j': '🌈', 'q': '⚡', 'f': '📖', '8': '⬆️', '2': '⬇️', '4': '⬅️', '6': '➡️' };
+  'l': '🎈', 'n': '🔔', 'j': '🌈', 'q': '⚡', 'f': '📖', '8': '⬆️', '2': '⬇️', '4': '⬅️', '6': '➡️', '1': '🧊', '0': '🐉', '%': '🚪', '&': '🎄' };
 // ちず（ちいさい）と、WebGL が ない 端末の 画面を 2D で かく
 function forestPaint2D(g, ox, oy, cols, rows, k, mini) {
   const f = save.forest;
@@ -726,16 +733,16 @@ function forestPaint2D(g, ox, oy, cols, rows, k, mini) {
     const inMap = x >= 0 && y >= 0 && x < fz.W && y < fz.H;
     const castle = forestInCastle();
     let t = forestTile(x, y);
-    if ((t === '$' || t === 'M') && forestChestOpened(x, y)) t = castle ? 'o' : forestArea() === 'beach' ? 's' : forestArea() === 'seacave' ? 'c' : forestArea() === 'volcano' ? 'v' : forestArea() === 'sky' ? 'y' : '.';
+    if ((t === '$' || t === 'M') && forestChestOpened(x, y)) t = castle ? 'o' : forestArea() === 'beach' ? 's' : forestArea() === 'seacave' ? 'c' : forestArea() === 'volcano' ? 'v' : forestArea() === 'sky' ? 'y' : forestArea() === 'special' ? '7' : '.';
     if (t === 'S' && !forestPeace()) t = 'H';     // へいわに なるまでは ただの かべ
     if (t === 'S') t = 'D';
     const seen = !mini || !inMap || forestSeen(x, y);
-    const floorC = { castle: FOREST_COLOR.o, beach: FOREST_COLOR.s, seacave: FOREST_COLOR.c, base: FOREST_COLOR.a, volcano: FOREST_COLOR.v, sky: FOREST_COLOR.y }[forestArea()];
+    const floorC = { castle: FOREST_COLOR.o, beach: FOREST_COLOR.s, seacave: FOREST_COLOR.c, base: FOREST_COLOR.a, volcano: FOREST_COLOR.v, sky: FOREST_COLOR.y, special: FOREST_COLOR['7'] }[forestArea()];
     g.fillStyle = !seen ? '#0f172a' : floorC && '$MWVl'.includes(t) ? floorC : t === '~' && forestArea() === 'seacave' ? '#0ea5e9' : FOREST_COLOR[t] || '#86d36b';
     g.fillRect(c * k, r * k, k + 0.5, k + 0.5);
     if (!seen) continue;
     const e = FOREST_EMOJI[t];
-    if (e && (!mini || 'KCRW$NDMLUEQYpJAOZuidzlnqfj'.includes(t))) {
+    if (e && (!mini || 'KCRW$NDMLUEQYpJAOZuidzlnqfj10%&'.includes(t))) {
       g.font = Math.round(k * (mini ? 1.25 : 0.8)) + 'px sans-serif';
       g.fillText(e, c * k + k / 2, r * k + k / 2 + 1);
     }
@@ -837,6 +844,7 @@ function forestSearch() {
 function forestInteract(x, y, t) {
   const f = save.forest;
   if (forestBaseInteract(x, y, t)) return;   // 🏜 アジト・ボート（js/forest_base.js）
+  if (forestSpecialInteract(x, y, t)) return;   // ❄️ ゆきの しれん（js/forest_special.js）
   if (forestSkyInteract(x, y, t)) return;    // ☁️ そらの しろ・かざんの ききゅう（js/forest_sky.js）
   if (t === 'W' && forestSkySpring()) return;   // 💧 しずくが もりの いずみに かえってきた（1かいだけ）
   if (t === 'W') {
@@ -1839,6 +1847,7 @@ async function forest3DInit() {
     if (fz.area === 'seacave') return buildSeacave();
     if (fz.area === 'base') return buildBase();
     if (fz.area === 'volcano') return buildVolcano();
+    if (fz.area === 'special') return forestSpecialBuild3D({ THREE, scene, world, hemi, sun, water, inst, M, col, mat, chestAt, springAt, standSprite });   // js/forest_special.js
     if (fz.area === 'sky') return forestSkyBuild3D({ THREE, scene, world, hemi, sun, water, inst, M, col, mat, chestAt, springAt, standSprite });   // js/forest_sky.js
     scene.background = SKY_FIELD; scene.fog = new THREE.Fog(SKY, 17, 32);
     hemi.intensity = 1.15; hemi.color.set(0xe0f2fe); hemi.groundColor.set(0x3f6212);
@@ -1951,7 +1960,7 @@ async function forest3DInit() {
     world.userData.fire = fire;
     world.userData.castle = castle;
   }
-  const buildKey = () => fz.day + fz.area + (forestPeace() ? ':peace' : '') + (forestUmiPeace() ? ':umi' : '') + (forestVolcanoPeace() ? ':vol' : '') + (forestSkyPeace() ? ':sky' : '') + (save.shizukuHome ? ':shz' : '') + (fz.area === 'volcano' ? ':vc' + forestVolcanoCrystals().join('') : '') + (fz.area === 'sky' ? ':sk' + forestSkyBells().join('') : '') + (fz.area === 'base' ? forestBaseKey() : '');   // 🕊 へいわに なったら つくりなおす
+  const buildKey = () => fz.day + fz.area + (forestPeace() ? ':peace' : '') + (forestUmiPeace() ? ':umi' : '') + (forestVolcanoPeace() ? ':vol' : '') + (forestSkyPeace() ? ':sky' : '') + (save.shizukuHome ? ':shz' : '') + (fz.area === 'volcano' ? ':vc' + forestVolcanoCrystals().join('') : '') + (fz.area === 'sky' ? ':sk' + forestSkyBells().join('') : '') + (fz.area === 'base' ? forestBaseKey() : '') + (fz.area === 'special' ? forestSpecialKey() : '');   // 🕊 へいわに なったら つくりなおす
   build();
   let builtDay = buildKey();
 
@@ -2170,11 +2179,11 @@ function startForestBattle(kind, who) {
   const area = forestArea(), inside = area !== 'field';
   const east = !inside && forestEast(f.x, f.y);
   const isBoss = kind === 'boss' || kind === 'umi' || kind === 'base' || kind === 'volcano' || kind === 'sky';
-  const n = isBoss ? 8 : kind === 'guard' ? 4 : kind === 'mimic' || inside ? 3 : 2 + (east || Math.random() < 0.3 ? 1 : 0);
+  let n = isBoss ? 8 : kind === 'guard' ? 4 : kind === 'mimic' || inside ? 3 : 2 + (east || Math.random() < 0.3 ? 1 : 0);
   // モンスター（js/forest_monsters.js）。川の むこうは 色ちがいの つよい なかま、おしろ・うみべ・どうくつ・かざんは その ばしょの モンスター
   const mobs = area === 'sky' ? forestSkyMobs()   // ☁️ その だんの 雲だけ
     : typeof FOREST_MOBS !== 'undefined' ? FOREST_MOBS[inside && FOREST_MOBS[area] ? area : east ? 'east' : 'west'] : MONSTER_POOL;
-  const char = kind === 'patrol' && who ? who
+  let char = kind === 'patrol' && who ? who
     : kind === 'lock' ? FOREST_LOCK_KEY
     : kind === 'base' ? FOREST_KAGE_KEY
     : kind === 'volcano' && typeof FOREST_VOLCANO_KEY !== 'undefined' ? FOREST_VOLCANO_KEY
@@ -2186,19 +2195,21 @@ function startForestBattle(kind, who) {
     : (forestRunawayHome() === 'east' ? east : area === 'seacave') && forestRunaways().length && Math.random() < FOREST_RUNAWAY_RATE ? forestPick(forestRunaways())   // 🏃 にげてきた
     : forestPick(mobs);
   f.since = 0;
+  const sp = area === 'special' ? forestSpecialFoe(kind) : null;   // ❄️ ゆきの しれん：12/18 学力判定の はんい だけ
+  if (sp) { char = sp.char; n = sp.n; }
   bt = {
     boss: false, key: '__forest__', char,
-    name: kind === 'boss' ? CHAR_NAME[char] || FOREST_BOSS_NAME : kind === 'guard' ? FOREST_GUARD_NAME : CHAR_NAME[char] || 'モンスター',
-    queue: freshPick(forestPool(), n), idx: 0,
+    name: sp ? CHAR_NAME[char] : kind === 'boss' ? CHAR_NAME[char] || FOREST_BOSS_NAME : kind === 'guard' ? FOREST_GUARD_NAME : CHAR_NAME[char] || 'モンスター',
+    queue: (sp && forestSpecialQueue(sp)) || freshPick(forestPool(), n), idx: 0,
     maxHp: n * DMG_HIT, hp: n * DMG_HIT, streak: 0, correct: 0, medals: 0, answered: false,
     tt: null, ttMedals: 0, ttIn: 0, ttAnswered: 0,
-    forest: { kind, boss: isBoss, label: kind === 'boss' ? '🏰 もりのぬし' : kind === 'umi' ? '🐙 うみのぬし' : kind === 'volcano' ? '🐲 かざんのぬし' : kind === 'sky' ? '⚡ そらのぬし' : kind === 'guard' ? '🕳 どうくつ'
+    forest: { kind, boss: isBoss || kind === 'spboss', label: sp ? sp.label : kind === 'boss' ? '🏰 もりのぬし' : kind === 'umi' ? '🐙 うみのぬし' : kind === 'volcano' ? '🐲 かざんのぬし' : kind === 'sky' ? '⚡ そらのぬし' : kind === 'guard' ? '🕳 どうくつ'
       : kind === 'base' ? '🕶 アジトの だんちょう' : kind === 'lock' ? '🔐 ろうやの ロック' : area === 'base' ? '🏜 さばくの アジト'
       : kind === 'mimic' ? (area === 'seacave' ? '🕳 どうくつの たからばこ' : area === 'field' ? '🌲 もりの たからばこ' : '🏰 おしろの たからばこ') : area === 'castle' ? '🏰 おしろの なか' : area === 'beach' ? '🌊 うみべ' : area === 'seacave' ? '🕳 うみの どうくつ' : area === 'volcano' ? '🌋 マグマの かざん' : area === 'sky' ? '☁️ そらの しろ（' + SKY_ZONE_NAME[forestSkyZone(f.y)] + '）'
       : east ? '🌲 まよいの森（かわむこう）' : '🌲 まよいの森' }
   };
   persist();
-  if (typeof fmPlay === 'function') fmPlay(isBoss ? 'boss' : 'battle');
+  if (typeof fmPlay === 'function') fmPlay(isBoss || kind === 'spboss' ? 'boss' : 'battle');
   renderBattle();
   setMsg(bt.name + ' が あらわれた！');
   showScreen('battle');
@@ -2215,11 +2226,11 @@ function medalForest(key, n) {
 }
 
 function forestEndBattle(win) {
-  const f = save.forest, kind = bt.forest.kind || (bt.forest.boss ? 'boss' : 'mob'), boss = kind === 'boss' || kind === 'umi' || kind === 'base' || kind === 'volcano' || kind === 'sky';
+  const f = save.forest, kind = bt.forest.kind || (bt.forest.boss ? 'boss' : 'mob'), boss = kind === 'boss' || kind === 'umi' || kind === 'base' || kind === 'volcano' || kind === 'sky' || kind === 'spboss';
   let lvUps = 0, bonus = 0, first = false, gotKey = false, peaceNew = false, umiPeaceNew = false, volcanoPeaceNew = false, skyPeaceNew = false;
   questLogDay(d => { d.battles++; if (win) d.wins++; });
   let dexNew = false, evolved = null, evoBonus = 0;
-  if (win && kind !== 'lock') {   // 🔐 ロックは ずかんに のせない
+  if (win && kind !== 'lock' && forestArea() !== 'special') {   // 🔐 ロック・❄️ ゆきの しれんは ずかんに のせない
     const dex = forestDex();
     dexNew = !dex[bt.char];
     dex[bt.char] = (dex[bt.char] || 0) + 1;
@@ -2288,10 +2299,10 @@ function forestEndBattle(win) {
   const inBase = forestInBase();
   if (wiped) {                                     // めのまえが まっくらに…→ キャンプへ（アジトでは いりぐちへ）
     save.hp = Math.max(1, Math.round(maxHp() / 2));
-    if (!inBase) { f.area = 'field'; f.x = FOREST_SPOTS.start[0]; f.y = FOREST_SPOTS.start[1]; }
+    if (!inBase && forestArea() !== 'special') { f.area = 'field'; f.x = FOREST_SPOTS.start[0]; f.y = FOREST_SPOTS.start[1]; }
     f.since = 0;
   }
-  const baseOut = inBase ? forestBaseAfterBattle(kind, win, wiped) : null;   // 🏜 みはり・ロック・だんちょう
+  const baseOut = inBase ? forestBaseAfterBattle(kind, win, wiped) : forestArea() === 'special' ? forestSpecialAfterBattle(kind, win, wiped) : null;   // ❄️   // 🏜 みはり・ロック・だんちょう
   persist();
 
   const art = (sil) => '<div style="margin:12px 0; display:flex; justify-content:center;' + (sil ? ' opacity:.75;' : '') + '">' +
@@ -2301,7 +2312,7 @@ function forestEndBattle(win) {
       ? '<div style="font-size:21px; font-weight:800; color:#16a34a;">' + (baseOut && baseOut.title || (kind === 'sky' ? '⚡ そらのぬしを たおした！' : kind === 'volcano' ? '🐲 かざんのぬしを たおした！' : kind === 'umi' ? '🐙 うみのぬしを たおした！' : kind === 'boss' ? '👑 もりのぬしを たおした！' : bt.name + ' を やっつけた！')) + '</div>' + art(false)
       : wiped
       ? '<div style="font-size:21px; font-weight:800; color:#b91c1c;">めのまえが まっくらに なった…</div>' + art(true) +
-        '<div style="font-size:13px; color:#64748b;">' + (inBase ? 'アジトの いりぐちに もどされた' : 'もりの キャンプに もどされた') + '。HP は はんぶん かいふく。</div>'
+        '<div style="font-size:13px; color:#64748b;">' + (inBase ? 'アジトの いりぐちに もどされた' : forestArea() === 'special' ? 'ゆきの しれんの いりぐちに もどされた' : 'もりの キャンプに もどされた') + '。HP は はんぶん かいふく。</div>'
       : '<div style="font-size:21px; font-weight:800; color:#b45309;">' + (baseOut && baseOut.title || bt.name + ' は にげていった…') + '</div>' + art(true)) +
     (baseOut ? baseOut.html : '') +
     '<div style="margin-top:10px; font-size:14px;">せいかい ' + bt.correct + ' / ' + bt.queue.length + '</div>' +
@@ -2343,7 +2354,7 @@ function forestEndBattle(win) {
       : gotKey ? '🗝 しろの かぎを てに いれた！ 川の むこうの おしろへ いこう。'
       : kind === 'mimic' ? 'ミミックを やっつけた！ こんどこそ たからばこを あけよう。'
       : 'モンスターを やっつけた！')
-    : wiped ? 'きが ついたら もりの キャンプに いた…' : 'モンスターは にげていった。';
+    : wiped ? (forestArea() === 'special' ? 'きが ついたら ゆきの しれんの いりぐちに いた…' : 'きが ついたら もりの キャンプに いた…') : 'モンスターは にげていった。';
   if (typeof fmOnce === 'function') { if (win) fmOnce('victory', null); else fmStop(); }
   afterResult = backToForest;
   document.getElementById('result-back').textContent = '🌲 もりへ もどる';

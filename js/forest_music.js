@@ -30,8 +30,9 @@ const FM_CHORD = {
   F: ['F3', 'A3', 'C4'], C: ['E3', 'G3', 'C4'], C7: ['E3', 'Bb3', 'C4'], Dm: ['D3', 'F3', 'A3'], Bb: ['D3', 'F3', 'Bb3'],
   Am: ['E3', 'A3', 'C4'], Gm: ['D3', 'G3', 'Bb3'], A: ['E3', 'A3', 'C#4'], Cm: ['Eb3', 'G3', 'C4'], Ab: ['Eb3', 'Ab3', 'C4'],
   Eb: ['Eb3', 'G3', 'Bb3'], G: ['D3', 'G3', 'B3'], Fm: ['F3', 'Ab3', 'C4'], D: ['D3', 'F#3', 'A3'], Em: ['E3', 'G3', 'B3'],
+  Bm: ['D3', 'F#3', 'B3'], 'F#m': ['C#3', 'F#3', 'A3'],
 };
-const FM_ROOT = { F: 'F2', C: 'C2', C7: 'C2', Dm: 'D2', Bb: 'Bb1', Am: 'A1', Gm: 'G1', A: 'A1', Cm: 'C2', Ab: 'Ab1', Eb: 'Eb2', G: 'G1', Fm: 'F2', D: 'D2', Em: 'E2' };
+const FM_ROOT = { F: 'F2', C: 'C2', C7: 'C2', Dm: 'D2', Bb: 'Bb1', Am: 'A1', Gm: 'G1', A: 'A1', Cm: 'C2', Ab: 'Ab1', Eb: 'Eb2', G: 'G1', Fm: 'F2', D: 'D2', Em: 'E2', Bm: 'B1', 'F#m': 'F#1' };
 
 // 曲を「16ぶ音符ごとの できごと」に ならべる
 function fmCompile(def) {
@@ -184,6 +185,16 @@ const FM_SONGS = {
       'B5.4 D6.4 G6.6 F#6.2  E6.4 G6.4 B5.8  C6.4 E6.4 D6.4 F#6.4  G6.16', 0.8],
       ['lead', 'r.16 r.16 r.16 r.8 A5.8  r.16 r.16 r.8 C6.4 A5.4 B5.16', 0.45]],
     drums: ['k.......h...h...', 'k...h...h...h.h.'],
+  },
+  // ❄️ ゆきの しれん：すずの おとで しんしんと（ニ長調・オリジナル）
+  snow: {
+    bpm: 104, pad: 0.55, padUp: 12, bass: 'march', gain: 0.85,
+    chords: '| D | Bm | G | A | D | F#m | G A | D |',
+    lead: [['bell',
+      'F#6.4 A6.4 F#6.4 D6.4  B5.6 D6.2 F#6.8  G6.4 B5.4 D6.4 G6.4  E6.8 C#6.4 A5.4 ' +
+      'D6.4 F#6.4 A6.6 G6.2  F#6.4 C#6.4 A5.8  B5.4 D6.4 G6.4 E6.4  D6.16', 0.8],
+      ['lead', 'r.16 r.16 r.16 r.8 E6.8  r.16 r.16 r.8 C#6.4 E6.4 D6.16', 0.45]],
+    drums: ['k.......h...h...', 'k...h...h.h.h...'],
   },
   // ❗ みはりに みつかった！
   alert: { bpm: 180, loop: false, lead: [['brass', 'C6.2 r.1 C6.2 r.1 C6.2 r.1 Eb6.10'], ['lead', 'G5.2 r.1 G5.2 r.1 G5.2 r.1 Bb5.10', 0.7]], drums: ['x..x..x.r.......'] },
