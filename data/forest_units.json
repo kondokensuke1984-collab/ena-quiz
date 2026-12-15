@@ -4,7 +4,11 @@
   "kumo2",
   "kogyo1",
   "kogyo2",
-  "kosan"
+  "kosan",
+  "kakuchu12",
+  "hayasa12a",
+  "hayasa12b",
+  "mainichi12"
  ],
  "periods": [
   {
@@ -54,13 +58,17 @@
    "from": "2026-12-15",
    "to": "2026-12-31",
    "month": "202612",
-   "note": "学力判定テスト（12/18）の はんい（＋鉱産資源）",
+   "note": "学力判定テスト（12/18）の はんい（算数 角柱と円柱・速さ1・2・毎日の計算／理科 雲と雨1・2／社会 工業1・2・鉱産資源）",
    "units": [
     "kumo1",
     "kumo2",
     "kogyo1",
     "kogyo2",
-    "kosan"
+    "kosan",
+    "kakuchu12",
+    "hayasa12a",
+    "hayasa12b",
+    "mainichi12"
    ]
   }
  ]
