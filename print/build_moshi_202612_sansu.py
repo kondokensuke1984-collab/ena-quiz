@@ -78,18 +78,18 @@ EXAM_HTML = '''<!DOCTYPE html>
 <title>12月 学力判定テストたいさく 算数模試</title>
 <style>
   :root{ --cat-shakai:#1d4ed8; --cat-rika:#065f46; --cat-kokugo:#3730a3; --cat-sansu:#be185d; }
-  @page { size: A4 portrait; margin: 0; }
+  @page { size: A4 portrait; margin: 14mm 0 12mm; }
   *{ margin:0; padding:0; box-sizing:border-box; }
   html,body{ width:210mm; }
   body{
     font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;
     color:#111; -webkit-print-color-adjust:exact; print-color-adjust:exact;
   }
-  section.page{ padding:14mm 14mm 12mm; min-height:297mm; box-sizing:border-box; break-after:page; }
+  section.page{ padding:0 14mm; box-sizing:border-box; break-after:page; }
   section.page:last-child{ break-after:auto; }
 
   /* 表紙 */
-  .cover{ display:flex; flex-direction:column; align-items:center; padding-top:40mm; }
+  .cover{ display:flex; flex-direction:column; align-items:center; padding-top:26mm !important; }
   .cover h1{ font-size:26pt; text-align:center; line-height:1.4; letter-spacing:.05em; margin-bottom:4mm; }
   .cover .sub{ font-size:11pt; color:#555; margin-bottom:20mm; }
   .cover table{ border-collapse:collapse; font-size:12pt; margin-bottom:16mm; }
@@ -187,11 +187,11 @@ KAITOU_HTML = '''<!DOCTYPE html>
 <meta charset="UTF-8">
 <title>12月 学力判定テストたいさく 算数模試 解答・解説</title>
 <style>
-  @page { size: A4 portrait; margin: 0; }
+  @page { size: A4 portrait; margin: 14mm 0 12mm; }
   *{ margin:0; padding:0; box-sizing:border-box; }
   html,body{ width:210mm; }
   body{
-    padding:10mm 12mm;
+    padding:0 12mm;
     font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;
     color:#111; -webkit-print-color-adjust:exact; print-color-adjust:exact;
   }
