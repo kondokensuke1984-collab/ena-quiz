@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>12月 学力判定テストたいさく 算数模試</title>
+<style>
+  :root{ --cat-shakai:#1d4ed8; --cat-rika:#065f46; --cat-kokugo:#3730a3; --cat-sansu:#be185d; }
+  @page { size: A4 portrait; margin: 0; }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ width:210mm; }
+  body{
+    font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;
+    color:#111; -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  section.page{ padding:14mm 14mm 12mm; min-height:297mm; box-sizing:border-box; break-after:page; }
+  section.page:last-child{ break-after:auto; }
+
+  /* 表紙 */
+  .cover{ display:flex; flex-direction:column; align-items:center; padding-top:40mm; }
+  .cover h1{ font-size:26pt; text-align:center; line-height:1.4; letter-spacing:.05em; margin-bottom:4mm; }
+  .cover .sub{ font-size:11pt; color:#555; margin-bottom:20mm; }
+  .cover table{ border-collapse:collapse; font-size:12pt; margin-bottom:16mm; }
+  .cover td{ border:0.3mm solid #999; padding:3mm 8mm; }
+  .cover td.label{ background:#f2f2f2; font-weight:700; text-align:center; }
+  .cover .note{ font-size:9.5pt; color:#777; border-top:.3mm solid #ccc; padding-top:4mm; margin-top:6mm; width:140mm; text-align:center; }
+
+  /* 大問見出し */
+  .cat-head{ color:#fff; padding:2.5mm 5mm; border-radius:1.5mm; margin-bottom:6mm; }
+  .cat-head h2{ font-size:15pt; }
+
+  .qb{ break-inside:avoid; margin-bottom:6mm; padding-bottom:4mm; border-bottom:.2mm dotted #ccc; }
+  .qb .num{ font-weight:800; font-size:11pt; }
+  .qb .qtext{ font-size:10.5pt; line-height:1.6; white-space:pre-line; margin:1.5mm 0 2.5mm; }
+  .qb .imgs{ display:flex; gap:4mm; justify-content:center; margin:2mm 0; }
+  .qb .imgs img{ max-width:65mm; max-height:55mm; border:.2mm solid #ddd; }
+  .qb .opts{ display:flex; flex-wrap:wrap; gap:2.5mm 6mm; font-size:10pt; margin-bottom:2mm; }
+  .qb .ans-box{ font-size:10pt; color:#333; }
+  .qb .line{ border-bottom:.3mm solid #999; height:7mm; margin-top:1mm; }
+</style>
+</head>
+<body>
+<section class="page cover">
+  <h1>12月 学力判定テスト<br>たいさく 算数模試</h1>
+  <div class="sub">12/18（金）の学力判定テストの範囲から出題　20問・1問5点・100点・目安40分</div>
+  <table>
+    <tr><td class="label">名前</td><td style="width:60mm;">&nbsp;</td><td class="label">組</td><td style="width:30mm;">&nbsp;</td></tr>
+    <tr><td class="label">日付</td><td>&nbsp;</td><td class="label">得点</td><td>　　／100</td></tr>
+  </table>
+  <div class="note">範囲：角柱と円柱／速さ１／速さ２／日々の学習12月（No.1〜4）。<br>円周率は3.14とします。答えには単位もつけましょう。</div>
+</section>
+<div id="cats"></div>
+<script>
+const EXAM = {"mainichi": [{"id": "mk12_1_05", "subject": "mainichi12_no1", "month": "202612", "type": "input", "q": "□にあてはまる数をもとめなさい。\n50−(18−18÷3)×3＝□", "answer": "14", "explanation": "( )の中のわり算が先\n50−(18−6)×3＝50−12×3＝50−36＝14"}, {"id": "mk12_1_08", "subject": "mainichi12_no1", "month": "202612", "type": "input", "q": "円周率を3.14として、次の問いに答えなさい。\n半径8cm、中心角45度のおうぎ形の面積を求めなさい。", "answer": "25.12cm²", "explanation": "面積＝半径×半径×3.14×中心角/360\n8×8×3.14×45/360＝64×3.14×1/8＝25.12(cm²)"}, {"id": "mk12_2_03", "subject": "mainichi12_no2", "month": "202612", "type": "input", "q": "□にあてはまる数をもとめなさい。\n19000cm²＝□m²", "answer": "1.9", "explanation": "1m²＝100cm×100cm＝10000cm²\n19000÷10000＝1.9"}, {"id": "mk12_2_09", "subject": "mainichi12_no2", "month": "202612", "type": "input", "qImage": "../images/mk12_2_2.jpg", "q": "円周率を3.14として、次の問いに答えなさい。\n次の図の色の付いた部分の面積を求めなさい。", "answer": "18.84cm²", "explanation": "左の小さい半円（直径2cm）をくりぬいた分と、下にとび出た半円（直径2cm）は同じ大きさなので、うつしかえると打ち消し合う。\nだから、半径4cmの半円−半径2cmの半円 と同じ。\n4×4×3.14÷2−2×2×3.14÷2＝(8−2)×3.14＝18.84(cm²)"}], "hayasa1": [{"id": "hya_b23", "subject": "hayasa12a_kihon", "month": "202612", "type": "input", "q": "時速54km＝分速□m", "answer": "900", "explanation": "54km＝54000m\n54000÷60=900\nよって、分速900m"}, {"id": "hya_r10", "subject": "hayasa12a_renshu", "month": "202612", "type": "input", "q": "家から学校までの道のりは2.8kmです。時速4.2kmで歩くと何分かかりますか。", "answer": "40分", "explanation": "2.8÷4.2=2/3(時間)\n60×2/3=40\nよって、40分"}, {"id": "hya_r12", "subject": "hayasa12a_renshu", "month": "202612", "type": "input", "q": "A地点からB地点まで時速5.1kmで歩いて1時間20分かかりました。A地点からB地点までの道のりは何kmですか。", "answer": "6.8km", "explanation": "1時間20分＝80分＝4/3時間\n5.1×4/3=6.8(km)"}, {"id": "hya_r13", "subject": "hayasa12a_renshu", "month": "202612", "type": "selfjudge", "q": "分速75mで歩いてわたると6分かかる橋を、分速180mの自転車でわたると何分何秒かかりますか。", "answer": "2分30秒", "explanation": "橋の長さは 75×6=450(m)\n450÷180=2.5(分)\n0.5分＝30秒なので、2分30秒"}, {"id": "hya_k09", "subject": "hayasa12a_kakomon", "month": "202612", "type": "input", "qImage": "../images/hya_k09.jpg", "q": "図のように、A地点とB地点は平らな道と坂道でつながっています。郁子さんは自転車でA地点からC地点、D地点を通ってB地点に向かいます。自転車の速さは平らな道では分速250m、上り坂では分速200mです。郁子さんがB地点に着くのはA地点を出発してから何分後ですか。\n（2020 郁文館中）", "answer": "38分後", "explanation": "上り坂は A→C の4kmと D→B の2kmで、合わせて6km＝6000m\n6000÷200=30(分)\n平らな道 C→D は2km＝2000m\n2000÷250=8(分)\n30+8=38(分後)"}], "hayasa2": [{"id": "hyb_b19", "subject": "hayasa12b_kihon", "month": "202612", "type": "input", "q": "次の□にあてはまる数を、分数で答えなさい。\n42分＝□時間", "answer": "7/10", "explanation": "42分＝42/60時間＝7/10時間"}, {"id": "hyb_b23", "subject": "hayasa12b_kihon", "month": "202612", "type": "input", "q": "時速12kmで25分進むと、何km進みますか。", "answer": "5km", "explanation": "25分＝25/60時間＝5/12時間\n12×5/12=5(km)"}, {"id": "hyb_r03", "subject": "hayasa12b_renshu", "month": "202612", "type": "input", "q": "次の□にあてはまる数を求めなさい。\n15/4分＝□秒", "answer": "225", "explanation": "1/4分＝15秒なので、15×15=225(秒)"}, {"id": "hyb_r11", "subject": "hayasa12b_renshu", "month": "202612", "type": "input", "q": "あかりさんは1.8kmはなれたおばさんの家へ行くのに、時速3.6kmで家を出発しました。出発してから10分後に友だちに会い、何分か立ち話をしたあと、同じ速さで歩いたので、出発後38分でおばさんの家に着きました。\n友だちと話をしていた時間は何分間ですか。", "answer": "8分", "explanation": "立ち話をしなかったとすると、かかる時間は 1.8÷3.6=1/2(時間)＝30分\n実際は38分かかったので、38−30=8(分)"}, {"id": "hyb_k01", "subject": "hayasa12b_kakomon", "month": "202612", "type": "input", "q": "ピッチャーとキャッチャーの間を18mとする。ピッチャーの球速が時速162kmとすると、ピッチャーがボールを投げてからキャッチャーに届くまでに何秒になるか答えなさい。ただし、ピッチャーが投げ始めてからキャッチャーに届くまで球速は一定とする。\n（2023 聖徳学園中）", "answer": "0.4秒", "explanation": "162km＝162000m\n162000÷3600=45 なので、球速は秒速45m\n18÷45=0.4(秒)"}], "kakuchu": [{"id": "kcc_b01", "subject": "kakuchu12_kihon", "month": "202612", "type": "selfjudge", "q": "七角柱の面、辺、頂点の数をそれぞれ算用数字で答えなさい。", "answer": "面9、辺21、頂点14", "explanation": "面＝側面7つ＋底面2つ＝9\n辺＝底面の辺7本×2＋側面の辺7本＝21\n頂点＝底面の頂点7こ×2＝14\n\n【おぼえ方】□角柱 → 面＝□＋2、辺＝□×3、頂点＝□×2\n面・辺・頂点の3つが合っていれば正解。"}, {"id": "kcc_b15", "subject": "kakuchu12_kihon", "month": "202612", "type": "input", "qImage": "../images/kcc_b2_2_2.jpg", "q": "下の図の円柱の体積は何cm³ですか。ただし、円周率は3.14とします。", "answer": "62.8cm³", "explanation": "円柱の体積＝底面積×高さ\n2×2×3.14×5=20×3.14=62.8(cm³)"}, {"id": "kcc_r06", "subject": "kakuchu12_renshu", "month": "202612", "type": "input", "qImage": "../images/kcc_r1_2_1.jpg", "q": "下の図の円柱の表面積は何cm²ですか。ただし、円周率は3.14とします。", "answer": "169.56cm²", "explanation": "側面積：3×2×3.14×6=36×3.14\n底面積2つ：3×3×3.14×2=18×3.14\n合わせて 54×3.14=169.56(cm²)"}, {"id": "kcc_r13", "subject": "kakuchu12_renshu", "month": "202612", "type": "input", "qImage": "../images/kcc_r1_3.jpg", "q": "右の展開図を組み立ててできる角柱の体積を求めなさい。", "answer": "2430cm³", "explanation": "底面は、上底5cm・下底13cm・高さ15cmの台形。\n底面積：(5+13)×15÷2=135(cm²)\n角柱の高さは18cm\n135×18=2430(cm³)"}, {"id": "kcc_k02", "subject": "kakuchu12_kakomon", "month": "202612", "type": "input", "q": "面の数が11の角柱の辺の数は何本ですか。\n（2019 武相中）", "answer": "27本", "explanation": "面の数−2＝底面の辺の数なので、11−2=9 → 九角柱\n辺の数は 9×3=27(本)"}, {"id": "kcc_k04", "subject": "kakuchu12_kakomon", "month": "202612", "type": "input", "qImage": "../images/kcc_k04.jpg", "q": "右の図のような三角柱があります。側面の四角形ADEBと四角形BEFCは正方形で、三角形ABCにおいて角Bは90度、辺ABの長さは6cmです。この三角柱の体積は何cm³ですか。\n（2022 東京学芸大学附属竹早中）", "answer": "108cm³", "explanation": "ADEBとBEFCが正方形なので、AB＝BE＝BC＝6cm\n底面は、直角をはさむ2辺が6cmの直角二等辺三角形。\n6×6÷2×6=108(cm³)"}]};
+const CAT_LABEL = {"mainichi": "日々の学習12月（計算・円とおうぎ形）", "hayasa1": "速さ１", "hayasa2": "速さ２", "kakuchu": "角柱と円柱"};
+const CAT_COLOR = {"mainichi": "#be185d", "hayasa1": "#c2410c", "hayasa2": "#b45309", "kakuchu": "#7c3aed"};
+const CAT_ORDER = ["mainichi", "hayasa1", "hayasa2", "kakuchu"];
+
+function renderQ(q, n) {
+  const d = document.createElement('div');
+  d.className = 'qb';
+  let html = `<div class="num">問${n}</div><div class="qtext"></div>`;
+  if (q.qImage || q.qImage2) {
+    html += '<div class="imgs">';
+    if (q.qImage) html += `<img src="${q.qImage}">`;
+    if (q.qImage2) html += `<img src="${q.qImage2}">`;
+    html += '</div>';
+  }
+  const type = q.type || 'choice';
+  if (type === 'choice') {
+    html += '<div class="opts">' + q.options.map(o => `<span>${o}</span>`).join('') + '</div>';
+    html += '<div class="ans-box">答え（　　　　）</div>';
+  } else if (type === 'selfjudge') {
+    html += '<div class="line"></div><div class="line"></div>';
+  } else {
+    html += '<div class="line"></div>';
+  }
+  d.innerHTML = html;
+  d.querySelector('.qtext').textContent = q.q;
+  return d;
+}
+
+let daimon = 0;
+let qn = 0;
+for (const cat of CAT_ORDER) {
+  daimon++;
+  const page = document.createElement('section');
+  page.className = 'page';
+  const head = document.createElement('div');
+  head.className = 'cat-head';
+  head.style.background = CAT_COLOR[cat];
+  head.innerHTML = `<h2>大問${daimon}　${CAT_LABEL[cat]}（${EXAM[cat].length}問）</h2>`;
+  page.appendChild(head);
+  EXAM[cat].forEach((q) => page.appendChild(renderQ(q, ++qn)));
+  document.getElementById('cats').appendChild(page);
+}
+</script>
+</body>
+</html>
