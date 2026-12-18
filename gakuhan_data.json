@@ -39,6 +39,10 @@
     {
       "date": "11/25",
       "label": "2026/11/25"
+    },
+    {
+      "date": "12/18",
+      "label": "2026/12/18"
     }
   ],
   "2/25": {
@@ -260,5 +264,27 @@
     "rika_juni": 228,
     "shakai_ten": 90,
     "shakai_juni": 21
+  },
+  "12/18": {
+    "hensachi4": null,
+    "hensachi2": null,
+    "sansu": null,
+    "kokugo": null,
+    "rika": null,
+    "shakai": null,
+    "tokuten4": null,
+    "juni4": null,
+    "ninzu4": null,
+    "tokuten2": null,
+    "juni2": null,
+    "ninzu2": null,
+    "sansu_ten": 76,
+    "sansu_juni": null,
+    "kokugo_ten": 88,
+    "kokugo_juni": null,
+    "rika_ten": 80,
+    "rika_juni": null,
+    "shakai_ten": 80,
+    "shakai_juni": null
   }
 }
