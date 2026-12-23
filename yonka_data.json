@@ -205,16 +205,16 @@
   },
   "12/14": {
     "tokuten4": 360,
-    "juni4": null,
+    "juni4": 43,
     "ninzu4": null,
     "sansu_ten": 85,
     "kokugo_ten": 100,
     "rika_ten": 80,
     "shakai_ten": 95,
-    "hensa4": null,
-    "sansu_hensa": null,
-    "kokugo_hensa": null,
-    "rika_hensa": null,
-    "shakai_hensa": null
+    "hensa4": 67.4,
+    "sansu_hensa": 61.9,
+    "kokugo_hensa": 57.5,
+    "rika_hensa": 62.9,
+    "shakai_hensa": 69.6
   }
 }
