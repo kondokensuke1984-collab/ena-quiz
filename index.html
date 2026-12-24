@@ -27517,6 +27517,28 @@ const CAT_CHARS = {
     ],
   },
 
+  kururu: {
+    title:    '💌 でんしょばとのクルル',
+    short:    'クルル',
+    render:   (lv, fill, size, o) => renderPigeonSVG(lv, fill, size, o),
+    phases:   ['🥚','🕊️','💌','💡','🚢'],
+    shard:    '💌 てがみの かけら',
+    complete: 'ぜんぶ完璧！でんき・ぼうえき・つうしん・とうけい、ばっちりだよ💌',
+    grew:     d => `💌 新しい問題が${d}問！また しらべて とどけよう`,
+    grewNew:  d => `🆕 新しい問題が${d}問ふえたよ！`,
+    starKick: '💌 ぜんぶ完璧！',
+    starSub:  'でんき・ぼうえき・つうしん・とうけいが わかったよ！',
+    dexNote:  'をぜんぶ完璧にするたびに、クルルに★が1つ増えるよ！',
+    levels: [
+      { ratio:0,    name:'たまごのクルル',         hint:'あたたかい すの なかで、ねむっているよ' },
+      { ratio:0.12, name:'こばとのクルル',         hint:'はねを ひろげて、とぶ れんしゅうを している' },
+      { ratio:0.30, name:'ゆうびんクルル',         hint:'ぼうしと かばんで、だいじな てがみを とどけるよ！' },
+      { ratio:0.53, name:'でんきはかせクルル',     hint:'でんきが どこで つくられるか、わかってきた' },
+      { ratio:0.76, name:'ぼうえきせんちょうクルル', hint:'ふねで せかいへ！グラフの はたも よめるように なった' },
+      { ratio:1.00, name:'じょうほうの王クルル',   hint:'かんむりをかぶった、でんき・ぼうえき・じょうほうマスター！' },
+    ],
+  },
+
   hayate: {
     title:    '⏱️ カンガルーのハヤテ',
     short:    'ハヤテ',
@@ -27686,6 +27708,7 @@ const MONTH_CAT_PET = {
   '202610': { shakai: 'momo',  rika: 'tsukimi', kokugo: 'kotoha', sansu: 'yuuka' },
   '202611': { shakai: 'mokuta', rika: 'mogu', sansu: 'madoka' },
   '202612': { shakai: 'tetsumaru', rika: 'shizuku', sansu: 'hayate' },
+  '202701': { shakai: 'kururu' },
   'g2_kuku':  { sansu: 'piyota' },
   'g2_sansu': { sansu: 'kamekichi_g2' },
   'g2_kanji': { kokugo: 'chuuko' },
@@ -30155,6 +30178,79 @@ function renderKangarooSVG(level, fillPct, size, opts) {
       <ellipse cx="100" cy="118" rx="4" ry="2.8" fill="${c.nose}"/>
       <path d="M95 125 q5 4 10 0" fill="none" stroke="${c.line}" stroke-width="1.6" stroke-linecap="round"/>
       ${crown}${watch}${blocks}${meter}`;
+  }
+  return petWrapSVG(L, size, bg, deco, body);
+}
+
+// 社会1月：でんしょばとのクルル（ゆうびんかばん＝通信 → 電球＝電力 → 船＝貿易とグラフの旗＝統計資料）
+function renderPigeonSVG(level, fillPct, size, opts) {
+  opts = opts || {};
+  const sil = !!opts.silhouette, L = Math.max(1, level | 0);
+  const pal = { fur:'#b6c4d8', furDark:'#7487a6', belly:'#eef2f8', head:'#93a6c4', neck:'#5eb8a0', neck2:'#a78bda',
+                line:'#2f3b52', eye:'#1c1917', ring:'#fdba74', beak:'#4b5563', cere:'#ffffff', foot:'#f28b82', blush:'#fda4af',
+                bag:'#c2410c', bagDark:'#7c2d12', letter:'#fffdf5', seal:'#ef4444', cap:'#1e3a8a', capMark:'#fbbf24',
+                bulb:'#fde047', bulbLine:'#a16207', metal:'#94a3b8', hull:'#ef4444', deck:'#ffffff', box1:'#38bdf8', box2:'#facc15',
+                flag:'#ffffff', bar1:'#0d9488', bar2:'#f97316', bar3:'#7c3aed', crown:'#fbbf24', star:'#fde68a', egg:'#eef2ff', spot:'#c7d2fe' };
+  const c = sil ? petSilPalette(pal) : pal;
+  const bg = petRingBG(fillPct, '#6366f1', sil);
+  const deco = petCommonDeco(L, opts.stars, c.star, sil);
+  let body;
+  if (L === 1) {
+    body = petEggBody(c, `
+      <path d="M100 78 q-3 -12 4 -18 M98 78 q-10 -6 -10 -14 M102 78 q10 -4 13 -12" fill="none" stroke="${c.furDark}" stroke-width="3" stroke-linecap="round"/>`);
+  } else {
+    const bag = L >= 3 ? `<g>
+        <path d="M74 134 Q96 150 122 164" fill="none" stroke="${c.bagDark}" stroke-width="4" stroke-linecap="round"/>
+        <path d="M110 150 l16 -9 l5 9 l-16 9 z" fill="${c.letter}" stroke="${c.line}" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="106" y="154" width="30" height="21" rx="4" fill="${c.bag}" stroke="${c.bagDark}" stroke-width="2"/>
+        <path d="M106 158 q15 13 30 0" fill="none" stroke="${c.bagDark}" stroke-width="1.8"/>
+        <circle cx="121" cy="165" r="2.6" fill="${c.capMark}"/>
+      </g>` : '';
+    const bulb = L >= 4 ? `<g transform="translate(163 108)">
+        <path d="M-19 -6 l-5 -2 M19 -6 l5 -2 M0 -21 v-5 M-13 -17 l-4 -4 M13 -17 l4 -4" stroke="${c.bulbLine}" stroke-width="2" stroke-linecap="round"/>
+        <path d="M-6 13 q0 -5 -5 -9 a14 14 0 1 1 22 0 q-5 4 -5 9 z" fill="${c.bulb}" stroke="${c.bulbLine}" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M-3 12 v-9 l-3 -4 M3 12 v-9 l3 -4" fill="none" stroke="${c.bulbLine}" stroke-width="1.4" stroke-linecap="round"/>
+        <rect x="-6" y="13" width="12" height="7" rx="2" fill="${c.metal}" stroke="${c.line}" stroke-width="1.5"/>
+      </g>` : '';
+    const trade = L >= 5 ? `<g>
+        <rect x="150" y="165" width="10" height="8" fill="${c.box1}" stroke="${c.line}" stroke-width="1.3"/>
+        <rect x="160" y="165" width="10" height="8" fill="${c.box2}" stroke="${c.line}" stroke-width="1.3"/>
+        <path d="M172 173 v-14 h8 v14 z" fill="${c.deck}" stroke="${c.line}" stroke-width="1.4"/>
+        <path d="M142 173 h46 l-6 14 h-33 z" fill="${c.hull}" stroke="${c.line}" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M138 189 q6 -4 12 0 t12 0 t12 0 t12 0" fill="none" stroke="${c.box1}" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <g>
+        <path d="M22 188 V112" stroke="${c.bulbLine}" stroke-width="3.4" stroke-linecap="round"/>
+        <rect x="22" y="113" width="34" height="28" fill="${c.flag}" stroke="${c.line}" stroke-width="1.8"/>
+        <path d="M28 137 v-7 M36 137 v-12" stroke="${c.bar1}" stroke-width="5"/>
+        <path d="M44 137 v-18" stroke="${c.bar2}" stroke-width="5"/>
+        <path d="M26 137 h25" stroke="${c.line}" stroke-width="1.4"/>
+      </g>` : '';
+    const cap = (L >= 3 && L < 6) ? `<g>
+        <path d="M80 87 q-2 -18 20 -18 q22 0 20 18 z" fill="${c.cap}" stroke="${c.line}" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M78 88 q22 -8 44 0 q-22 8 -44 0 z" fill="${c.line}"/>
+        <rect x="95" y="74" width="10" height="7" rx="1" fill="${c.capMark}"/>
+        <path d="M95 74.500 l5 3.500 l5 -3.500" fill="none" stroke="${c.line}" stroke-width="1"/>
+      </g>` : '';
+    const crown = L >= 6 ? `<path d="M84 86 L88 69 L96 80 L100 65 L104 80 L112 69 L116 86 Z" fill="${c.crown}" stroke="${c.line}" stroke-width="1.6" stroke-linejoin="round"/>` : '';
+    body = `
+      <path d="M88 172 l-8 18 q20 6 40 0 l-8 -18 z" fill="${c.furDark}" stroke="${c.line}" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M88 180 v9 M89 189 l-8 3 M89 189 v4 M89 189 l7 3 M112 180 v9 M111 189 l-7 3 M111 189 v4 M111 189 l8 3" stroke="${c.foot}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M78 116 q-18 20 -14 42 q6 24 36 24 q30 0 36 -24 q4 -22 -14 -42 z" fill="${c.belly}" stroke="${c.line}" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M76 116 q24 -10 48 0 q8 9 9 19 q-8 9 -16 3 q-8 8 -17 1 q-9 7 -17 -1 q-8 6 -16 -3 q1 -10 9 -19 z" fill="${c.neck}"/>
+      <path d="M72 128 q7 6 13 0 q7 7 15 0 q8 7 15 0 q6 6 13 0" fill="none" stroke="${c.neck2}" stroke-width="4" stroke-linecap="round"/>
+      <path d="M70 124 q-20 16 -16 42 q8 6 14 6 q10 -20 6 -44 z" fill="${c.fur}" stroke="${c.line}" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M130 124 q20 16 16 42 q-8 6 -14 6 q-10 -20 -6 -44 z" fill="${c.fur}" stroke="${c.line}" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M56 148 q9 5 19 1 M56 157 q8 4 17 1 M144 148 q-9 5 -19 1 M144 157 q-8 4 -17 1" fill="none" stroke="${c.line}" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="100" cy="102" r="26" fill="${c.head}" stroke="${c.line}" stroke-width="2.5"/>
+      <ellipse cx="81" cy="111" rx="5" ry="3.5" fill="${c.blush}" opacity="0.8"/>
+      <ellipse cx="119" cy="111" rx="5" ry="3.5" fill="${c.blush}" opacity="0.8"/>
+      <circle cx="88" cy="101" r="7.2" fill="${c.ring}"/><circle cx="112" cy="101" r="7.2" fill="${c.ring}"/>
+      ${petEyes(c, sil, 88, 112, 101, 4.4)}
+      <path d="M94 108 h12 l-6 12 z" fill="${c.beak}" stroke="${c.line}" stroke-width="1.6" stroke-linejoin="round"/>
+      <ellipse cx="97" cy="107.500" rx="4" ry="3" fill="${c.cere}" stroke="${c.line}" stroke-width="1.1"/>
+      <ellipse cx="103" cy="107.500" rx="4" ry="3" fill="${c.cere}" stroke="${c.line}" stroke-width="1.1"/>
+      ${bag}${cap}${crown}${bulb}${trade}`;
   }
   return petWrapSVG(L, size, bg, deco, body);
 }
