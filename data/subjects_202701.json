@@ -104,6 +104,41 @@
 "month": "202701",
 "parent": "suiryo1"
 },
+"kisoku1": {
+"label": "規則性",
+"icon": "🪜",
+"tag": "tag-kisoku1",
+"category": "sansu",
+"month": "202701",
+"isGroup": true,
+"ref": "/kisoku.html",
+"refLabel": "カラーページ（要点まとめ）",
+"refSub": "等差数列・奇数の和・くり返す小数・図形"
+},
+"kisoku1_kihon": {
+"label": "基本問題",
+"icon": "📝",
+"tag": "tag-kisoku1",
+"category": "sansu",
+"month": "202701",
+"parent": "kisoku1"
+},
+"kisoku1_renshu": {
+"label": "練習問題",
+"icon": "✏️",
+"tag": "tag-kisoku1",
+"category": "sansu",
+"month": "202701",
+"parent": "kisoku1"
+},
+"kisoku1_kakomon": {
+"label": "過去問演習",
+"icon": "📋",
+"tag": "tag-kisoku1",
+"category": "sansu",
+"month": "202701",
+"parent": "kisoku1"
+},
 "oto1": {
 "label": "音１",
 "icon": "🔔",
