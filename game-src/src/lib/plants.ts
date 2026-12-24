@@ -27,6 +27,7 @@ export interface PlantDef {
   starch: 0 | 1 | 2;     // ヨウ素液の そまりかた（0 ほとんど／1 すこし／2 こい）
   pollen: Pollen;
   flower: string;        // はなの いろ
+  petals?: number;       // 花びらの数（なければ 5まいで かく）
   crop: string;          // とれる プレゼント
   grows: string;         // ふえかた
   closes?: 'noon' | 'night' | 'cold'; // はなが とじる（傾性）
@@ -119,6 +120,15 @@ export const PLANTS: PlantDef[] = [
     facts: ['きゅうこんは 葉が へんかした もの（ユリ・スイセンも）', 'あたたかいと ひらき、さむいと とじる（おんどけいせい）', 'さむい きせつに うえると はるに さく'],
     quiz: [
       { q: 'チューリップの はなが ひらいたり とじたり するのは なにに はんのうして？', options: ['温度', '音', 'におい'], answer: 0, why: 'あたたかいと ひらき さむいと とじる「おんどけいせい」だよ。タンポポは 光で ひらく。' },
+    ],
+  },
+  {
+    seed: 'sd_komatsuna', name: 'コマツナ', emoji: '🥬', type: 'dicot', cotyledons: 2, epigeal: true, rootFirst: true, endosperm: false,
+    temp: [15, 25], nutrient: 'しぼう', starch: 0, pollen: 'insect', flower: '#fde047', petals: 4, crop: 'gf_komatsuna', grows: 'たね',
+    facts: ['アブラナの なかま。花びらは 4まいで、十字の 形', 'たべる ところは 葉と くき。はなが さく まえに とって たべる', 'さむさに つよい。関東の おぞうにに よく つかわれる', '名前は 東京の「小松川」という ばしょから ついたと いわれている'],
+    quiz: [
+      { q: 'コマツナの 花びらは なんまい？', options: ['4まい', '5まい', '3まい'], answer: 0, why: 'コマツナは アブラナの なかま。4まいの 花びらが 十字の 形に ひらくよ。' },
+      { q: 'コマツナの たべる ところは おもに どこ？', options: ['葉', '根', 'たね'], answer: 0, why: 'コマツナや ホウレンソウは 葉を たべる やさい。ダイコンや ニンジンは おもに 根を たべるよ。' },
     ],
   },
 ];

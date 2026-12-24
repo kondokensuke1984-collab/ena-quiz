@@ -934,6 +934,38 @@ const DRAWINGS: Record<string, Draw> = {
       <path d="M0 -24 l0 7 M4.8 -13.5 l5.2 -1.8 M-4.8 -13.5 l-5.2 -1.8 M3 -8 l2.5 4.5 M-3 -8 l-2.5 4.5" stroke="#1f2937" strokeWidth="1.2" />
     </g>
   ),
+  fn_shishimai: () => (
+    <g>
+      <ellipse cx="0" cy="2" rx="24" ry="6" fill="rgba(0,0,0,0.2)" />
+      <path d="M-4 -26 Q22 -36 26 -14 Q28 -4 24 0 L-8 0 Z" fill="#15803d" {...S} />
+      <path d="M8 -20 q5 -5 8 0 q-1 5 -6 4 M16 -9 q5 -4 7 1 q-2 4 -6 3 M4 -8 q4 -4 7 0 q-1 4 -5 3" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+      <path d="M-2 0 v4 M18 0 v4" stroke="#fef3c7" strokeWidth="5" strokeLinecap="round" />
+      <path d="M-24 -44 Q-26 -54 -18 -52 L-14 -46 Z M4 -44 Q8 -54 0 -52 L-5 -46 Z" fill="#dc2626" {...S} />
+      <path d="M-26 -18 Q-30 -46 -10 -47 Q10 -46 6 -18 Z" fill="#dc2626" {...S} />
+      <path d="M-20 -48 q10 -10 20 0 q-4 5 -10 4 q-6 1 -10 -4 z" fill="#f8fafc" {...S} />
+      <path d="M-24 -38 q5 -5 11 -1 M4 -38 q-5 -5 -11 -1" fill="none" stroke="#fbbf24" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="-17" cy="-32" r="4.6" fill="#fff" stroke="#fbbf24" strokeWidth="1.8" /><circle cx="-3" cy="-32" r="4.6" fill="#fff" stroke="#fbbf24" strokeWidth="1.8" />
+      <circle cx="-16.500" cy="-31.500" r="2" fill="#1e1b4b" /><circle cx="-3.500" cy="-31.500" r="2" fill="#1e1b4b" />
+      <path d="M-15 -25 q5 -5 10 0 z" fill="#1e1b4b" />
+      <path d="M-26 -20 L6 -20 L4 -8 Q-10 -3 -24 -8 Z" fill="#7f1d1d" {...S} />
+      <path d="M-24 -20 h28 v4 h-28 z M-22 -11 h24 v4 h-24 z" fill="#fde68a" stroke="#92400e" strokeWidth="1" />
+      <path d="M-17 -20 v4 M-10 -20 v4 M-3 -20 v4 M-16 -11 v4 M-10 -11 v4 M-4 -11 v4" stroke="#92400e" strokeWidth="1" />
+    </g>
+  ),
+  fn_kagamimochi: () => (
+    <g>
+      <ellipse cx="0" cy="2" rx="24" ry="6" fill="rgba(0,0,0,0.2)" />
+      <path d="M-15 0 L-12 -14 L12 -14 L15 0 Z" fill="#fcd9a5" {...S} />
+      <circle cx="0" cy="-7" r="3.4" fill="#92400e" />
+      <path d="M-24 -20 L24 -20 L21 -13 L-21 -13 Z" fill="#fde2b8" {...S} />
+      <path d="M-18 -21 L18 -21 L13 -7 L0 -14 L-13 -7 Z" fill="#fff" stroke="#dc2626" strokeWidth="1.6" strokeLinejoin="round" />
+      <ellipse cx="0" cy="-29" rx="20" ry="10" fill="#fffdf7" {...S} />
+      <ellipse cx="0" cy="-43" rx="14" ry="8" fill="#fffdf7" {...S} />
+      <path d="M-13 -31 q5 -5 11 -5 M-8 -45 q3 -3 7 -3" fill="none" stroke="#e7e5e4" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="0" cy="-56" r="8" fill="#fb923c" {...S} />
+      <path d="M0 -63 q2 -5 10 -5 q-2 7 -10 5 z" fill="#16a34a" stroke="#14532d" strokeWidth="1.2" />
+    </g>
+  ),
   fn_xtree: () => (
     <g>
       <ellipse cx="0" cy="2" rx="18" ry="6" fill="rgba(0,0,0,0.2)" />

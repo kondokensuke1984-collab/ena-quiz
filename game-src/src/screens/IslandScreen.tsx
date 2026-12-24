@@ -126,6 +126,8 @@ const WEAR_POS: Record<string, { y: number; size: number }> = {
   fw_acorn: { y: -42, size: 26 },
   fw_santa: { y: -44, size: 32 },
   fw_xhat: { y: -46, size: 30 },
+  fw_kadomatsu: { y: -46, size: 28 },
+  fw_hitsuji: { y: -46, size: 30 },
   fw_saturn: { y: -44, size: 28 },
 };
 

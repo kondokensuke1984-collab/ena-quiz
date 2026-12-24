@@ -114,6 +114,8 @@ export const ITEMS: Item[] = [
   { id: 'fw_leaf',    kind: 'fwear', name: 'もみじの かみかざり', emoji: '🍁', price: 12, desc: '11月だけの きせかえ', once: true, season: 11 },
   { id: 'gf_xcake',    kind: 'gift',  name: 'クリスマスケーキ', emoji: '🎂', price: 4, desc: '12月だけ・なかよし +3', love: 3, season: 12 },
   { id: 'fw_xhat',     kind: 'fwear', name: 'トナカイの カチューシャ', emoji: '🦌', price: 12, desc: '12月だけの きせかえ（クリスマスの ごほうびでも もらえる）', once: true, season: 12 },
+  { id: 'gf_ozouni',   kind: 'gift',  name: 'おぞうに',       emoji: '🍲', price: 4, desc: '1月だけ・なかよし +3', love: 3, season: 1 },
+  { id: 'fw_kadomatsu', kind: 'fwear', name: 'かどまつの かみかざり', emoji: '🎍', price: 12, desc: '1月だけの きせかえ', once: true, season: 1 },
 
   // ── やきいも やたい（はたけの サツマイモを やく。ショップでは売らない）──
   { id: 'gf_rawimo',  kind: 'gift',      name: 'なまの サツマイモ', emoji: '🍠', price: 0, desc: 'やきいも やたいで やくと やきいもに なる・なかよし +1', love: 1, reward: true },
@@ -182,6 +184,10 @@ export const ITEMS: Item[] = [
   { id: 'fn_snowman',  kind: 'furniture', name: 'ゆきだるま',         emoji: '⛄', price: 0, desc: '12月の スタンプ7日の ごほうび',  once: true, reward: true },
   { id: 'fw_santa',    kind: 'fwear',     name: 'サンタの ぼうし',    emoji: '🎅', price: 0, desc: '12月の スタンプ14日の ごほうび', once: true, reward: true },
   { id: 'fn_xtree',    kind: 'furniture', name: 'クリスマスツリー',   emoji: '🎄', price: 0, desc: '12月の スタンプ20日の ごほうび', once: true, reward: true, anywhere: true },
+  // 1月の スタンプ
+  { id: 'fn_shishimai', kind: 'furniture', name: 'ししまい',          emoji: '🦁', price: 0, desc: '1月の スタンプ7日の ごほうび',  once: true, reward: true },
+  { id: 'fw_hitsuji',  kind: 'fwear',     name: 'ひつじの かぶりもの', emoji: '🐏', price: 0, desc: '1月の スタンプ14日の ごほうび（2027年は ひつじどし）', once: true, reward: true },
+  { id: 'fn_kagamimochi', kind: 'furniture', name: 'おおきな かがみもち', emoji: '🍊', price: 0, desc: '1月の スタンプ20日の ごほうび', once: true, reward: true, anywhere: true },
   ...PHOTO_ITEMS,
   // ── ハロウィンの おかし・つりの ずかんの ごほうび（ショップでは売らない）──
   { id: 'gf_candy',    kind: 'gift',      name: 'ハロウィンの おかし', emoji: '🍬', price: 0, desc: 'ハロウィンの よるに もらえる・なかよし +2', love: 2, reward: true },
@@ -209,6 +215,7 @@ export const ITEMS: Item[] = [
   { id: 'sd_soramame', kind: 'seed', name: 'ソラマメの たね',     emoji: '🫛', price: 4, desc: '10月だけ・子葉が 地上に でない', crop: 'gf_soramame', season: 10 },
   { id: 'sd_imo',      kind: 'seed', name: 'サツマイモの なえ',   emoji: '🍠', price: 4, desc: '10〜11月・いもは 根が へんかした もの', crop: 'gf_rawimo', season: 11, seasonAlso: [10] },
   { id: 'sd_tulip',    kind: 'seed', name: 'チューリップの きゅうこん', emoji: '🌷', price: 4, desc: '12月だけ・きゅうこんは 葉が へんかした もの', crop: 'gf_tulip', season: 12 },
+  { id: 'sd_komatsuna', kind: 'seed', name: 'コマツナの たね',     emoji: '🥬', price: 4, desc: '1月だけ・さむさに つよい はっぱの やさい', crop: 'gf_komatsuna', season: 1 },
   // むかしの たね（もう うっていない。もっている分・うえた分は そのまま そだつ）
   { id: 'sd_flower',  kind: 'seed', name: 'おはなの たね',     emoji: '🌸', price: 3, desc: 'おはなが 2つ さく',     crop: 'gf_flower', reward: true },
   { id: 'sd_pumpkin', kind: 'seed', name: 'かぼちゃの たね',   emoji: '🎃', price: 4, desc: 'かぼちゃだんごが 2つ', crop: 'gf_pumpkin', reward: true },
@@ -224,6 +231,7 @@ export const ITEMS: Item[] = [
   { id: 'gf_potato',   kind: 'gift', name: 'じゃがバター',   emoji: '🥔', price: 0, desc: 'はたけで とれた・なかよし +2', love: 2, reward: true },
   { id: 'gf_soramame', kind: 'gift', name: 'そらまめ',       emoji: '🫛', price: 0, desc: 'はたけで とれた・なかよし +3', love: 3, reward: true },
   { id: 'gf_tulip',    kind: 'gift', name: 'チューリップ',   emoji: '🌷', price: 0, desc: 'はたけで さいた・なかよし +3', love: 3, reward: true },
+  { id: 'gf_komatsuna', kind: 'gift', name: 'こまつな',      emoji: '🥬', price: 0, desc: 'はたけで とれた・なかよし +3', love: 3, reward: true },
   // ── 名探偵あんりの ごほうび（ショップでは売らない）──
   { id: 'cs_magnifier', kind: 'costume',   name: 'むしめがね',         emoji: '🔍', price: 0, desc: 'じけんを 3つ かいけつした ごほうび',  once: true, reward: true },
   { id: 'fn_detective', kind: 'furniture', name: 'たんてい じむしょ',   emoji: '🔎', price: 0, desc: 'じけんを 5つ かいけつした ごほうび',  once: true, reward: true, anywhere: true },
@@ -260,6 +268,7 @@ const STAMP_ITEMS_BY_MONTH: Record<number, [string, string, string]> = {
   10: ['fn_lantern', 'fw_moon', 'fn_scarecrow'],
   11: ['fn_maple', 'fw_acorn', 'fn_mushroom'],
   12: ['fn_snowman', 'fw_santa', 'fn_xtree'],
+  1: ['fn_shishimai', 'fw_hitsuji', 'fn_kagamimochi'],
 };
 export function stampRewardsFor(month: number): StampReward[] {
   const ids = STAMP_ITEMS_BY_MONTH[month] ?? STAMP_ITEMS_BY_MONTH[9];

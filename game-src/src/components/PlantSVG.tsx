@@ -21,13 +21,13 @@ function flowerOpen(p: PlantDef, hour: number): boolean {
   return !night;
 }
 
-function Flower({ color, open, r = 7 }: { color: string; open: boolean; r?: number }) {
+function Flower({ color, open, r = 7, petals = 5 }: { color: string; open: boolean; r?: number; petals?: number }) {
   if (!open) {
     return <path d={`M0 2 Q${-r * 0.7} ${-r} 0 ${-r * 1.8} Q${r * 0.7} ${-r} 0 2 Z`} fill={color} stroke={INK} strokeWidth={1.2} />;
   }
   return (
     <g>
-      {[0, 72, 144, 216, 288].map((a) => (
+      {Array.from({ length: petals }, (_, i) => (i * 360) / petals).map((a) => (
         <ellipse key={a} cx="0" cy={-r * 0.75} rx={r * 0.55} ry={r * 0.8} fill={color} stroke={INK} strokeWidth={1} transform={`rotate(${a})`} />
       ))}
       <circle r={r * 0.38} fill="#facc15" stroke={INK} strokeWidth={1} />
@@ -138,7 +138,7 @@ export function PlantSVG({ p, stage, health, hour, boxed }: { p: PlantDef; stage
         ? <path d={`M0 0 q6 -6 10 4`} stroke="#fde68a" strokeWidth="4" fill="none" strokeLinecap="round" />
         : <g>{[-5, 0, 5].map((x) => <path key={x} d={`M0 0 l${x} -9`} stroke="#fcd34d" strokeWidth="2.4" strokeLinecap="round" />)}</g>;
     } else {
-      head = <Flower color={p.flower} open={open} r={p.seed === 'sd_himawari' ? 10 : 7} />;
+      head = <Flower color={p.flower} open={open} r={p.seed === 'sd_himawari' ? 10 : 7} petals={p.petals} />;
     }
   }
 
