@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>音１ | 要点まとめ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--c:#7c3aed;--l:#ede9fe}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:#1e293b;line-height:1.8;-webkit-text-size-adjust:100%}
+.hd{background:var(--c);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.hd .in{max-width:960px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hd .t{display:flex;align-items:center;gap:10px}
+.num{font-family:'M PLUS Rounded 1c',sans-serif;background:#fff;color:var(--c);font-weight:800;font-size:22px;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+h1{font-family:'M PLUS Rounded 1c',sans-serif;font-size:20px;margin:0;letter-spacing:.04em}
+.btns{display:flex;gap:8px;align-items:center}
+.btn{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:7px 14px;text-decoration:none;color:#1e293b;background:#fde68a}
+.btn.back{background:rgba(255,255,255,.25);color:#fff}
+.btn.on{background:#ef4444;color:#fff}
+main{max-width:960px;margin:0 auto;padding:16px 16px 64px}
+.tag{display:inline-block;background:var(--l);color:var(--c);font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px;margin:4px 0 12px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 18px;margin:0 0 16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card h2{font-family:'M PLUS Rounded 1c',sans-serif;font-size:18px;margin:0 0 8px;color:var(--c);display:flex;align-items:center;gap:8px}
+.card h2 .n{background:var(--c);color:#fff;font-size:13px;border-radius:8px;padding:1px 8px}
+.card h3{font-size:15px;margin:14px 0 4px;color:#334155}
+.card p{margin:6px 0}
+.card ul{margin:6px 0;padding-left:1.3em}
+.card li{margin:3px 0}
+.k{font-weight:700;color:#b91c1c}
+body.red .k{background:#ef4444;color:transparent;border-radius:4px;cursor:pointer;user-select:none;transition:.15s}
+body.red .k.open{background:#fef08a;color:#991b1b}
+rt{font-size:.55em;color:#64748b;font-weight:400}
+body.red .k:not(.open) rt{color:transparent}
+.note{background:var(--l);border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border:1px solid #cbd5e1;padding:4px 8px;text-align:center}
+th{background:var(--l);color:#334155}
+td.l{text-align:left}
+.low{background:#fee2e2;font-weight:700}
+.high{background:#dcfce7;font-weight:700}
+.bars{margin:8px 0}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:14px}
+.bar .lb{width:6.5em;flex:none;text-align:right}
+.bar .tr{flex:1;background:#f1f5f9;border-radius:6px;height:20px;position:relative;overflow:hidden}
+.bar .fi{height:100%;background:var(--c);border-radius:6px}
+.bar .v{width:5.2em;flex:none;font-weight:700}
+.cap{font-size:12px;color:#64748b;margin:2px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mini{border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;background:#f8fafc}
+.mini h3{margin:0 0 4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.flow .st{flex:1;min-width:120px;background:var(--l);border:2px solid var(--c);border-radius:12px;padding:8px;text-align:center;font-size:13px}
+.flow .st b{display:block;font-size:16px;color:var(--c)}
+.flow .ar{align-self:center;color:var(--c);font-weight:800}
+@media print{.btns{display:none}body{background:#fff}}
+svg.f{width:100%;max-width:560px;display:block;margin:10px auto}svg.f text{font-family:"Noto Sans JP",sans-serif;font-size:20px;fill:#334155}.flow.s .st{flex:none;min-width:0;padding:6px 10px}.flow.s .st b{font-size:14px}
+</style>
+</head>
+<body>
+<header class="hd"><div class="in">
+  <div class="t"><span class="num">15</span><h1>音１</h1></div>
+  <div class="btns"><button class="btn" id="rb" onclick="toggleRed()">赤シート ON</button><a class="btn back" href="/">もどる</a></div>
+</div></header>
+<main>
+<span class="tag">要点のまとめ｜音と振動・伝わり方・速さ・反射と吸収・真空鈴の実験</span>
+<section class="card"><h2><span class="n">1</span>音の正体はふるえ（振動）</h2>
+<p>音を出しているもの（<b class="k">音源</b>）は、細かくふるえています。このふるえを<b class="k">振動</b>といいます。振動が<b class="k">空気</b>をふるわせ、それが耳に伝わって音として聞こえます。</p><h3>楽器の音の出し方</h3><table><tr><th>出し方</th><th>楽器</th></tr><tr><td><b class="k">たたく</b></td><td class="l">たいこ・ピアノ・トライアングル</td></tr><tr><td><b class="k">はじく</b></td><td class="l">ギター・琴・三味線・琵琶</td></tr><tr><td><b class="k">こする</b></td><td class="l">バイオリン・ビオラ</td></tr><tr><td><b class="k">ふく</b></td><td class="l">トランペット・リコーダー・フルート</td></tr></table>
+</section>
+<section class="card"><h2><span class="n">2</span>音の伝わり方</h2>
+<h3>空気を伝わる音</h3><p>たいこをたたくと皮が振動し、近くの空気に<b class="k">こいところとうすいところ</b>ができて、次々とまわりに伝わります。ろうそくの炎は、たいこに<b class="k">近い</b>ほうが大きくゆれます。</p><svg class="f" viewBox="10 20 480 165" role="img" aria-label="たいこの振動が空気を伝わり、ろうそくの炎をゆらす図">
+<rect x="30" y="30" width="70" height="120" rx="12" fill="#fca5a5" stroke="#7f1d1d" stroke-width="3"/><ellipse cx="100" cy="90" rx="13" ry="60" fill="#fff7ed" stroke="#7f1d1d" stroke-width="3"/><path d="M130 45 Q150 85 130 125" fill="none" stroke="#7c3aed" stroke-width="4" opacity="0.95"/><path d="M172 45 Q192 85 172 125" fill="none" stroke="#7c3aed" stroke-width="4" opacity="0.82"/><path d="M214 45 Q234 85 214 125" fill="none" stroke="#7c3aed" stroke-width="4" opacity="0.69"/><path d="M256 45 Q276 85 256 125" fill="none" stroke="#7c3aed" stroke-width="4" opacity="0.56"/><path d="M298 45 Q318 85 298 125" fill="none" stroke="#7c3aed" stroke-width="4" opacity="0.43"/><path d="M340 45 Q360 85 340 125" fill="none" stroke="#7c3aed" stroke-width="4" opacity="0.30"/><rect x="215" y="90" width="18" height="60" fill="#fff" stroke="#64748b" stroke-width="2"/><path d="M224 88 q14 -14 20 -34 q20 14 -20 34z" fill="#f97316"/><rect x="400" y="90" width="18" height="60" fill="#fff" stroke="#64748b" stroke-width="2"/><path d="M409 88 q0 -14 6 -34 q20 14 -6 34z" fill="#f97316"/>
+<text x="65" y="175" text-anchor="middle">皮が振動</text><text x="224" y="175" text-anchor="middle">近い：大きく</text><text x="409" y="175" text-anchor="middle">遠い：小さく</text></svg><h3>糸電話</h3><div class="flow s"><div class="st"><b>声</b></div><div class="ar">→</div><div class="st"><b>空気</b></div><div class="ar">→</div><div class="st"><b>紙コップ</b></div><div class="ar">→</div><div class="st"><b>糸</b></div><div class="ar">→</div><div class="st"><b>紙コップ</b></div><div class="ar">→</div><div class="st"><b>空気</b></div><div class="ar">→</div><div class="st"><b>耳</b></div></div><p>糸が<b class="k">ぴんと張られている</b>とよく聞こえ、たるんでいたり指でつまんだりすると聞こえにくくなります。</p><h3>水や固体の中</h3><p>音は、<b class="k">水（液体）</b>や<b class="k">鉄（固体）</b>の中も伝わります。鉄ぼうに耳をつけると、遠くでたたいた音が聞こえます。</p>
+</section>
+<section class="card"><h2><span class="n">3</span>音の伝わる速さ</h2>
+<p>速い順に <b class="k">固体 ＞ 液体 ＞ 気体</b> です。</p><div class="bars"><div class="bar"><span class="lb">空気（気体）</span><span class="tr"><span class="fi" style="display:block;width:5.7%"></span></span><span class="v">約340m</span></div><div class="bar"><span class="lb">水（液体）</span><span class="tr"><span class="fi" style="display:block;width:25.0%"></span></span><span class="v">約1500m</span></div><div class="bar"><span class="lb">鉄（固体）</span><span class="tr"><span class="fi" style="display:block;width:100.0%"></span></span><span class="v">約6000m</span></div></div><p class="cap">1秒間に進むきょり</p><p>空気中の音の速さは<b class="k">気温</b>で変わります。0℃で秒速<b class="k">331m</b>、1℃上がるごとに秒速<b class="k">0.6m</b>ずつ速くなります（15℃で 331＋0.6×15＝340）。</p><p>音を強くしても、伝わる速さは変わりません。</p>
+</section>
+<section class="card"><h2><span class="n">4</span>光の速さと音の速さ</h2>
+<p>光は秒速約<b class="k">30万km</b>で、ほぼ一瞬で届きます。音は秒速約<b class="k">340m</b>なので、いなずまや花火は、見えてから<b class="k">おくれて</b>音が聞こえます。</p><div class="grid"><div class="mini"><h3>例① 花火まで</h3><p>見えてから3秒後に音が聞こえた。<br>340×3＝<b>1020m</b></p></div><div class="mini"><h3>例② やまびこ（往復）</h3><p>声を出して2秒後に聞こえた。<br>往復 340×2＝680m<br>山までは半分で <b>340m</b></p></div></div><div class="note"><b>注意</b>　はね返ってきた音は<b class="k">往復</b>なので、2でわるのをわすれないこと。</div>
+</section>
+<section class="card"><h2><span class="n">5</span>反射・吸収・回りこみ</h2>
+<ul><li><b class="k">反射</b>：鏡や板のような<b class="k">かたい</b>物に当たると、はね返る（やまびこ）。</li><li><b class="k">吸収</b>：スポンジやカーテンのような<b class="k">やわらかい</b>物に当たると、吸いとられる。</li><li><b class="k">回折（かいせつ）</b>：かべのうしろがわにも回りこんで伝わる。</li></ul><svg class="f" viewBox="50 0 470 240" role="img" aria-label="つつの中のラジオの音が、ななめの板で反射して横の耳に届く図">
+<path d="M190 90V225H270V90" fill="none" stroke="#60a5fa" stroke-width="7"/><rect x="208" y="196" width="44" height="22" rx="3" fill="#334155"/>
+<line x1="195" y1="85" x2="265" y2="15" stroke="#b45309" stroke-width="9"/>
+<path d="M230 190V58" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 5"/><path d="M236 50H400" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 5"/><path d="M398 42l14 8-14 8z" fill="#ef4444"/>
+<text x="440" y="60" style="font-size:30px">👂</text><text x="394" y="86">よく聞こえる</text><text x="340" y="160" style="font-size:30px">👂</text><text x="318" y="186">聞こえにくい</text>
+<text x="90" y="40">かたい板</text><text x="60" y="150">ガラスのつつ</text><text x="112" y="215">ラジオ</text></svg><p class="cap">ななめの板に当たった音は、光と同じように、同じ角度ではね返る</p>
+</section>
+<section class="card"><h2><span class="n">6</span>真空鈴の実験</h2>
+<p>音は、気体・液体・固体などの「伝えるもの（<b class="k">媒体</b>）」がないと伝わりません。空気などがまったくない状態を<b class="k">真空</b>といいます。宇宙は真空に近いので、音は伝わりません。</p><div class="flow"><div class="st"><b>① 振る</b>中に空気がある<br>聞こえる</div><div class="ar">→</div><div class="st"><b>② 熱する</b>水蒸気が空気を追い出す</div><div class="ar">→</div><div class="st"><b>③ ふさいで冷やす</b>水蒸気が水になり真空に近づく<br>聞こえない</div><div class="ar">→</div><div class="st"><b>④ 空気を入れる</b>また聞こえる</div></div><div class="note"><b>入試のポイント</b><br>火を消してすぐは、中に<b class="k">水蒸気</b>があるので聞こえる。<br>冷えたあとでも、大きく振って鈴がガラスにぶつかると、<b class="k">フラスコ</b>が振動するので聞こえる。</div>
+</section>
+</main>
+<script>
+var red=false;
+function toggleRed(){red=!red;document.body.classList.toggle('red',red);
+ var b=document.getElementById('rb');b.classList.toggle('on',red);b.textContent=red?'赤シート OFF':'赤シート ON';
+ if(!red)document.querySelectorAll('.k.open').forEach(function(e){e.classList.remove('open')});}
+document.addEventListener('click',function(e){var t=e.target.closest('.k');if(t&&red)t.classList.toggle('open');});
+</script>
+</body>
+</html>
