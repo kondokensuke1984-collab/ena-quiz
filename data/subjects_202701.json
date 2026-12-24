@@ -34,6 +34,41 @@
 "month": "202701",
 "parent": "oto1"
 },
+"oto2": {
+"label": "音２",
+"icon": "🎸",
+"tag": "tag-oto2",
+"category": "rika",
+"month": "202701",
+"isGroup": true,
+"ref": "/oto2.html",
+"refLabel": "カラーページ（要点まとめ）",
+"refSub": "大きさ・高さ・音色、弦と気柱、共鳴・超音波・ドップラー効果"
+},
+"oto2_kihon": {
+"label": "基本問題",
+"icon": "📝",
+"tag": "tag-oto2",
+"category": "rika",
+"month": "202701",
+"parent": "oto2"
+},
+"oto2_renshu": {
+"label": "練習問題",
+"icon": "✏️",
+"tag": "tag-oto2",
+"category": "rika",
+"month": "202701",
+"parent": "oto2"
+},
+"oto2_kakomon": {
+"label": "過去問演習",
+"icon": "📋",
+"tag": "tag-oto2",
+"category": "rika",
+"month": "202701",
+"parent": "oto2"
+},
 "denryoku": {
 "label": "電力",
 "icon": "💡",
