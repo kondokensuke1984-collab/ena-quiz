@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>平均 | 要点まとめ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--c:#b45309;--l:#fef3c7}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:#1e293b;line-height:1.8;-webkit-text-size-adjust:100%}
+.hd{background:var(--c);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.hd .in{max-width:960px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hd .t{display:flex;align-items:center;gap:10px}
+.num{font-family:'M PLUS Rounded 1c',sans-serif;background:#fff;color:var(--c);font-weight:800;font-size:22px;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+h1{font-family:'M PLUS Rounded 1c',sans-serif;font-size:20px;margin:0;letter-spacing:.04em}
+.btns{display:flex;gap:8px;align-items:center}
+.btn{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:7px 14px;text-decoration:none;color:#1e293b;background:#fde68a}
+.btn.back{background:rgba(255,255,255,.25);color:#fff}
+.btn.on{background:#ef4444;color:#fff}
+main{max-width:960px;margin:0 auto;padding:16px 16px 64px}
+.tag{display:inline-block;background:var(--l);color:var(--c);font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px;margin:4px 0 12px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 18px;margin:0 0 16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card h2{font-family:'M PLUS Rounded 1c',sans-serif;font-size:18px;margin:0 0 8px;color:var(--c);display:flex;align-items:center;gap:8px}
+.card h2 .n{background:var(--c);color:#fff;font-size:13px;border-radius:8px;padding:1px 8px}
+.card h3{font-size:15px;margin:14px 0 4px;color:#334155}
+.card p{margin:6px 0}
+.card ul{margin:6px 0;padding-left:1.3em}
+.card li{margin:3px 0}
+.k{font-weight:700;color:#b91c1c}
+body.red .k{background:#ef4444;color:transparent;border-radius:4px;cursor:pointer;user-select:none;transition:.15s}
+body.red .k.open{background:#fef08a;color:#991b1b}
+rt{font-size:.55em;color:#64748b;font-weight:400}
+body.red .k:not(.open) rt{color:transparent}
+.note{background:var(--l);border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border:1px solid #cbd5e1;padding:4px 8px;text-align:center}
+th{background:var(--l);color:#334155}
+td.l{text-align:left}
+.low{background:#fee2e2;font-weight:700}
+.high{background:#dcfce7;font-weight:700}
+.bars{margin:8px 0}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:14px}
+.bar .lb{width:6.5em;flex:none;text-align:right}
+.bar .tr{flex:1;background:#f1f5f9;border-radius:6px;height:20px;position:relative;overflow:hidden}
+.bar .fi{height:100%;background:var(--c);border-radius:6px}
+.bar .v{width:5.2em;flex:none;font-weight:700}
+.cap{font-size:12px;color:#64748b;margin:2px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mini{border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;background:#f8fafc}
+.mini h3{margin:0 0 4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.flow .st{flex:1;min-width:120px;background:var(--l);border:2px solid var(--c);border-radius:12px;padding:8px;text-align:center;font-size:13px}
+.flow .st b{display:block;font-size:16px;color:var(--c)}
+.flow .ar{align-self:center;color:var(--c);font-weight:800}
+@media print{.btns{display:none}body{background:#fff}}
+svg.f{width:100%;max-width:560px;display:block;margin:10px auto}svg.f text{font-family:"Noto Sans JP",sans-serif;font-size:20px;fill:#334155}.flow.s .st{flex:none;min-width:0;padding:6px 10px}.flow.s .st b{font-size:14px}
+</style>
+</head>
+<body>
+<header class="hd"><div class="in">
+  <div class="t"><span class="num">14</span><h1>平均</h1></div>
+  <div class="btns"><button class="btn" id="rb" onclick="toggleRed()">赤シート ON</button><a class="btn back" href="/">もどる</a></div>
+</div></header>
+<main>
+<span class="tag">要点のまとめ｜平均の求め方と面積図</span>
+<section class="card"><h2><span class="n">1</span>平均とは</h2>
+<p>いくつかの数量を、<b class="k">同じ大きさ</b>になるように<b class="k">ならした</b>もの。</p><svg class="f" viewBox="0 0 480 190" role="img" aria-label="でこぼこの4本を同じ高さにならす"><g fill="#fde68a" stroke="#475569" stroke-width="2"><rect x="20" y="50" width="40" height="100"/><rect x="68" y="80" width="40" height="70"/><rect x="116" y="70" width="40" height="80"/><rect x="164" y="100" width="40" height="50"/><rect x="275" y="75" width="40" height="75"/><rect x="323" y="75" width="40" height="75"/><rect x="371" y="75" width="40" height="75"/><rect x="419" y="75" width="40" height="75"/></g><path d="M14 75H466" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="7 5"/><text x="240" y="120" text-anchor="middle">→</text><text x="112" y="178" text-anchor="middle">でこぼこ</text><text x="367" y="178" text-anchor="middle">ならす＝平均</text></svg><div class="note"><b>例</b>　みかん4個が 85g、79g、81g、75g のとき<br>(85＋79＋81＋75)÷4＝320÷4＝<b class="k">80g</b></div>
+</section>
+<section class="card"><h2><span class="n">2</span>2つの式</h2>
+<table><tr><th>求めるもの</th><th>式</th></tr><tr><td>平均</td><td><b class="k">合計÷個数</b></td></tr><tr><td>合計</td><td><b class="k">平均×個数</b></td></tr></table><p>こまったら、まず<b class="k">合計</b>を出す。</p><h3>平均から、1つの点数を求める</h3><p>国語70点、社会65点、理科71点。4教科の平均が73.5点のとき、算数は？</p><p>4教科の合計は 73.5×4＝<b class="k">294点</b><br>算数は 294−(70＋65＋71)＝<b class="k">88点</b></p>
+</section>
+<section class="card"><h2><span class="n">3</span>平均どうしを、そのまま平均しない</h2>
+<p>3人の平均が150cm、もう1人が158cmのとき</p><p>×　(150＋158)÷2＝154cm<br>○　(150×3＋158)÷4＝<b class="k">152cm</b></p><div class="note"><b>理由</b>　150cmは<b class="k">3人分</b>、158cmは1人分。人数がちがうので、合計にもどしてから計算する。</div>
+</section>
+<section class="card"><h2><span class="n">4</span>面積図（人数を求める）</h2>
+<p>たて＝<b class="k">平均</b>、横＝<b class="k">個数（人数）</b>の長方形をかくと、面積が<b class="k">合計</b>になる。</p><p>男子12人の平均が90点、女子の平均が75点、全員の平均が81点のとき、女子は何人？</p><svg class="f" role="img" aria-label="平均の面積図" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370" font-family="Hiragino Sans, Noto Sans JP, sans-serif"><rect width="640" height="370" fill="#fff"/><rect x="130.0" y="140.0" width="152.0" height="160.0" fill="#bfdbfe" stroke="#334155" stroke-width="2.5"/><rect x="282.0" y="184.0" width="228.0" height="116.0" fill="#bfdbfe" stroke="#334155" stroke-width="2.5"/><rect x="130.0" y="74.0" width="152.0" height="66.0" fill="#fde047" stroke="#334155" stroke-width="2.5"/><rect x="282.0" y="140.0" width="228.0" height="44.0" fill="#fef9c3" stroke="#334155" stroke-width="2.5"/><text x="206.0" y="114.2" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">ア</text><text x="396.0" y="169.2" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">イ</text><path d="M124 140H516.0" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 5"/><path d="M125 76.0q-8 0 -8 8V130.0q0 8 8 8" fill="none" stroke="#64748b" stroke-width="2"/><text x="111.0" y="114.2" text-anchor="end" font-size="20" font-weight="700" fill="#1e293b">9点</text><path d="M125 142.0q-8 0 -8 8V290.0q0 8 8 8" fill="none" stroke="#64748b" stroke-width="2"/><text x="111.0" y="227.2" text-anchor="end" font-size="20" font-weight="700" fill="#1e293b">81点</text><path d="M515.0 142.0q8 0 8 8V174.0q0 8 -8 8" fill="none" stroke="#64748b" stroke-width="2"/><text x="529.0" y="169.2" text-anchor="start" font-size="20" font-weight="700" fill="#1e293b">6点</text><path d="M515.0 186.0q8 0 8 8V290.0q0 8 -8 8" fill="none" stroke="#64748b" stroke-width="2"/><text x="529.0" y="249.2" text-anchor="start" font-size="20" font-weight="700" fill="#1e293b">75点</text><text x="206.0" y="327.2" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">12人</text><text x="396.0" y="327.2" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">□人</text><text x="206.0" y="286.5" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">男子</text><text x="396.0" y="286.5" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">女子</text><text x="320" y="352" text-anchor="middle" font-size="17" font-weight="700" fill="#dc2626">赤い点線＝全体の平均　　アの面積＝イの面積</text></svg><p>出っぱった<b class="k">ア</b>で、へこんだ<b class="k">イ</b>をうめると平らになる。だから<b>アとイの面積は<b class="k">等しい</b></b>。</p><p>ア：(90−81)×12＝<b class="k">108</b><br>イ：(81−75)×□＝6×□<br>□＝108÷6＝<b class="k">18人</b></p>
+</section>
+<section class="card"><h2><span class="n">5</span>面積図（平均の差がわかっているとき）</h2>
+<p>合格者200人、不合格者400人、全体の平均が180点。合格者の平均は不合格者より72点高い。それぞれの平均は？</p><svg class="f" role="img" aria-label="平均の面積図" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370" font-family="Hiragino Sans, Noto Sans JP, sans-serif"><rect width="640" height="370" fill="#fff"/><rect x="130.0" y="140.0" width="126.7" height="160.0" fill="#bfdbfe" stroke="#334155" stroke-width="2.5"/><rect x="256.7" y="176.7" width="253.3" height="123.3" fill="#bfdbfe" stroke="#334155" stroke-width="2.5"/><rect x="130.0" y="66.7" width="126.7" height="73.3" fill="#fde047" stroke="#334155" stroke-width="2.5"/><rect x="256.7" y="140.0" width="253.3" height="36.7" fill="#fef9c3" stroke="#334155" stroke-width="2.5"/><text x="193.3" y="110.5" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">ア</text><text x="383.3" y="165.5" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">イ</text><rect x="130.0" y="140.0" width="126.7" height="36.7" fill="#86efac" stroke="#334155" stroke-width="2.5"/><text x="193.3" y="165.5" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">ウ</text><path d="M124 140H516.0" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 5"/><path d="M125 68.7q-8 0 -8 8V130.0q0 8 8 8" fill="none" stroke="#64748b" stroke-width="2"/><text x="111.0" y="110.5" text-anchor="end" font-size="20" font-weight="700" fill="#1e293b">72−□点</text><path d="M125 142.0q-8 0 -8 8V290.0q0 8 8 8" fill="none" stroke="#64748b" stroke-width="2"/><text x="111.0" y="227.2" text-anchor="end" font-size="20" font-weight="700" fill="#1e293b">180点</text><path d="M515.0 142.0q8 0 8 8V166.7q0 8 -8 8" fill="none" stroke="#64748b" stroke-width="2"/><text x="529.0" y="165.5" text-anchor="start" font-size="20" font-weight="700" fill="#1e293b">□点</text><path d="M515.0 178.7q8 0 8 8V290.0q0 8 -8 8" fill="none" stroke="#64748b" stroke-width="2"/><text x="529.0" y="245.5" text-anchor="start" font-size="20" font-weight="700" fill="#1e293b"></text><text x="193.3" y="327.2" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">200人</text><text x="383.3" y="327.2" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">400人</text><text x="193.3" y="286.5" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">合格</text><text x="383.3" y="286.5" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">不合格</text><text x="320" y="352" text-anchor="middle" font-size="17" font-weight="700" fill="#dc2626">赤い点線＝全体の平均　　アの面積＝イの面積</text></svg><p>アもイも、たての長さがわからない。そこで、両方に<b class="k">ウ</b>をたす。</p><p>ア＋ウ：72×200＝<b class="k">14400</b><br>イ＋ウ：□×(200＋400)＝□×600<br>□＝14400÷600＝<b class="k">24点</b></p><p>不合格者は 180−24＝<b class="k">156点</b>、合格者は 156＋72＝<b class="k">228点</b></p>
+</section>
+<section class="card"><h2><span class="n">6</span>解き方の選び方</h2>
+<table><tr><th>わかっていること</th><th>使うもの</th></tr><tr><td class="l">全部の点数、または平均と個数</td><td><b class="k">合計を出す</b></td></tr><tr><td class="l">3つの平均と、片方の人数</td><td><b class="k">面積図（ア＝イ）</b></td></tr><tr><td class="l">全体の平均と、平均の差</td><td><b class="k">面積図（ウをたす）</b></td></tr><tr><td class="l">「次に100点なら平均が上がる」</td><td><b class="k">面積図（次は横が1回）</b></td></tr></table>
+</section>
+</main>
+<script>
+var red=false;
+function toggleRed(){red=!red;document.body.classList.toggle('red',red);
+ var b=document.getElementById('rb');b.classList.toggle('on',red);b.textContent=red?'赤シート OFF':'赤シート ON';
+ if(!red)document.querySelectorAll('.k.open').forEach(function(e){e.classList.remove('open')});}
+document.addEventListener('click',function(e){var t=e.target.closest('.k');if(t&&red)t.classList.toggle('open');});
+</script>
+</body>
+</html>
