@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>電力 | 要点まとめ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--c:#c2410c;--l:#ffedd5}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:#1e293b;line-height:1.8;-webkit-text-size-adjust:100%}
+.hd{background:var(--c);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.hd .in{max-width:960px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hd .t{display:flex;align-items:center;gap:10px}
+.num{font-family:'M PLUS Rounded 1c',sans-serif;background:#fff;color:var(--c);font-weight:800;font-size:22px;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+h1{font-family:'M PLUS Rounded 1c',sans-serif;font-size:20px;margin:0;letter-spacing:.04em}
+.btns{display:flex;gap:8px;align-items:center}
+.btn{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:7px 14px;text-decoration:none;color:#1e293b;background:#fde68a}
+.btn.back{background:rgba(255,255,255,.25);color:#fff}
+.btn.on{background:#ef4444;color:#fff}
+main{max-width:960px;margin:0 auto;padding:16px 16px 64px}
+.tag{display:inline-block;background:var(--l);color:var(--c);font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px;margin:4px 0 12px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 18px;margin:0 0 16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card h2{font-family:'M PLUS Rounded 1c',sans-serif;font-size:18px;margin:0 0 8px;color:var(--c);display:flex;align-items:center;gap:8px}
+.card h2 .n{background:var(--c);color:#fff;font-size:13px;border-radius:8px;padding:1px 8px}
+.card h3{font-size:15px;margin:14px 0 4px;color:#334155}
+.card p{margin:6px 0}
+.card ul{margin:6px 0;padding-left:1.3em}
+.card li{margin:3px 0}
+.k{font-weight:700;color:#b91c1c}
+body.red .k{background:#ef4444;color:transparent;border-radius:4px;cursor:pointer;user-select:none;transition:.15s}
+body.red .k.open{background:#fef08a;color:#991b1b}
+rt{font-size:.55em;color:#64748b;font-weight:400}
+body.red .k:not(.open) rt{color:transparent}
+.note{background:var(--l);border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border:1px solid #cbd5e1;padding:4px 8px;text-align:center}
+th{background:var(--l);color:#334155}
+td.l{text-align:left}
+.low{background:#fee2e2;font-weight:700}
+.high{background:#dcfce7;font-weight:700}
+.bars{margin:8px 0}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:14px}
+.bar .lb{width:6.5em;flex:none;text-align:right}
+.bar .tr{flex:1;background:#f1f5f9;border-radius:6px;height:20px;position:relative;overflow:hidden}
+.bar .fi{height:100%;background:var(--c);border-radius:6px}
+.bar .v{width:5.2em;flex:none;font-weight:700}
+.cap{font-size:12px;color:#64748b;margin:2px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mini{border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;background:#f8fafc}
+.mini h3{margin:0 0 4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.flow .st{flex:1;min-width:120px;background:var(--l);border:2px solid var(--c);border-radius:12px;padding:8px;text-align:center;font-size:13px}
+.flow .st b{display:block;font-size:16px;color:var(--c)}
+.flow .ar{align-self:center;color:var(--c);font-weight:800}
+@media print{.btns{display:none}body{background:#fff}}
+.sb{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}
+.sb .y{width:4.4em;flex:none;text-align:right}
+.sb .b{flex:1;display:flex;height:26px;border-radius:5px;overflow:hidden}
+.sb .b i{font-style:normal;display:flex;align-items:center;justify-content:center;font-size:12px;overflow:hidden;white-space:nowrap}
+.c1{background:#93b4e8}.c2{background:#f3a26b}.c3{background:#5fa55a}.c4{background:#fde047}.c5{background:#cbd5e1}.c6{background:#c4b5fd}.c7{background:#f0abfc}
+.lg span{display:inline-block;margin-right:12px;font-size:13px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.map{width:100%;max-width:560px;display:block;margin:8px auto;border-radius:10px}
+</style>
+</head>
+<body>
+<header class="hd"><div class="in">
+  <div class="t"><span class="num">13</span><h1>電力</h1></div>
+  <div class="btns"><button class="btn" id="rb" onclick="toggleRed()">赤シート ON</button><a class="btn back" href="/">もどる</a></div>
+</div></header>
+<main>
+<span class="tag">要点のまとめ｜発電の種類・割合の変化・発電所の場所</span>
+<section class="card"><h2><span class="n">1</span>発電の種類</h2><div class="grid">
+<div class="mini"><h3>① <b class="k">火力発電</b></h3><ul><li><b class="k">石炭・石油・天然ガス</b>を燃やし、<b class="k">蒸気</b>の力でタービンを回す</li><li>せまい土地に安く建てられ、消費地の近くにつくれるので、送電中に失われる電力が少ない</li><li>問題点：大気汚染・<b class="k">地球温暖化</b>の原因になる（とくに石炭）</li></ul></div>
+<div class="mini"><h3>② <b class="k">水力発電</b></h3><ul><li><b class="k">ダム</b>などから水が落ちる力で水車を回す</li><li><b class="k">再生可能エネルギー</b>の中では発電量が多い</li><li>問題点：ダムの建設費が高い・自然環境をこわす・降水量で発電量が変わる</li><li>用水路などの小さな落差を使う<b class="k">小水力発電</b>もある</li></ul></div>
+<div class="mini"><h3>③ <b class="k">原子力発電</b></h3><ul><li><b class="k">ウラン</b>やプルトニウムの核反応の熱で蒸気をつくる</li><li>1960年代に茨城県の<b class="k">東海村</b>で始まった</li><li>問題点：放射能もれの不安・<b class="k">放射性廃棄物</b>の処理</li></ul></div>
+<div class="mini"><h3>④ <b class="k">風力発電</b></h3><ul><li>風車を回して発電。強い風がふく高地や海沿いに多い</li><li>問題点：風の強さや向きで発電量が変わる・風車の音・強風でたおれることがある</li><li>海の上に風車を置く<b class="k">洋上風力発電</b>もある</li></ul></div>
+<div class="mini"><h3>⑤ <b class="k">太陽光発電</b></h3><ul><li>パネルの中の<b class="k">太陽電池</b>で発電する</li><li>出力1000kW以上の大規模な施設を<b class="k">メガソーラー</b>という</li><li>問題点：発電量が<b class="k">天候</b>に左右される・景観・反射光・土砂の流出</li></ul></div>
+<div class="mini"><h3>⑥ <b class="k">地熱発電</b></h3><ul><li><b class="k">火山</b>の地中の蒸気や熱水を使う</li><li>天候や昼夜に関係なく発電できる</li><li>問題点：井戸を深く掘る費用がかかる・近くの温泉地などで反対運動が起こることがある</li></ul></div>
+</div><div class="note"><b>まとめておぼえる</b>　水力・太陽光・風力の共通の問題点は「発電量が<b class="k">天候</b>に左右される（安定しない）」こと。</div></section>
+<section class="card"><h2><span class="n">2</span>発電所の場所</h2>
+<img class="map" src="/images/denryoku_b2_map.jpg" alt="主な発電所の位置の地図">
+<table><tr><th>記号</th><th>発電所</th><th>場所</th><th>理由</th></tr>
+<tr><td>🔵</td><td><b class="k">水力</b></td><td><b class="k">山間部</b></td><td class="l">大きなダムをつくるため</td></tr>
+<tr><td>🔺</td><td><b class="k">火力</b></td><td><b class="k">海沿い</b>（大都市の近く）</td><td class="l"><b class="k">燃料を船で輸入</b>するため・電力を多く使う地域に近い</td></tr>
+<tr><td>◆ 緑</td><td><b class="k">原子力</b></td><td><b class="k">海沿い</b>（大都市からはなれた所）</td><td class="l"><b class="k">冷却水</b>として大量の海水を使うため</td></tr>
+<tr><td>🟫</td><td><b class="k">地熱</b></td><td><b class="k">火山</b>の近く（東北・九州）</td><td class="l">地中の蒸気や熱水を取り出すため</td></tr></table></section>
+<section class="card"><h2><span class="n">3</span>発電のエネルギー源の変化（％）</h2>
+<p class="lg"><span><i class="c1"></i>水力</span><span><i class="c2"></i>火力</span><span><i class="c3"></i>原子力</span><span><i class="c4"></i>新エネルギー</span></p>
+<div class="sb"><span class="y">1950年</span><div class="b"><i class="c1" style="width:81.7%">81.7</i><i class="c2" style="width:18.3%">18.3</i></div></div><div class="sb"><span class="y">1960年</span><div class="b"><i class="c1" style="width:50.6%">50.6</i><i class="c2" style="width:49.4%">49.4</i></div></div><div class="sb"><span class="y">1970年</span><div class="b"><i class="c1" style="width:22.3%">22.3</i><i class="c2" style="width:76.4%">76.4</i><i class="c3" style="width:1.3%"></i></div></div><div class="sb"><span class="y">1980年</span><div class="b"><i class="c1" style="width:15.9%">15.9</i><i class="c2" style="width:69.6%">69.6</i><i class="c3" style="width:14.3%">14.3</i><i class="c4" style="width:0.2%"></i></div></div><div class="sb"><span class="y">1990年</span><div class="b"><i class="c1" style="width:11.2%">11.2</i><i class="c2" style="width:65.0%">65.0</i><i class="c3" style="width:23.6%">23.6</i><i class="c4" style="width:0.2%"></i></div></div><div class="sb"><span class="y">2000年</span><div class="b"><i class="c1" style="width:8.9%">8.9</i><i class="c2" style="width:61.3%">61.3</i><i class="c3" style="width:29.5%">29.5</i><i class="c4" style="width:0.3%"></i></div></div><div class="sb"><span class="y">2010年</span><div class="b"><i class="c1" style="width:7.8%">7.8</i><i class="c2" style="width:66.7%">66.7</i><i class="c3" style="width:24.9%">24.9</i><i class="c4" style="width:0.6%"></i></div></div><div class="sb"><span class="y">2020年</span><div class="b"><i class="c1" style="width:9.1%">9.1</i><i class="c2" style="width:83.2%">83.2</i><i class="c3" style="width:3.9%"></i><i class="c4" style="width:3.8%"></i></div></div>
+<p class="cap">2023年版「日本のすがた」より。</p>
+<ul><li>1950年は<b class="k">水力</b>が中心 → 1970年には<b class="k">火力</b>が中心に</li>
+<li>1970年代の<b class="k">オイルショック</b>のあと、<b class="k">原子力</b>の割合が増えた</li>
+<li>2011年3月11日14時46分の<b class="k">東日本大震災</b>で<b class="k">福島第一原発</b>の事故が起き、原子力が大きく減った。2020年は火力が<b class="k">83.2％</b></li></ul></section>
+<section class="card"><h2><span class="n">4</span>日本のエネルギー供給割合（％）</h2>
+<p class="lg"><span><i class="c5"></i>石炭</span><span><i class="c2"></i>石油</span><span><i class="c3"></i>天然ガス</span><span><i class="c4"></i>原子力</span><span><i class="c1"></i>水力</span><span><i class="c7"></i>その他</span></p>
+<div class="sb"><span class="y">1970年度</span><div class="b"><i class="c5" style="width:21.3%">21.3</i><i class="c2" style="width:69.9%">69.9</i><i class="c3" style="width:1.3%"></i><i class="c4" style="width:0.4%"></i><i class="c1" style="width:6.0%"></i><i class="c7" style="width:1.1%"></i></div></div><div class="sb"><span class="y">2010年度</span><div class="b"><i class="c5" style="width:22.7%">22.7</i><i class="c2" style="width:40.3%">40.3</i><i class="c3" style="width:18.2%">18.2</i><i class="c4" style="width:11.2%">11.2</i><i class="c1" style="width:3.3%"></i><i class="c7" style="width:4.3%"></i></div></div><div class="sb"><span class="y">2021年度</span><div class="b"><i class="c5" style="width:25.4%">25.4</i><i class="c2" style="width:36.3%">36.3</i><i class="c3" style="width:21.5%">21.5</i><i class="c4" style="width:3.2%"></i><i class="c1" style="width:3.6%"></i><i class="c7" style="width:10.0%">10.0</i></div></div>
+<p class="cap">2023/24年版「日本国勢図会」などより。発電だけでなく、車の燃料などもふくめたエネルギー全体の割合。</p>
+<ul><li>1970年度は<b class="k">石油</b>が約7割 → しだいに減った</li><li><b class="k">天然ガス</b>が大きく増えた</li></ul></section>
+</main>
+<script>
+var red=false;
+function toggleRed(){red=!red;document.body.classList.toggle('red',red);
+ var b=document.getElementById('rb');b.classList.toggle('on',red);b.textContent=red?'赤シート OFF':'赤シート ON';
+ if(!red)document.querySelectorAll('.k.open').forEach(function(e){e.classList.remove('open')});}
+document.addEventListener('click',function(e){var t=e.target.closest('.k');if(t&&red)t.classList.toggle('open');});
+</script>
+</body>
+</html>

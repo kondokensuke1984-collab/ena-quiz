@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>貿易 | 要点まとめ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--c:#1d4ed8;--l:#dbeafe}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:#1e293b;line-height:1.8;-webkit-text-size-adjust:100%}
+.hd{background:var(--c);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.hd .in{max-width:960px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hd .t{display:flex;align-items:center;gap:10px}
+.num{font-family:'M PLUS Rounded 1c',sans-serif;background:#fff;color:var(--c);font-weight:800;font-size:22px;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+h1{font-family:'M PLUS Rounded 1c',sans-serif;font-size:20px;margin:0;letter-spacing:.04em}
+.btns{display:flex;gap:8px;align-items:center}
+.btn{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:7px 14px;text-decoration:none;color:#1e293b;background:#fde68a}
+.btn.back{background:rgba(255,255,255,.25);color:#fff}
+.btn.on{background:#ef4444;color:#fff}
+main{max-width:960px;margin:0 auto;padding:16px 16px 64px}
+.tag{display:inline-block;background:var(--l);color:var(--c);font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px;margin:4px 0 12px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 18px;margin:0 0 16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card h2{font-family:'M PLUS Rounded 1c',sans-serif;font-size:18px;margin:0 0 8px;color:var(--c);display:flex;align-items:center;gap:8px}
+.card h2 .n{background:var(--c);color:#fff;font-size:13px;border-radius:8px;padding:1px 8px}
+.card h3{font-size:15px;margin:14px 0 4px;color:#334155}
+.card p{margin:6px 0}
+.card ul{margin:6px 0;padding-left:1.3em}
+.card li{margin:3px 0}
+.k{font-weight:700;color:#b91c1c}
+body.red .k{background:#ef4444;color:transparent;border-radius:4px;cursor:pointer;user-select:none;transition:.15s}
+body.red .k.open{background:#fef08a;color:#991b1b}
+rt{font-size:.55em;color:#64748b;font-weight:400}
+body.red .k:not(.open) rt{color:transparent}
+.note{background:var(--l);border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border:1px solid #cbd5e1;padding:4px 8px;text-align:center}
+th{background:var(--l);color:#334155}
+td.l{text-align:left}
+.low{background:#fee2e2;font-weight:700}
+.high{background:#dcfce7;font-weight:700}
+.bars{margin:8px 0}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:14px}
+.bar .lb{width:6.5em;flex:none;text-align:right}
+.bar .tr{flex:1;background:#f1f5f9;border-radius:6px;height:20px;position:relative;overflow:hidden}
+.bar .fi{height:100%;background:var(--c);border-radius:6px}
+.bar .v{width:5.2em;flex:none;font-weight:700}
+.cap{font-size:12px;color:#64748b;margin:2px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mini{border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;background:#f8fafc}
+.mini h3{margin:0 0 4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.flow .st{flex:1;min-width:120px;background:var(--l);border:2px solid var(--c);border-radius:12px;padding:8px;text-align:center;font-size:13px}
+.flow .st b{display:block;font-size:16px;color:var(--c)}
+.flow .ar{align-self:center;color:var(--c);font-weight:800}
+@media print{.btns{display:none}body{background:#fff}}
+.sb{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}
+.sb .y{width:4.4em;flex:none;text-align:right}
+.sb .b{flex:1;display:flex;height:26px;border-radius:5px;overflow:hidden}
+.sb .b i{font-style:normal;display:flex;align-items:center;justify-content:center;font-size:12px;overflow:hidden;white-space:nowrap}
+.c1{background:#93b4e8}.c2{background:#f3a26b}.c3{background:#5fa55a}.c4{background:#fde047}.c5{background:#cbd5e1}.c6{background:#c4b5fd}.c7{background:#f0abfc}
+.lg span{display:inline-block;margin-right:12px;font-size:13px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.map{width:100%;max-width:560px;display:block;margin:8px auto;border-radius:10px}
+</style>
+</head>
+<body>
+<header class="hd"><div class="in">
+  <div class="t"><span class="num">14</span><h1>貿易</h1></div>
+  <div class="btns"><button class="btn" id="rb" onclick="toggleRed()">赤シート ON</button><a class="btn back" href="/">もどる</a></div>
+</div></header>
+<main>
+<span class="tag">要点｜日本の貿易・円高と円安・これからの貿易</span>
+<section class="card"><h2><span class="n">1</span>日本の貿易の特徴</h2>
+<ul><li>第二次世界大戦前後：<b class="k">せんい原料</b>を輸入し、<b class="k">せんい製品</b>を輸出</li>
+<li>1960年代ごろから：鉄鉱石・石炭・原油などを輸入し、<b class="k">工業製品</b>を輸出</li>
+<li>原料や燃料を輸入し、工業製品をつくって輸出する貿易を<b class="k">加工貿易</b>という</li>
+<li>近年：日本の工場が海外に進出し、そこから<b class="k">逆輸入</b>するようになったことや、<b class="k">中国</b>などアジアの国々の工業化で、機械などの<b class="k">製品の輸入</b>が増えている</li></ul></section>
+<section class="card"><h2><span class="n">2</span>輸出入品目の変化（％）</h2><div class="grid"><div class="mini"><h3>輸出</h3>
+<h3>1934〜36年平均（24.6億円）</h3><div class="sb"><div class="b"><i style="width:20.0%;background:#93c5a0">20.0</i><i style="width:14.5%;background:#93b4e8">14.5</i><i style="width:5.3%;background:#d8a0d8"></i><i style="width:5.1%;background:#c98a9a"></i><i style="width:3.1%;background:#f3a26b"></i><i style="width:3.0%;background:#fde68a"></i><i style="width:49.0%;background:#cbd5e1">49.0</i></div></div><p class="lg"><span><i style="background:#93c5a0"></i>綿織物 20.0</span><span><i style="background:#93b4e8"></i>生糸 14.5</span><span><i style="background:#d8a0d8"></i>化繊織物 5.3</span><span><i style="background:#c98a9a"></i>衣類 5.1</span><span><i style="background:#f3a26b"></i>機械類 3.1</span><span><i style="background:#fde68a"></i>絹織物 3.0</span><span><i style="background:#cbd5e1"></i>その他 49.0</span></p>
+<h3>2020年（68兆3991億円）</h3><div class="sb"><div class="b"><i style="width:38.1%;background:#f3a26b">38.1</i><i style="width:14.0%;background:#fde68a">14.0</i><i style="width:4.3%;background:#93c5a0"></i><i style="width:3.8%;background:#93b4e8"></i><i style="width:39.8%;background:#cbd5e1">39.8</i></div></div><p class="lg"><span><i style="background:#f3a26b"></i>機械類 38.1</span><span><i style="background:#fde68a"></i>自動車 14.0</span><span><i style="background:#93c5a0"></i>自動車部品 4.3</span><span><i style="background:#93b4e8"></i>鉄鋼 3.8</span><span><i style="background:#cbd5e1"></i>その他 39.8</span></p></div>
+<div class="mini"><h3>輸入</h3>
+<h3>1934〜36年平均（25.1億円）</h3><div class="sb"><div class="b"><i style="width:30.5%;background:#93c5a0">30.5</i><i style="width:7.7%;background:#93b4e8">7.7</i><i style="width:6.2%;background:#d8a0d8"></i><i style="width:4.5%;background:#c98a9a"></i><i style="width:51.1%;background:#cbd5e1">51.1</i></div></div><p class="lg"><span><i style="background:#93c5a0"></i>綿花 30.5</span><span><i style="background:#93b4e8"></i>羊毛 7.7</span><span><i style="background:#d8a0d8"></i>石油 6.2</span><span><i style="background:#c98a9a"></i>鉄鋼 4.5</span><span><i style="background:#cbd5e1"></i>その他 51.1</span></p>
+<h3>2020年（68兆108億円）</h3><div class="sb"><div class="b"><i style="width:27.0%;background:#f3a26b">27.0</i><i style="width:6.8%;background:#d8a0d8"></i><i style="width:5.3%;background:#93b4e8"></i><i style="width:4.7%;background:#93c5a0"></i><i style="width:4.0%;background:#c98a9a"></i><i style="width:52.2%;background:#cbd5e1">52.2</i></div></div><p class="lg"><span><i style="background:#f3a26b"></i>機械類 27.0</span><span><i style="background:#d8a0d8"></i>原油 6.8</span><span><i style="background:#93b4e8"></i>液化ガス 5.3</span><span><i style="background:#93c5a0"></i>医薬品 4.7</span><span><i style="background:#c98a9a"></i>衣類 4.0</span><span><i style="background:#cbd5e1"></i>その他 52.2</span></p></div></div>
+<p class="cap">2022年版「日本国勢図会」などより。</p>
+<div class="note">昔は輸出が<b class="k">綿織物・生糸</b>、輸入が<b class="k">綿花</b> → 今は輸出も輸入も1位は<b class="k">機械類</b>。</div></section>
+<section class="card"><h2><span class="n">3</span>日本の貿易相手国</h2>
+<p>地域別では、輸出・輸入とも<b class="k">アジア</b>が多い。国別では、長年1位だった<b class="k">アメリカ合衆国</b>にかわり、<b class="k">中国</b>が1位になった。</p>
+<table><tr><th>順位（2021年）</th><th>国・地域</th><th>輸出入総額</th></tr>
+<tr><td>1</td><td><b class="k">中国</b></td><td>38兆3662億円</td></tr><tr><td>2</td><td><b class="k">アメリカ合衆国</b></td><td>23兆7471億円</td></tr>
+<tr><td>3</td><td>台湾</td><td>9兆6663億円</td></tr><tr><td>4</td><td><b class="k">韓国</b></td><td>9兆2908億円</td></tr>
+<tr><td>5</td><td>オーストラリア</td><td>7兆4279億円</td></tr><tr><td>6</td><td>タイ</td><td>6兆5177億円</td></tr></table>
+<p class="cap">2023/24年版「日本国勢図会」より。</p>
+<div class="note"><b>見分け方（日本から見て）</b>　<b class="k">中国</b>・サウジアラビア・オーストラリアは輸入のほうが多い。<b class="k">アメリカ</b>・韓国・台湾は輸出のほうが多い。</div></section>
+<section class="card"><h2><span class="n">4</span>貿易摩擦</h2>
+<p>貿易のバランスが悪いことが原因で、<b class="k">貿易黒字</b>（輸出額が輸入額より多い）の国と、<b class="k">貿易赤字</b>（輸入額が輸出額より多い）の国との間で起こる対立を<b class="k">貿易摩擦</b>という。</p>
+<p>アメリカとの間では、せんい製品・鉄鋼・<b class="k">自動車</b>などで問題になった。日本は外国に工場をつくって<b class="k">現地生産</b>を行うなど、解決に努めている。</p></section>
+<section class="card"><h2><span class="n">5</span>円高・円安</h2>
+<table><tr><th></th><th>円高</th><th>円安</th></tr>
+<tr><td>例</td><td>1ドル120円 → <b class="k">100円</b></td><td>1ドル100円 → <b class="k">120円</b></td></tr>
+<tr><td>円の価値</td><td><b class="k">上がる</b></td><td><b class="k">下がる</b></td></tr>
+<tr><td>輸出</td><td><b class="k">不利</b></td><td><b class="k">有利</b></td></tr>
+<tr><td>輸入</td><td><b class="k">有利</b></td><td><b class="k">不利</b></td></tr>
+<tr><td>🚗 120万円の自動車を輸出</td><td>1万ドル → 1万2000ドル<br>（高くなり売れにくい）</td><td>1万2000ドル → 1万ドル<br>（安くなり売れやすい）</td></tr>
+<tr><td>🌾 1万ドルの小麦を輸入</td><td>120万円 → 100万円<br>（安く買える）</td><td>100万円 → 120万円<br>（高くなる）</td></tr></table>
+<div class="note"><b>まちがえやすい！</b>　円の数字が<b>小さく</b>なると円<b>高</b>、<b>大きく</b>なると円<b>安</b>。「1ドルを買うのに何円いるか」で考える。</div></section>
+<section class="card"><h2><span class="n">6</span>貿易の自由化</h2>
+<ul><li>国内の産業を守るために、輸入品にかける税金を<b class="k">関税</b>という</li>
+<li>関税や輸入量の制限をなくすことを<b class="k">貿易の自由化</b>という</li>
+<li>1991年から<b class="k">牛肉</b>と<b class="k">オレンジ</b>の輸入を自由化</li>
+<li>問題点：日本の農家が、外国産の<b class="k">安い農産物</b>との競争にさらされる</li></ul></section>
+<section class="card"><h2><span class="n">7</span>これからの貿易</h2><div class="grid">
+<div class="mini"><h3><b class="k">TPP（環太平洋パートナーシップ）協定</b></h3><p><b class="k">太平洋</b>に面した国々の間で、自由な貿易や経済をめざす取り決め。日本も参加。</p></div>
+<div class="mini"><h3><b class="k">EPA（経済連携協定）</b></h3><p>貿易に加えて、人の移動・サービス・お金など、幅広い経済関係をめざす取り決め。日本は東南アジアの国々や<b class="k">EU（ヨーロッパ連合）</b>などと結んでいる。</p></div></div>
+<img class="map" src="/images/boueki_r1_tpp.jpg" alt="TPP協定の交渉に参加した国の地図（署名当時）">
+<p class="cap">署名当時の参加国。アメリカは2017年にぬけ、2018年に残りの11か国で新しい協定（CPTPP）が始まった。</p></section>
+</main>
+<script>
+var red=false;
+function toggleRed(){red=!red;document.body.classList.toggle('red',red);
+ var b=document.getElementById('rb');b.classList.toggle('on',red);b.textContent=red?'赤シート OFF':'赤シート ON';
+ if(!red)document.querySelectorAll('.k.open').forEach(function(e){e.classList.remove('open')});}
+document.addEventListener('click',function(e){var t=e.target.closest('.k');if(t&&red)t.classList.toggle('open');});
+</script>
+</body>
+</html>

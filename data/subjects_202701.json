@@ -1,0 +1,72 @@
+{
+"denryoku": {
+"label": "電力",
+"icon": "💡",
+"tag": "tag-denryoku",
+"category": "shakai",
+"month": "202701",
+"isGroup": true,
+"ref": "/denryoku.html",
+"refLabel": "カラーページ（要点まとめ）",
+"refSub": "火力・水力・原子力・風力・太陽光・地熱の特ちょうと場所"
+},
+"denryoku_kihon": {
+"label": "基本問題",
+"icon": "📝",
+"tag": "tag-denryoku",
+"category": "shakai",
+"month": "202701",
+"parent": "denryoku"
+},
+"denryoku_renshu": {
+"label": "練習問題",
+"icon": "✏️",
+"tag": "tag-denryoku",
+"category": "shakai",
+"month": "202701",
+"parent": "denryoku"
+},
+"denryoku_kakomon": {
+"label": "過去問演習",
+"icon": "📋",
+"tag": "tag-denryoku",
+"category": "shakai",
+"month": "202701",
+"parent": "denryoku"
+},
+"boueki": {
+"label": "貿易",
+"icon": "🚢",
+"tag": "tag-boueki",
+"category": "shakai",
+"month": "202701",
+"isGroup": true,
+"ref": "/boueki.html",
+"refLabel": "カラーページ（要点まとめ）",
+"refSub": "加工貿易・貿易相手国・貿易摩擦・円高と円安・TPPとEPA"
+},
+"boueki_kihon": {
+"label": "基本問題",
+"icon": "📝",
+"tag": "tag-boueki",
+"category": "shakai",
+"month": "202701",
+"parent": "boueki"
+},
+"boueki_renshu": {
+"label": "練習問題",
+"icon": "✏️",
+"tag": "tag-boueki",
+"category": "shakai",
+"month": "202701",
+"parent": "boueki"
+},
+"boueki_kakomon": {
+"label": "過去問演習",
+"icon": "📋",
+"tag": "tag-boueki",
+"category": "shakai",
+"month": "202701",
+"parent": "boueki"
+}
+}
