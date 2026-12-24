@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>実験器具 | 要点まとめ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--c:#c2410c;--l:#ffedd5}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:#1e293b;line-height:1.8;-webkit-text-size-adjust:100%}
+.hd{background:var(--c);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.hd .in{max-width:960px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hd .t{display:flex;align-items:center;gap:10px}
+.num{font-family:'M PLUS Rounded 1c',sans-serif;background:#fff;color:var(--c);font-weight:800;font-size:22px;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+h1{font-family:'M PLUS Rounded 1c',sans-serif;font-size:20px;margin:0;letter-spacing:.04em}
+.btns{display:flex;gap:8px;align-items:center}
+.btn{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:7px 14px;text-decoration:none;color:#1e293b;background:#fde68a}
+.btn.back{background:rgba(255,255,255,.25);color:#fff}
+.btn.on{background:#ef4444;color:#fff}
+main{max-width:960px;margin:0 auto;padding:16px 16px 64px}
+.tag{display:inline-block;background:var(--l);color:var(--c);font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px;margin:4px 0 12px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 18px;margin:0 0 16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card h2{font-family:'M PLUS Rounded 1c',sans-serif;font-size:18px;margin:0 0 8px;color:var(--c);display:flex;align-items:center;gap:8px}
+.card h2 .n{background:var(--c);color:#fff;font-size:13px;border-radius:8px;padding:1px 8px}
+.card h3{font-size:15px;margin:14px 0 4px;color:#334155}
+.card p{margin:6px 0}
+.card ul{margin:6px 0;padding-left:1.3em}
+.card li{margin:3px 0}
+.k{font-weight:700;color:#b91c1c}
+body.red .k{background:#ef4444;color:transparent;border-radius:4px;cursor:pointer;user-select:none;transition:.15s}
+body.red .k.open{background:#fef08a;color:#991b1b}
+rt{font-size:.55em;color:#64748b;font-weight:400}
+body.red .k:not(.open) rt{color:transparent}
+.note{background:var(--l);border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border:1px solid #cbd5e1;padding:4px 8px;text-align:center}
+th{background:var(--l);color:#334155}
+td.l{text-align:left}
+.low{background:#fee2e2;font-weight:700}
+.high{background:#dcfce7;font-weight:700}
+.bars{margin:8px 0}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:14px}
+.bar .lb{width:6.5em;flex:none;text-align:right}
+.bar .tr{flex:1;background:#f1f5f9;border-radius:6px;height:20px;position:relative;overflow:hidden}
+.bar .fi{height:100%;background:var(--c);border-radius:6px}
+.bar .v{width:5.2em;flex:none;font-weight:700}
+.cap{font-size:12px;color:#64748b;margin:2px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mini{border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;background:#f8fafc}
+.mini h3{margin:0 0 4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.flow .st{flex:1;min-width:120px;background:var(--l);border:2px solid var(--c);border-radius:12px;padding:8px;text-align:center;font-size:13px}
+.flow .st b{display:block;font-size:16px;color:var(--c)}
+.flow .ar{align-self:center;color:var(--c);font-weight:800}
+@media print{.btns{display:none}body{background:#fff}}
+svg.f{width:100%;max-width:560px;display:block;margin:10px auto}svg.f text{font-family:"Noto Sans JP",sans-serif;font-size:20px;fill:#334155}.flow.s .st{flex:none;min-width:0;padding:6px 10px}.flow.s .st b{font-size:14px}
+</style>
+</head>
+<body>
+<header class="hd"><div class="in">
+  <div class="t"><span class="num">17</span><h1>実験器具</h1></div>
+  <div class="btns"><button class="btn" id="rb" onclick="toggleRed()">赤シート ON</button><a class="btn back" href="/">もどる</a></div>
+</div></header>
+<main>
+<span class="tag">要点のまとめ｜ガスバーナー・てんびん・ろ過・電流計・けんび鏡</span>
+<section class="card"><h2><span class="n">1</span>ガスバーナー</h2>
+<svg class="f" viewBox="0 0 480 250" role="img" aria-label="ガスバーナーのつくり"><path d="M170 60h30v80h-30z" fill="#e2e8f0" stroke="#475569" stroke-width="3"/><path d="M185 12Q205 40 185 58Q165 40 185 12" fill="#3b82f6"/><path d="M155 142h60v16h-60z" fill="#93c5fd" stroke="#475569" stroke-width="2.5"/><path d="M155 164h60v16h-60z" fill="#fdba74" stroke="#475569" stroke-width="2.5"/><path d="M176 180h18v35h-18zM110 215h150v16h-150z" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/><path d="M194 192h90v12h-90z" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/><text x="228" y="156" fill="#1d4ed8">空気調節ねじ（上）</text><text x="228" y="180" fill="#c2410c">ガス調節ねじ（下）</text><text x="292" y="206" >← ガス</text><text x="212" y="40" >青色がよい</text></svg><h3>火のつけ方</h3><ol style="margin:.4em 0;padding-left:1.5em"><li>2つのねじが<b class="k">しまっている</b>か確かめる</li><li><b class="k">元せん</b>→<b class="k">コック</b>の順に開く</li><li>マッチの火を横から近づけ、<b class="k">ガス調節ねじ</b>を開ける</li><li>ガス調節ねじで、ほのおの<b class="k">大きさ</b>を決める</li><li>ガス調節ねじをおさえ、<b class="k">空気調節ねじ</b>を開けて<b class="k">青色</b>にする</li></ol><h3>火の消し方（逆の順）</h3><p><b class="k">空気</b>調節ねじ → <b class="k">ガス</b>調節ねじ → コック → 元せん</p><table><tr><th>ほのお</th><th>空気の量</th></tr><tr><td>オレンジ色</td><td><b class="k">不足</b></td></tr><tr><td>青色</td><td>ちょうどよい</td></tr><tr><td>ゴォーと音がする</td><td><b class="k">多すぎ</b></td></tr></table>
+</section>
+<section class="card"><h2><span class="n">2</span>アルコールランプ</h2>
+<p>しんは<b class="k">5mm</b>ほど出し、アルコールは<b class="k">8分目</b>ほど入れる。火は<b class="k">横</b>からつける。</p><p>消すときは、<b class="k">ななめ上</b>からふたをかぶせる。</p><div class="note"><b>してはいけないこと</b><br>ランプから別のランプへ火をうつす。息をふきかけて消す。</div>
+</section>
+<section class="card"><h2><span class="n">3</span>メスシリンダー</h2>
+<p><b class="k">水平</b>な台に置き、目の高さを液面に合わせる。液面の<b class="k">平ら</b>なところを、最小目盛りの<b class="k">10分の1</b>まで読む。</p><svg class="f" viewBox="0 0 480 170" role="img" aria-label="メスシリンダーは液面の平らなところを真横から読む"><path d="M90 10V160H190V10" fill="none" stroke="#475569" stroke-width="3"/><path d="M92 72Q95 85 110 85H170Q185 85 188 72V158H92z" fill="#7dd3fc"/><path d="M160 35H188" stroke="#475569" stroke-width="2"/><path d="M172 45H188" stroke="#475569" stroke-width="2"/><path d="M172 55H188" stroke="#475569" stroke-width="2"/><path d="M172 65H188" stroke="#475569" stroke-width="2"/><path d="M172 75H188" stroke="#475569" stroke-width="2"/><path d="M160 85H188" stroke="#475569" stroke-width="2"/><path d="M172 95H188" stroke="#475569" stroke-width="2"/><path d="M172 105H188" stroke="#475569" stroke-width="2"/><path d="M172 115H188" stroke="#475569" stroke-width="2"/><path d="M172 125H188" stroke="#475569" stroke-width="2"/><path d="M160 135H188" stroke="#475569" stroke-width="2"/><path d="M172 145H188" stroke="#475569" stroke-width="2"/><path d="M192 85H262" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 5"/><text x="284" y="95" text-anchor="middle" style="font-size:30px">👁</text><text x="306" y="82" >真横から</text><text x="306" y="108" >平らな所を読む</text></svg>
+</section>
+<section class="card"><h2><span class="n">4</span>てんびん</h2>
+<h3>電子てんびん</h3><p><b class="k">容器</b>をのせる →「0」ボタンを押す → はかりたいものを入れる → 数字を読む</p><h3>上皿てんびん（右ききの場合）</h3><table><tr><th></th><th>左の皿</th><th>右の皿</th></tr><tr><td>ものの重さをはかる</td><td><b class="k">はかるもの</b></td><td><b class="k">分銅</b></td></tr><tr><td>薬品をはかり取る</td><td><b class="k">分銅</b></td><td><b class="k">薬品</b></td></tr></table><p>分銅は<b class="k">ピンセット</b>で持ち、<b class="k">重い</b>ものからのせる。針が左右<b class="k">同じはば</b>でふれたら、つり合っている。</p><p>しまうときは、支点を守るために皿を<b class="k">一方に重ねて</b>おく。</p>
+</section>
+<section class="card"><h2><span class="n">5</span>ろ過</h2>
+<p>水に<b class="k">とけていない</b>固体を、液体と分ける操作。とけているものは分けられない。</p><svg class="f" viewBox="0 0 480 180" role="img" aria-label="ろ紙の折り方。円を半分、さらに半分に折って開く"><circle cx="60" cy="75" r="48" fill="#fff" stroke="#475569" stroke-width="2.5"/><path d="M12 75H108" stroke="#475569" stroke-dasharray="6 5" stroke-width="2"/><path d="M146 95a48 48 0 0 1 96 0z" fill="#fff" stroke="#475569" stroke-width="2.5"/><path d="M194 95V47" stroke="#475569" stroke-dasharray="6 5" stroke-width="2"/><path d="M282 95V47a48 48 0 0 1 48 48z" fill="#fff" stroke="#475569" stroke-width="2.5"/><ellipse cx="418" cy="50" rx="42" ry="13" fill="#ffedd5" stroke="#475569" stroke-width="2.5"/><path d="M376 50L418 122L460 50" fill="none" stroke="#475569" stroke-width="2.5"/><text x="127" y="82" text-anchor="middle" >→</text><text x="262" y="82" text-anchor="middle" >→</text><text x="353" y="82" text-anchor="middle" >→</text><text x="60" y="160" text-anchor="middle" >円</text><text x="194" y="160" text-anchor="middle" >半分</text><text x="306" y="160" text-anchor="middle" >また半分</text><text x="418" y="160" text-anchor="middle" >開く</text></svg><p>ろ紙は水でぬらして、ろうとにつける。液は<b class="k">ガラスぼう</b>に伝わらせ、ろ紙の高さの<b class="k">8分目</b>くらいまで注ぐ。ガラスぼうの先は、ろ紙が<b class="k">3重</b>のところにつける。</p><p>ろうとのあしは、<b class="k">長い</b>ほうをビーカーのかべの内側につける。</p>
+</section>
+<section class="card"><h2><span class="n">6</span>電流計</h2>
+<p>はかりたい部分に<b class="k">直列</b>につなぐ。＋たんしは電源の<b class="k">＋極</b>側、−たんしは<b class="k">−極</b>側へ。</p><p>−たんしは、はじめに<b class="k">5A</b>を使う。針のふれが小さすぎるときは、500mA、50mAの順につなぎ変える。</p><div class="note"><b>理由</b>　いきなり小さいたんしにつなぐと、針がふり切れてこわれることがある。</div>
+</section>
+<section class="card"><h2><span class="n">7</span>けんび鏡</h2>
+<ol style="margin:.4em 0;padding-left:1.5em"><li>いちばん<b class="k">低い</b>倍率の対物レンズにする</li><li><b class="k">反射鏡</b>としぼりで、視野を明るくする</li><li>プレパラートを<b class="k">ステージ</b>にのせ、クリップでとめる</li><li><b class="k">真横</b>から見て、対物レンズをプレパラートに近づける</li><li>のぞきながら<b class="k">遠ざけて</b>、ピントを合わせる</li><li>必要なら<b class="k">レボルバー</b>を回して倍率を上げる</li></ol><svg class="f" viewBox="0 0 480 205" role="img" aria-label="接眼レンズは短いほど高倍率、対物レンズは長いほど高倍率"><path d="M48 30h44v14h-44z" fill="#dc2626"/><path d="M54 44h32v35h-32z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><path d="M143 30h44v14h-44z" fill="#2563eb"/><path d="M149 44h32v85h-32z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><path d="M293 30h44v14h-44z" fill="#2563eb"/><path d="M299 44h32v35h-32z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><path d="M388 30h44v14h-44z" fill="#dc2626"/><path d="M394 44h32v85h-32z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><text x="118" y="18" text-anchor="middle" >接眼レンズ</text><text x="362" y="18" text-anchor="middle" >対物レンズ</text><text x="70" y="160" text-anchor="middle" fill="#dc2626">高倍率</text><text x="165" y="160" text-anchor="middle" fill="#2563eb">低倍率</text><text x="315" y="160" text-anchor="middle" fill="#2563eb">低倍率</text><text x="410" y="160" text-anchor="middle" fill="#dc2626">高倍率</text><text x="118" y="192" text-anchor="middle" >短いほど高い</text><text x="362" y="192" text-anchor="middle" >長いほど高い</text></svg><p>倍率＝接眼レンズの倍率<b class="k">×</b>対物レンズの倍率</p><p>見えるものは<b class="k">上下左右</b>が反対。倍率を上げると、見えるはんいは<b class="k">せまく</b>、<b class="k">暗く</b>なる。</p><p>レンズは<b class="k">接眼</b>レンズ→<b class="k">対物</b>レンズの順につける（鏡とうにゴミを入れないため）。<b class="k">直射日光</b>の当たらない明るい場所で使う。</p>
+</section>
+</main>
+<script>
+var red=false;
+function toggleRed(){red=!red;document.body.classList.toggle('red',red);
+ var b=document.getElementById('rb');b.classList.toggle('on',red);b.textContent=red?'赤シート OFF':'赤シート ON';
+ if(!red)document.querySelectorAll('.k.open').forEach(function(e){e.classList.remove('open')});}
+document.addEventListener('click',function(e){var t=e.target.closest('.k');if(t&&red)t.classList.toggle('open');});
+</script>
+</body>
+</html>
