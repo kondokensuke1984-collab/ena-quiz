@@ -103,5 +103,40 @@
 "category": "shakai",
 "month": "202701",
 "parent": "boueki"
+},
+"tsushin": {
+"label": "通信",
+"icon": "📡",
+"tag": "tag-tsushin",
+"category": "shakai",
+"month": "202701",
+"isGroup": true,
+"ref": "/tsushin.html",
+"refLabel": "カラーページ（要点まとめ）",
+"refSub": "のろし・飛脚から郵便・ラジオ・テレビ・インターネットまで"
+},
+"tsushin_kihon": {
+"label": "基本問題",
+"icon": "📝",
+"tag": "tag-tsushin",
+"category": "shakai",
+"month": "202701",
+"parent": "tsushin"
+},
+"tsushin_renshu": {
+"label": "練習問題",
+"icon": "✏️",
+"tag": "tag-tsushin",
+"category": "shakai",
+"month": "202701",
+"parent": "tsushin"
+},
+"tsushin_kakomon": {
+"label": "過去問演習",
+"icon": "📋",
+"tag": "tag-tsushin",
+"category": "shakai",
+"month": "202701",
+"parent": "tsushin"
 }
 }

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>通信 | 要点まとめ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--c:#6d28d9;--l:#ede9fe}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:#1e293b;line-height:1.8;-webkit-text-size-adjust:100%}
+.hd{background:var(--c);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.hd .in{max-width:960px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hd .t{display:flex;align-items:center;gap:10px}
+.num{font-family:'M PLUS Rounded 1c',sans-serif;background:#fff;color:var(--c);font-weight:800;font-size:22px;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+h1{font-family:'M PLUS Rounded 1c',sans-serif;font-size:20px;margin:0;letter-spacing:.04em}
+.btns{display:flex;gap:8px;align-items:center}
+.btn{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:7px 14px;text-decoration:none;color:#1e293b;background:#fde68a}
+.btn.back{background:rgba(255,255,255,.25);color:#fff}
+.btn.on{background:#ef4444;color:#fff}
+main{max-width:960px;margin:0 auto;padding:16px 16px 64px}
+.tag{display:inline-block;background:var(--l);color:var(--c);font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px;margin:4px 0 12px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 18px;margin:0 0 16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card h2{font-family:'M PLUS Rounded 1c',sans-serif;font-size:18px;margin:0 0 8px;color:var(--c);display:flex;align-items:center;gap:8px}
+.card h2 .n{background:var(--c);color:#fff;font-size:13px;border-radius:8px;padding:1px 8px}
+.card h3{font-size:15px;margin:14px 0 4px;color:#334155}
+.card p{margin:6px 0}
+.card ul{margin:6px 0;padding-left:1.3em}
+.card li{margin:3px 0}
+.k{font-weight:700;color:#b91c1c}
+body.red .k{background:#ef4444;color:transparent;border-radius:4px;cursor:pointer;user-select:none;transition:.15s}
+body.red .k.open{background:#fef08a;color:#991b1b}
+rt{font-size:.55em;color:#64748b;font-weight:400}
+body.red .k:not(.open) rt{color:transparent}
+.note{background:var(--l);border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border:1px solid #cbd5e1;padding:4px 8px;text-align:center}
+th{background:var(--l);color:#334155}
+td.l{text-align:left}
+.low{background:#fee2e2;font-weight:700}
+.high{background:#dcfce7;font-weight:700}
+.bars{margin:8px 0}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:14px}
+.bar .lb{width:6.5em;flex:none;text-align:right}
+.bar .tr{flex:1;background:#f1f5f9;border-radius:6px;height:20px;position:relative;overflow:hidden}
+.bar .fi{height:100%;background:var(--c);border-radius:6px}
+.bar .v{width:5.2em;flex:none;font-weight:700}
+.cap{font-size:12px;color:#64748b;margin:2px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mini{border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;background:#f8fafc}
+.mini h3{margin:0 0 4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.flow .st{flex:1;min-width:120px;background:var(--l);border:2px solid var(--c);border-radius:12px;padding:8px;text-align:center;font-size:13px}
+.flow .st b{display:block;font-size:16px;color:var(--c)}
+.flow .ar{align-self:center;color:var(--c);font-weight:800}
+@media print{.btns{display:none}body{background:#fff}}
+.sb{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}
+.sb .y{width:4.4em;flex:none;text-align:right}
+.sb .b{flex:1;display:flex;height:26px;border-radius:5px;overflow:hidden}
+.sb .b i{font-style:normal;display:flex;align-items:center;justify-content:center;font-size:12px;overflow:hidden;white-space:nowrap}
+.c1{background:#93b4e8}.c2{background:#f3a26b}.c3{background:#5fa55a}.c4{background:#fde047}.c5{background:#cbd5e1}.c6{background:#c4b5fd}.c7{background:#f0abfc}
+.lg span{display:inline-block;margin-right:12px;font-size:13px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.map{width:100%;max-width:560px;display:block;margin:8px auto;border-radius:10px}
+</style>
+</head>
+<body>
+<header class="hd"><div class="in">
+  <div class="t"><span class="num">15</span><h1>通信</h1></div>
+  <div class="btns"><button class="btn" id="rb" onclick="toggleRed()">赤シート ON</button><a class="btn back" href="/">もどる</a></div>
+</div></header>
+<main>
+<span class="tag">要点｜通信の歴史（江戸時代より前〜平成）</span>
+<section class="card"><h2><span class="n">1</span>通信の歴史 年表</h2>
+<table><tr><th>時代</th><th>年</th><th>できごと</th></tr>
+<tr><td>江戸時代まで</td><td>—</td><td class="l"><b class="k">駅伝制</b>・<b class="k">のろし</b></td></tr>
+<tr><td>江戸</td><td>—</td><td class="l"><b class="k">飛脚</b>・<b class="k">かわら版</b></td></tr>
+<tr><td rowspan="3">明治</td><td><b class="k">1871</b></td><td class="l"><b class="k">前島密</b>が<b class="k">郵便制度</b>を始める</td></tr>
+<tr><td>1877</td><td class="l"><b class="k">電話</b>が日本に紹介される</td></tr>
+<tr><td>1890</td><td class="l"><b class="k">東京と横浜</b>の間で電話が使われる</td></tr>
+<tr><td>大正</td><td><b class="k">1925</b></td><td class="l"><b class="k">ラジオ</b>放送が始まる</td></tr>
+<tr><td>昭和</td><td><b class="k">1953</b></td><td class="l"><b class="k">テレビ</b>放送が始まる</td></tr>
+<tr><td rowspan="2">平成</td><td>1990年代</td><td class="l"><b class="k">インターネット</b>・<b class="k">携帯電話</b>が広まる</td></tr>
+<tr><td>2000年代〜</td><td class="l"><b class="k">スマートフォン</b>・<b class="k">SNS</b>が広まる</td></tr></table></section>
+<section class="card"><h2><span class="n">2</span>江戸時代まで・江戸時代</h2><div class="grid">
+<div class="mini"><h3><b class="k">駅伝制</b></h3><p>一定のきょりに<b class="k">駅家（うまや）</b>を整備し、<b class="k">馬</b>によってリレーのような形で情報を運ぶ仕組み。</p></div>
+<div class="mini"><h3><b class="k">のろし</b></h3><img src="/images/tsushin_b2_1.jpg" alt="山の上からのろしがあがる様子" style="height:130px;max-width:100%;display:block;margin:6px auto;border-radius:8px"><p>山の上などから<b class="k">けむり</b>を上げて遠くに合図を送る。軍事的に、特に<b class="k">緊急時</b>の連絡に使われた。</p></div>
+<div class="mini"><h3><b class="k">飛脚</b></h3><img src="/images/tsushin_b2_6.jpg" alt="飛脚がものを運ぶ様子" style="height:130px;max-width:100%;display:block;margin:6px auto;border-radius:8px"><p>江戸から大阪や京都などまでを走って、<b class="k">手紙や荷物</b>を運んだ。江戸から大阪まで<b class="k">4日</b>ほど。当時はとても速い方法だった。</p></div>
+<div class="mini"><h3><b class="k">かわら版</b></h3><img src="/images/tsushin_b2_3.jpg" alt="かわら版を売る様子" style="height:130px;max-width:100%;display:block;margin:6px auto;border-radius:8px"><p>社会的な出来事をあつかった<b class="k">木版印刷物</b>。現在の<b class="k">新聞</b>のようなもの。</p></div></div></section>
+<section class="card"><h2><span class="n">3</span>明治時代</h2>
+<ul><li><b>郵便制度</b>：<b class="k">1871年</b>に<b class="k">前島密</b>によって設けられ、だれでも遠くにいる人と連絡できるようになった。前島密は<b class="k">1円切手</b>にえがかれている</li>
+<li><b>電話</b>：スコットランドの発明家<b class="k">グラハム・ベル</b>が発明。<b class="k">1877年</b>に日本に紹介され、<b class="k">1890年</b>に東京と横浜の間に電話回線がしかれた</li>
+<li><b>新聞</b>：近代的な印刷技術や情報収集体制を備えたニュースメディア。かわら版と比べ、写真やくわしい記事、特集ものり、<b class="k">情報量</b>が多い</li></ul></section>
+<section class="card"><h2><span class="n">4</span>大正・昭和時代</h2><div class="grid">
+<div class="mini"><h3>大正｜<b class="k">ラジオ放送</b></h3><img src="/images/tsushin_b2_7.jpg" alt="ラジオ" style="height:130px;max-width:100%;display:block;margin:6px auto;border-radius:8px"><p><b class="k">無線通信</b>が発達し、<b class="k">1925年</b>に東京放送局（現在の<b class="k">日本放送協会（NHK）</b>）が日本で最初の放送。<b class="k">音声</b>でニュースや娯楽が多くの人に届いた。</p></div>
+<div class="mini"><h3>昭和｜<b class="k">テレビ放送</b></h3><img src="/images/tsushin_b2_5.jpg" alt="昔のテレビ" style="height:130px;max-width:100%;display:block;margin:6px auto;border-radius:8px"><p><b class="k">1953年</b>に開始。<b class="k">映像</b>で情報を伝える。もともとは<b class="k">白黒</b>で、1960年代に入り<b class="k">カラーテレビ</b>が普及していった。</p></div></div>
+<div class="note"><b>まちがえやすい！</b>　ラジオ＝<b class="k">1925年</b>（大正）、テレビ＝<b class="k">1953年</b>（昭和）。「25」と「53」を取りちがえない。</div></section>
+<section class="card"><h2><span class="n">5</span>平成時代</h2>
+<ul><li><b class="k">インターネット</b>：情報の<b class="k">検索や送信</b>にすぐれ、<b class="k">1990年代</b>に急速に普及。電子メールやウェブサイトが一般的になった</li>
+<li><b class="k">携帯電話</b>：1990年代後半から2000年代にかけて爆発的に普及。いつでもどこでも通話やメッセージができる</li>
+<li><b class="k">スマートフォン</b>：2000年代以降に登場。携帯端末でインターネットへ手軽にアクセスできる</li>
+<li><b class="k">SNS</b>（ソーシャル・ネットワーキング・サービス）：文章・画像・音声・映像をリアルタイムにやり取りできる</li>
+<li>専用の通信回線でコンピューターを結んだネットワーク：銀行の<b class="k">ATM（現金自動預け払い機）</b>、鉄道・航空機の<b class="k">予約システム</b>など</li></ul></section>
+<section class="card"><h2><span class="n">6</span>グラフで見る通信</h2>
+<h3>電話加入数の移り変わり</h3><img class="map" src="/images/tsushin_c_tel.jpg" alt="電話加入数の移り変わりのグラフ。携帯電話が2000年ごろに固定電話をぬいた">
+<div class="note"><b class="k">2000年</b>ごろに<b class="k">携帯電話</b>が<b class="k">固定電話</b>をぬいた。</div>
+<h3>インターネット利用率の推移（％）</h3><svg viewBox="0 0 520 205" style="width:100%;max-width:600px;display:block;margin:8px auto" font-size="17" fill="#334155" role="img" aria-label="インターネット利用率の折れ線グラフ。2001年46.3％から2020年83.4％へ"><line x1="30" x2="505" y1="180.0" y2="180.0" stroke="#e2e8f0"/><text x="26" y="184.0" text-anchor="end">0</text><line x1="30" x2="505" y1="148.0" y2="148.0" stroke="#e2e8f0"/><text x="26" y="152.0" text-anchor="end">20</text><line x1="30" x2="505" y1="116.0" y2="116.0" stroke="#e2e8f0"/><text x="26" y="120.0" text-anchor="end">40</text><line x1="30" x2="505" y1="84.0" y2="84.0" stroke="#e2e8f0"/><text x="26" y="88.0" text-anchor="end">60</text><line x1="30" x2="505" y1="52.0" y2="52.0" stroke="#e2e8f0"/><text x="26" y="56.0" text-anchor="end">80</text><line x1="30" x2="505" y1="20.0" y2="20.0" stroke="#e2e8f0"/><text x="26" y="24.0" text-anchor="end">100</text><polyline fill="none" stroke="#6d28d9" stroke-width="3" points="38,105.9 62,87.5 86,77.1 110,74.4 134,66.7 158,63.8 182,63.2 206,59.5 230,55.2 254,54.9 278,53.4 302,52.8 326,47.5 350,47.5 374,47.2 398,46.4 422,50.6 446,52.3 470,36.3 494,46.6"/><circle cx="38" cy="105.9" r="3.5" fill="#6d28d9"/><circle cx="62" cy="87.5" r="3.5" fill="#6d28d9"/><circle cx="86" cy="77.1" r="3.5" fill="#6d28d9"/><circle cx="110" cy="74.4" r="3.5" fill="#6d28d9"/><circle cx="134" cy="66.7" r="3.5" fill="#6d28d9"/><circle cx="158" cy="63.8" r="3.5" fill="#6d28d9"/><circle cx="182" cy="63.2" r="3.5" fill="#6d28d9"/><circle cx="206" cy="59.5" r="3.5" fill="#6d28d9"/><circle cx="230" cy="55.2" r="3.5" fill="#6d28d9"/><circle cx="254" cy="54.9" r="3.5" fill="#6d28d9"/><circle cx="278" cy="53.4" r="3.5" fill="#6d28d9"/><circle cx="302" cy="52.8" r="3.5" fill="#6d28d9"/><circle cx="326" cy="47.5" r="3.5" fill="#6d28d9"/><circle cx="350" cy="47.5" r="3.5" fill="#6d28d9"/><circle cx="374" cy="47.2" r="3.5" fill="#6d28d9"/><circle cx="398" cy="46.4" r="3.5" fill="#6d28d9"/><circle cx="422" cy="50.6" r="3.5" fill="#6d28d9"/><circle cx="446" cy="52.3" r="3.5" fill="#6d28d9"/><circle cx="470" cy="36.3" r="3.5" fill="#6d28d9"/><circle cx="494" cy="46.6" r="3.5" fill="#6d28d9"/><text x="46" y="122" text-anchor="start" font-weight="700">46.3</text><text x="134" y="57.7" text-anchor="middle" font-weight="700">70.8</text><text x="254" y="45.9" text-anchor="middle" font-weight="700">78.2</text><text x="374" y="38.2" text-anchor="middle" font-weight="700">83.0</text><text x="470" y="27.3" text-anchor="middle" font-weight="700">89.8</text><text x="494" y="64.6" text-anchor="middle" font-weight="700">83.4</text><text x="38" y="198" text-anchor="middle">2001</text><text x="134" y="198" text-anchor="middle">2005</text><text x="254" y="198" text-anchor="middle">2010</text><text x="374" y="198" text-anchor="middle">2015</text><text x="494" y="198" text-anchor="middle">2020</text></svg>
+<p class="cap">総務省「通信利用動向調査」より。2019年は調査票の一部が例年とちがうため、くらべるときは注意。</p>
+<div class="note">2001年は半分より少なかったが、今はおよそ<b class="k">8割</b>の人が利用している。</div>
+<h3>家庭電気製品などの普及台数（100世帯あたり）</h3><img class="map" src="/images/tsushin_b2_graph.jpg" alt="カラーテレビ・ルームエアコン・乗用車・パソコン・温水洗浄トイレの普及台数のグラフ">
+<ul><li>2000年代の中ごろから<b class="k">ルームエアコン</b>が<b class="k">カラーテレビ</b>をぬいて1位</li><li><b class="k">乗用車</b>はほぼ横ばい</li><li><b class="k">パソコン</b>は2000年前後から大きく増えた</li></ul></section>
+<section class="card"><h2><span class="n">7</span>テレビ放送局の2つの種類（過去問より）</h2>
+<table><tr><th></th><th>民間放送局</th><th>NHK</th></tr>
+<tr><td>お金</td><td>企業などの<b class="k">広告料</b></td><td><b class="k">受信料</b></td></tr>
+<tr><td>特ちょう</td><td>番組の合間に<b class="k">コマーシャル</b></td><td><b class="k">公共放送</b>。災害のときは優先的に報道</td></tr></table>
+<div class="note">宇宙から電波を送る<b class="k">衛星放送</b>、画像の美しい<b class="k">4Kテレビ</b>も広まっている。</div></section>
+</main>
+<script>
+var red=false;
+function toggleRed(){red=!red;document.body.classList.toggle('red',red);
+ var b=document.getElementById('rb');b.classList.toggle('on',red);b.textContent=red?'赤シート OFF':'赤シート ON';
+ if(!red)document.querySelectorAll('.k.open').forEach(function(e){e.classList.remove('open')});}
+document.addEventListener('click',function(e){var t=e.target.closest('.k');if(t&&red)t.classList.toggle('open');});
+</script>
+</body>
+</html>
