@@ -138,5 +138,40 @@
 "category": "shakai",
 "month": "202701",
 "parent": "tsushin"
+},
+"toukei": {
+"label": "統計資料",
+"icon": "📊",
+"tag": "tag-toukei",
+"category": "shakai",
+"month": "202701",
+"isGroup": true,
+"ref": "/toukei.html",
+"refLabel": "カラーページ（要点まとめ）",
+"refSub": "資料の見方・4つのグラフの使い分け・選択肢の確かめ方"
+},
+"toukei_kihon": {
+"label": "基本問題",
+"icon": "📝",
+"tag": "tag-toukei",
+"category": "shakai",
+"month": "202701",
+"parent": "toukei"
+},
+"toukei_renshu": {
+"label": "練習問題",
+"icon": "✏️",
+"tag": "tag-toukei",
+"category": "shakai",
+"month": "202701",
+"parent": "toukei"
+},
+"toukei_kakomon": {
+"label": "過去問演習",
+"icon": "📋",
+"tag": "tag-toukei",
+"category": "shakai",
+"month": "202701",
+"parent": "toukei"
 }
 }
