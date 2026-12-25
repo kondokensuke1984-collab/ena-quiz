@@ -103,9 +103,17 @@ export function weakGate(player: PlayerKey | null | undefined, now = new Date())
   return { locked: ids.size > 0, weak: ids.size, wrong: cnt('ena_wrong_'), superWrong: cnt('ena_super_wrong_'), record };
 }
 
-/** 🔒 島の かぎに かぞえる 月の きまり：あんり＝11月の はんい だけ、りの＝栄光の はんい だけ（ena_daily_<月>_<日付> の <月> で みる） */
+/** あんりの 島の かぎに かぞえる月：いまの月か それより 新しい月（月の 5日までは 前の月も）。クイズ index.html の anriMonthCounts と おなじ。変えるときは 両方 直す */
+export function anriMonthCounts(key: string, now = new Date()): boolean {
+  const m = /^ena_daily_(\d{6})_/.exec(key);
+  if (!m) return false;
+  const d = new Date(now.getFullYear(), now.getMonth() - (now.getDate() < 6 ? 1 : 0), 1);
+  return m[1] >= `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}`;
+}
+
+/** 🔒 島の かぎに かぞえる 月の きまり：あんり＝いまの月か それより 新しい月、りの＝栄光の はんい だけ（ena_daily_<月>_<日付> の <月> で みる） */
 function monthCounts(key: string, player?: PlayerKey | null): boolean {
-  if (player === 'anri') return key.startsWith(`ena_daily_${ANRI_WEAK_MONTH}_`);
+  if (player === 'anri') return anriMonthCounts(key);
   if (player === 'rino') return key.startsWith('ena_daily_eikoh_');
   return true;
 }

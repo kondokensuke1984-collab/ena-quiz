@@ -24702,6 +24702,14 @@ function recordUnitDone(key) {
   daily.units[key] = cat;
   saveDaily(daily);
 }
+// あんりの 島の かぎに かぞえる月：いまの月か それより 新しい月（月の 5日までは 前の月も）。日付で きまるので 毎月 直さなくてよい
+//   島の lib/study.ts の anriMonthCounts と おなじ きまり。変えるときは 両方 直す（12月に 片方だけ 直して 入れなくなった）
+function anriMonthCounts(key, now = new Date()) {
+  const m = /^ena_daily_(\d{6})_/.exec(key);
+  if (!m) return false;
+  const d = new Date(now.getFullYear(), now.getMonth() - (now.getDate() < 6 ? 1 : 0), 1);
+  return m[1] >= String(d.getFullYear()) + String(d.getMonth() + 1).padStart(2, '0');
+}
 // 今日 単元を といた教科（どの月の きろくでも）
 function unitCatsToday() {
   const d = new Date().toLocaleDateString('ja-JP').replace(/\//g,'-');
@@ -24711,8 +24719,8 @@ function unitCatsToday() {
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i) || '';
     if (!k.startsWith('ena_daily_') || !k.endsWith('_' + d)) continue;
-    // あんり＝11月の はんい、りの＝栄光の はんい だけ かぞえる（島の がわ lib/study.ts と おなじ）
-    if (pl === 'anri' && !k.startsWith('ena_daily_202611_')) continue;
+    // あんり＝いまの月か それより 新しい月、りの＝栄光の はんい だけ かぞえる（島の がわ lib/study.ts と おなじ）
+    if (pl === 'anri' && !anriMonthCounts(k)) continue;
     if (pl === 'rino' && !k.startsWith('ena_daily_eikoh_')) continue;
     try { Object.values(JSON.parse(localStorage.getItem(k) || '{}').units || {}).forEach(c => cats.add(c)); } catch(e) {}
   }
