@@ -244,6 +244,9 @@ export const ITEMS: Item[] = [
   { id: 'fn_toybox',     kind: 'furniture', name: 'おもちゃばこ',         emoji: '🧸', price: 0, desc: 'ぶひんを 10こ あつめた ごほうび', once: true, reward: true },
   { id: 'fn_toytrain',   kind: 'furniture', name: 'おもちゃの きしゃ',    emoji: '🚂', price: 0, desc: 'ぶひんを 20こ あつめた ごほうび', once: true, reward: true },
   { id: 'fn_toyfactory', kind: 'furniture', name: 'サンタの こうじょう',  emoji: '🏭', price: 0, desc: 'ぶひんを 30こ あつめた ごほうび', once: true, reward: true },
+  // ── ねんがじょう だいさくせん（2027-01）の ごほうび ──
+  { id: 'fw_postcap', kind: 'fwear',     name: 'ゆうびんやさんの ぼうし', emoji: '🧢', price: 0, desc: 'ねんがじょうを 10つう あつめた ごほうび', once: true, reward: true },
+  { id: 'fn_redpost', kind: 'furniture', name: 'まるい あかポスト',       emoji: '📮', price: 0, desc: 'ねんがじょうを 25つう あつめた ごほうび', once: true, reward: true, anywhere: true },
   { id: 'ht_detective', kind: 'hat',       name: 'めいたんていの ぼうし', emoji: '🕵️', price: 0, desc: 'じけんを ぜんぶ かいけつした ごほうび', once: true, reward: true },
   // ── しょくぶつ ずかんの ごほうび ──
   { id: 'fn_planter',    kind: 'furniture', name: 'うえきばち だな', emoji: '🪴', price: 0, desc: 'しょくぶつを 5しゅるい しゅうかくした ごほうび',  once: true, reward: true, anywhere: true },

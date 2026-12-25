@@ -1,5 +1,6 @@
 // ゲームのセーブデータ。rpg.html:237-250 と同じ「版で弾く」方式に、入れ子のマージを足したもの。
 
+import { emptyNenga, readNenga } from './nenga';
 import { readJSON, writeJSON } from './storage';
 import { loadSpent } from './spend';
 import { ALL_BUILDINGS, BUILD_ORDER, ITEM_BY_ID, isConsumable, WHEEL_TITLE, withBonus } from './items';
@@ -68,6 +69,7 @@ export function freshSave(now = Date.now()): SaveV1 {
     xmas: { pts: 0, day: '', hung: false, gifted: 0 },
     harvest: { pts: 0, day: '', quiz: {}, offered: 0 },
     kojo: { pts: 0, day: '', quiz: {}, worked: 0 },
+    nenga: emptyNenga(),
     novels: {},
   };
 }
@@ -132,6 +134,7 @@ export function loadSave(): SaveV1 {
       hint: obj(s.detective?.hint, {}),
     },
     novels: obj(s.novels, {}),
+    nenga: readNenga(s.nenga),
     kojo: {
       pts: typeof s.kojo?.pts === 'number' ? s.kojo.pts : 0,
       day: typeof s.kojo?.day === 'string' ? s.kojo.day : '',

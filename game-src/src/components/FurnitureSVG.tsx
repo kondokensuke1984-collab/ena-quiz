@@ -225,6 +225,21 @@ const DRAWINGS: Record<string, Draw> = {
     </g>
   ),
 
+  // ── ねんがじょう だいさくせんの ごほうび（まるい ポスト） ──
+  fn_redpost: () => (
+    <g>
+      <ellipse cx="0" cy="2" rx="18" ry="5" fill="rgba(0,0,0,0.2)" />
+      <rect x="-15" y="-6" width="30" height="7" rx="2" fill="#991b1b" {...S} />
+      <rect x="-12" y="-46" width="24" height="41" fill="#dc2626" {...S} />
+      <rect x="-9" y="-45" width="4" height="39" fill="#f87171" opacity="0.7" />
+      <path d="M-15 -46 a15 11 0 0 1 30 0 z" fill="#ef4444" {...S} />
+      <rect x="-16" y="-48" width="32" height="4.5" rx="2" fill="#b91c1c" {...S} strokeWidth={1.4} />
+      <rect x="-8" y="-40" width="16" height="3.6" rx="1" fill="#1f2937" />
+      <path d="M-5 -31 h10 M-5 -27 h10 M0 -27 v8" stroke="#fff" strokeWidth="2.4" fill="none" />
+      <rect x="-7" y="-16" width="14" height="8" rx="1" fill="#b91c1c" stroke="#7f1d1d" strokeWidth="1" />
+    </g>
+  ),
+
   // ── サンタの おもちゃこうじょうの ごほうび ──
   fn_toybox: () => (
     <g>

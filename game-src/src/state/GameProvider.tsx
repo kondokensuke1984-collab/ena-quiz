@@ -26,6 +26,7 @@ import { CASES, DETECTIVE_REWARDS, DETECTIVE_TITLE } from '../lib/detective';
 import { HARVEST_GOAL, HARVEST_REWARDS, HARVEST_TITLE, OFFER_PER_DAY, QUIZ_PER_DAY } from '../lib/harvest';
 import { KOJO_GOAL, KOJO_REWARDS, KOJO_TITLE, QUIZ_PER_DAY as KOJO_QUIZ, WORK_PER_DAY } from '../lib/kojo';
 import { seasonNow } from '../lib/items';
+import { drawKuji, EXPRESS_PER_DAY, inHand, KUJI_BONUS, NENGA_REWARDS, NENGA_TITLE, nengaOn, QUIZ_PER_DAY as NENGA_QUIZ, type NengaSave } from '../lib/nenga';
 import { allDone, STREAK_BONUS_EVERY } from '../lib/wishes';
 import { GIFT_PER_DAY, XMAS_GOAL, XMAS_REWARDS, XMAS_TITLE } from '../lib/xmas';
 import { ORGAN_TITLE, SONGS } from '../lib/songs';
@@ -141,6 +142,14 @@ function kojoGains(s: SaveV1, before: number, after: number): { rewards: string[
   return { rewards, title };
 }
 
+export interface NengaGot { got: number; rewards: string[]; title: string | null }
+/** ねんがじょうの ようすが かわったときに もらえる ごほうび（あつめた かず）と しょうごう（ぜんいんに とどけた） */
+function nengaGains(s: SaveV1, after: NengaSave, all: string[] = []): { rewards: string[]; title: string | null } {
+  const rewards = NENGA_REWARDS.filter((r) => after.pts >= r.at && !s.owned.includes(r.item)).map((r) => r.item);
+  const full = all.length > 0 && all.every((c) => after.sent.includes(c));
+  return { rewards, title: full && !s.titles.includes(NENGA_TITLE) ? NENGA_TITLE : null };
+}
+
 export interface XmasGot { pts: number; rewards: string[]; title: string | null }
 
 /** クリスマスの かざりが before → after に なったときに もらえる ごほうびと しょうごう */
@@ -210,6 +219,16 @@ export interface GameApi {
   kojoAnswer(day: string, qid: string, correct: boolean, gain: number): KojoGot | null;
   /** おもちゃこうじょう：きょうの しごと（単元クリアの 教科ぶん ぶひん。1日1かい） */
   kojoWork(day: string, n: number): KojoGot | null;
+  /** ねんがじょう：まめクイズに こたえた。もう こたえた 問題なら null */
+  nengaAnswer(day: string, qid: string, correct: boolean, gain: number): NengaGot | null;
+  /** ねんがじょう：そくたつ（その日 クリアした 教科の かずまで。あとから ふえた ぶんも もらえる） */
+  nengaExpress(day: string, n: number): NengaGot | null;
+  /** ねんがじょう：なかまに 1つう とどける（all＝いま いる なかま ぜんいん） */
+  nengaSend(char: string, all: string[]): NengaGot | null;
+  /** おみくじを ひく（1日1かい） */
+  nengaKuji(day: string): void;
+  /** おみくじの ラッキー教科を クリアした ボーナス（1日1かい） */
+  nengaKujiBonus(day: string): NengaGot | null;
   /** オルガンの れんしゅうで 1きょく ひけた。はじめての曲なら true、ぜんぶ そろったら title も */
   markSongPlayed(id: string): { first: boolean; title: string | null };
   /** けんびきょう：きょう あと何回 ずかんに のせられるか */
@@ -451,6 +470,20 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
   const showToast = useCallback((text: string, tone: 'ok' | 'ng' = 'ok') => {
     dispatch({ type: 'TOAST', text, tone });
   }, []);
+
+  /** ねんがじょうの 記録を 1つ すすめる（step が null＝できない）。ごほうび・しょうごうも いっしょに わたす */
+  const nengaDo = useCallback((step: (n: NengaSave) => NengaSave | null, sound: Parameters<typeof sfx>[0], all?: string[]): NengaGot | null => {
+    const cur = saveRef.current;
+    const after = step(cur.nenga);
+    if (!after) return null;
+    const r = nengaGains(cur, after, all);
+    setSave((s) => {
+      const n = step(s.nenga);
+      return n ? withHarvest({ ...s, nenga: n }, nengaGains(s, n, all)) : s;
+    });
+    sfx(r.rewards.length || r.title ? 'reveal' : sound);
+    return { got: after.pts - cur.nenga.pts, ...r };
+  }, [setSave]);
 
   const api: GameApi = useMemo(() => ({
     save: state.save,
@@ -723,6 +756,32 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       sfx(r.rewards.length || r.title ? 'reveal' : 'gift');
       return { got, pts: k0.pts + got, ...r };
     },
+
+    nengaAnswer: (day, qid, correct, gain) => nengaDo((n0) => {
+      const n = nengaOn(n0, day);
+      if (qid in n.quiz || Object.keys(n.quiz).length >= NENGA_QUIZ) return null;
+      return { ...n, pts: n.pts + (correct ? gain : 0), quiz: { ...n.quiz, [qid]: correct } };
+    }, correct ? 'clue' : 'ng'),
+
+    nengaExpress: (day, count) => nengaDo((n0) => {
+      const n = nengaOn(n0, day);
+      const to = Math.min(EXPRESS_PER_DAY, Math.max(0, count | 0));
+      return to > n.express ? { ...n, pts: n.pts + to - n.express, express: to } : null;
+    }, 'gift'),
+
+    nengaSend: (char, all) => nengaDo((n) => (
+      n.sent.includes(char) || inHand(n) < 1 || !all.includes(char) ? null : { ...n, sent: [...n.sent, char] }
+    ), 'letter', all),
+
+    nengaKuji: (day) => {
+      const cur = saveRef.current;
+      nengaDo((n) => (n.kuji.day === day ? null
+        : { ...n, kuji: { day, ...drawKuji(day, cur.player ?? '', resolveSchool(cur.player, cur.school)), bonus: false } }), 'reveal');
+    },
+
+    nengaKujiBonus: (day) => nengaDo((n) => (
+      n.kuji.day !== day || n.kuji.bonus ? null : { ...n, pts: n.pts + KUJI_BONUS, kuji: { ...n.kuji, bonus: true } }
+    ), 'chest'),
 
     harvestOffer: (day, itemId) => {
       const cur = saveRef.current;

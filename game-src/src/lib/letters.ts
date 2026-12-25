@@ -33,6 +33,7 @@ export interface LetterInput {
   birthdayGift?: string;    // おたんじょうびの 子に とどける 家具（その子のときだけ）
   harvest?: boolean;        // しゅうかくさいの きかん
   kojo?: boolean;           // おもちゃこうじょうの きかん
+  nenga?: boolean;          // ねんがじょう だいさくせんの きかん
   detectiveOpen?: number[]; // 名探偵あんり：いま ひらいている じけん
   moshiOpen?: { key: string; name: string; diff: number; extra?: boolean; rewards?: number[] }[]; // もしの しま：いま うかんでいる もし（近い順）
   currentMonth?: string;    // いまの しゅやくの 月（YYYYMM）
@@ -91,6 +92,7 @@ export function buildLetters(marks: LetterMarks, x: LetterInput): LetterResult {
     birthday: marks.birthday,
     harvest: marks.harvest,
     kojo: marks.kojo,
+    nenga: marks.nenga,
     month: marks.month,
     detective: marks.detective,
     moshi: marks.moshi,
@@ -237,6 +239,19 @@ ${names(olds)}と とった しゃしんを おくるよ。
 テストの まえの日（12がつ13にち・17にち）は ⚙️が 2ばいだよ。
 ルナより`));
     next.kojo = year;
+  }
+
+  // ねんがじょう だいさくせん：きかんに はじめて島を ひらいたとき（1年に1回）
+  if (x.nenga && next.nenga !== year) {
+    out.push(mk('pigeon', 'クルル', '🎍 あけまして おめでとう！ てつだって！',
+      `${to}ねんがじょうが 山のように とどいて、ぼくだけじゃ くばりきれないよ〜！
+クイズを 5もん やった日は「まめクイズ」（通信・貿易・電力）で ✉️を あつめてね。
+単元を クリアした日は「そくたつ」で もっと ふえるよ。
+あつめた ✉️を なかまに とどけると、おへんじが もらえるんだ。
+1がつ7にちまでは おみくじも ひけるよ。1がつ3にちまでは まめクイズの ✉️が 2ばい！
+1がつ31にちまで、よろしくね！
+クルルより`));
+    next.nenga = year;
   }
 
   // 名探偵あんり：あたらしい じけんが ひらいたら（1じけん 1かい）

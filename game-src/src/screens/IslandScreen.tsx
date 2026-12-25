@@ -53,6 +53,8 @@ import { WishModal } from '../components/WishModal';
 import { allDone as allWishesDone } from '../lib/wishes';
 import { HarvestModal } from '../components/HarvestModal';
 import { KojoModal } from '../components/KojoModal';
+import { NengaModal } from '../components/NengaModal';
+import { inHand, kujiActive, nengaActive, recipients, studiedOnDay as nengaStudied } from '../lib/nenga';
 import { kojoActive, KOJO_GOAL, studiedOnDay as kojoStudied } from '../lib/kojo';
 import { harvestActive, HARVEST_GOAL, studiedOnDay } from '../lib/harvest';
 import { MoonViewModal } from '../components/MoonViewModal';
@@ -128,6 +130,7 @@ const WEAR_POS: Record<string, { y: number; size: number }> = {
   fw_xhat: { y: -46, size: 30 },
   fw_kadomatsu: { y: -46, size: 28 },
   fw_hitsuji: { y: -46, size: 30 },
+  fw_postcap: { y: -44, size: 30 },
   fw_saturn: { y: -44, size: 28 },
 };
 
@@ -177,7 +180,7 @@ function todayKey(): string {
 }
 
 type ModalKind =
-  | 'feed' | 'roster' | 'stamp' | 'mail' | 'fish' | 'farm' | 'stars' | 'detective' | 'harvest' | 'kojo' | 'moonView'
+  | 'feed' | 'roster' | 'stamp' | 'mail' | 'fish' | 'farm' | 'stars' | 'detective' | 'harvest' | 'kojo' | 'nenga' | 'moonView'
   | 'imo' | 'arbor' | 'spaceGo' | 'spaceDex' | 'library' | 'desk' | 'organ' | 'micro' | 'transfer' | 'board' | 'opening' | 'iken' | 'forestry' | 'zukei' | 'tane' | 'suisan' | 'suisanVoyage' | 'dex' | 'wish' | 'xmas' | 'xtree' | 'snowhut';
 
 /** むきと あしだけ かわる しゅじんこう（島の 画面ぜんぶを かきなおさない） */
@@ -254,6 +257,9 @@ export function IslandScreen() {
   const harvestNew = harvestActive() && studiedOnDay() && save.harvest.day !== dateKey(eventToday());
   // おもちゃこうじょう：きょう クイズ5もん やったのに まめクイズが まだ
   const kojoNew = kojoActive() && kojoStudied() && save.kojo.day !== dateKey(eventToday());
+  // ねんがじょう：きょう できる まめクイズ・おみくじが まだ
+  const nengaNew = nengaActive() && nengaStudied()
+    && (save.nenga.day !== dateKey(eventToday()) || (kujiActive() && save.nenga.kuji.day !== dateKey(eventToday())));
   // 夜空の 星を うごかす（1分ごと）
   const [skyMin, setSkyMin] = useState(0);
   useEffect(() => {
@@ -451,6 +457,7 @@ export function IslandScreen() {
       birthdayGift: isBirthdayOf(cur.player) ? BIRTHDAY_GIFT : undefined,
       harvest: harvestActive(),
       kojo: kojoActive(),
+      nenga: nengaActive(),
       detectiveOpen: openCases,
       moshiOpen: moshis.map((m) => ({ key: m.test.key, name: m.test.name, diff: m.diff, extra: !!m.test.extra, rewards: moshiRewards(m.test).map((r) => r.reward) })),
       currentMonth: snap.currentMonth,
@@ -1672,6 +1679,21 @@ export function IslandScreen() {
         </button>
       )}
 
+      {/* ── イベント：でんしょばとの ねんがじょう だいさくせん ── */}
+      {nengaActive() && (
+        <button
+          className="mb-2.5 flex w-full items-center gap-2 rounded-2xl bg-gradient-to-r from-[#b91c1c] to-[#ea580c] px-3 py-2 text-left shadow active:scale-[0.98] lg:landscape:col-start-2"
+          onClick={() => { sfx('letter'); setModal('nenga'); }}
+        >
+          <span className={`text-xl ${nengaNew ? 'dt-new' : ''}`}>🕊️</span>
+          <span className="min-w-0 flex-1 truncate text-[13.5px] font-black text-white">
+            <span className="mr-1.5 text-[10.5px] text-yellow-200">イベント</span>ねんがじょう だいさくせん
+          </span>
+          <span className="whitespace-nowrap text-[12px] font-black text-amber-50">✉️{inHand(save.nenga)}・{recipients(snap.friends).filter((f) => save.nenga.sent.includes(f.char)).length}/{recipients(snap.friends).length}</span>
+          {nengaNew && <span className="rounded-full bg-rose-500 px-2 py-0.5 text-[10px] font-black text-white">NEW</span>}
+        </button>
+      )}
+
       {/* ── イベント：サンタの おもちゃこうじょう ── */}
       {kojoActive() && (
         <button
@@ -2102,6 +2124,7 @@ export function IslandScreen() {
       {modal === 'wish' && <WishModal onClose={() => setModal(null)} />}
       {modal === 'harvest' && <HarvestModal onClose={() => setModal(null)} />}
       {modal === 'kojo' && <KojoModal onClose={() => setModal(null)} />}
+      {modal === 'nenga' && <NengaModal friends={snap.friends} onClose={() => setModal(null)} />}
       {modal === 'moonView' && <MoonViewModal onClose={() => setModal(null)} />}
       {modal === 'imo' && <YakiimoModal customers={imoCustomers} onClose={() => setModal(null)} />}
       {modal === 'forestry' && <ForestryModal onClose={() => setModal(null)} />}
