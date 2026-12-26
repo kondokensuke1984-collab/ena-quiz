@@ -127,24 +127,48 @@
 "month": "eikoh_202701",
 "isGroup": true
 },
-"wari_26": {
-"label": "26 意味と求め方",
+"wari_26k": {
+"label": "26 意味と求め方：確認",
 "icon": "📏",
 "tag": "tag-wariai",
 "category": "sansu",
 "month": "eikoh_202701",
 "parent": "wari_san"
 },
-"wari_27": {
-"label": "27 割合の利用",
+"wari_26": {
+"label": "26 意味と求め方：基本",
+"icon": "📏",
+"tag": "tag-wariai",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "wari_san"
+},
+"wari_27k": {
+"label": "27 割合の利用：確認",
 "icon": "🧮",
 "tag": "tag-wariai",
 "category": "sansu",
 "month": "eikoh_202701",
 "parent": "wari_san"
 },
+"wari_27": {
+"label": "27 割合の利用：基本",
+"icon": "🧮",
+"tag": "tag-wariai",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "wari_san"
+},
+"wari_28k": {
+"label": "28 割合のまとめ：確認",
+"icon": "📝",
+"tag": "tag-wariai",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "wari_san"
+},
 "wari_28": {
-"label": "28 割合のまとめ",
+"label": "28 割合のまとめ：基本",
 "icon": "📝",
 "tag": "tag-wariai",
 "category": "sansu",
