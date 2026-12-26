@@ -1,0 +1,122 @@
+{
+"touki_san": {
+"label": "冬期講習",
+"icon": "🎿",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "eikoh_202701",
+"isGroup": true
+},
+"touki_1k": {
+"label": "1 分数の計算：確認",
+"icon": "🍕",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "touki_san"
+},
+"touki_1r": {
+"label": "1 分数の計算：練習",
+"icon": "🍕",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "touki_san"
+},
+"touki_2k": {
+"label": "2 分数と小数：確認",
+"icon": "🔢",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "touki_san"
+},
+"touki_2r": {
+"label": "2 分数と小数：練習",
+"icon": "🔢",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "touki_san"
+},
+"touki_3k": {
+"label": "3 平均・単位量：確認",
+"icon": "⚖️",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "touki_san"
+},
+"touki_3r": {
+"label": "3 平均・単位量：練習",
+"icon": "⚖️",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "touki_san"
+},
+"touki_4k": {
+"label": "4 速さ：確認",
+"icon": "🚗",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "touki_san"
+},
+"touki_4r": {
+"label": "4 速さ：練習",
+"icon": "🚗",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "touki_san"
+},
+"touki_5k": {
+"label": "5 平行四辺形・三角形：確認",
+"icon": "🔺",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "touki_san"
+},
+"touki_5r": {
+"label": "5 平行四辺形・三角形：練習",
+"icon": "🔺",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "touki_san"
+},
+"touki_6k": {
+"label": "6 台形・いろいろな形：確認",
+"icon": "🔷",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "touki_san"
+},
+"touki_6r": {
+"label": "6 台形・いろいろな形：練習",
+"icon": "🔷",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "touki_san"
+},
+"touki_s1": {
+"label": "総合問題①",
+"icon": "🏁",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "touki_san"
+},
+"touki_s2": {
+"label": "総合問題②",
+"icon": "🏁",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "touki_san"
+}
+}

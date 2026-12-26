@@ -67,7 +67,8 @@ with open(os.path.join(ROOT, 'data/quest_months.json'), 'w', encoding='utf-8') a
 #   学校の月が かわったら ここを なおして 回す。
 SCHOOL_QUEST = {
     # 11月は 基礎コン冬（11月）の はんいだけ（2026-11-11 ケンさん。前は 10月ターム＋11月）
-    'eikoh': {'label': '11月 基礎コン', 'months': ['eikoh_202611']},
+    # 1月は 冬期講習を うしろに 足した（2026-12-26）。months[0] は メダルの台帳の キーなので 先頭は かえない
+    'eikoh': {'label': '基礎コン・冬期講習', 'months': ['eikoh_202611', 'eikoh_202701']},
     'g2':    {'label': '2年生',     'months': ['g2_kuku', 'g2_sansu', 'g2_kanji']},
 }
 school_months = sum((v['months'] for v in SCHOOL_QUEST.values()), [])
