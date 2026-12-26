@@ -118,5 +118,85 @@
 "category": "sansu",
 "month": "eikoh_202701",
 "parent": "touki_san"
+},
+"wari_san": {
+"label": "割合と百分率",
+"icon": "📊",
+"tag": "tag-wariai",
+"category": "sansu",
+"month": "eikoh_202701",
+"isGroup": true
+},
+"wari_26": {
+"label": "26 意味と求め方",
+"icon": "📏",
+"tag": "tag-wariai",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "wari_san"
+},
+"wari_27": {
+"label": "27 割合の利用",
+"icon": "🧮",
+"tag": "tag-wariai",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "wari_san"
+},
+"wari_28": {
+"label": "28 割合のまとめ",
+"icon": "📝",
+"tag": "tag-wariai",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "wari_san"
+},
+"wari_30a": {
+"label": "30 増減・食塩水：練習A",
+"icon": "🧂",
+"tag": "tag-wariai",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "wari_san"
+},
+"wari_30b": {
+"label": "30 増減・食塩水：練習B",
+"icon": "🧂",
+"tag": "tag-wariai",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "wari_san"
+},
+"wari_31a": {
+"label": "31 売買：練習A",
+"icon": "🛒",
+"tag": "tag-wariai",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "wari_san"
+},
+"wari_31b": {
+"label": "31 売買：練習B",
+"icon": "🛒",
+"tag": "tag-wariai",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "wari_san"
+},
+"wari_ma": {
+"label": "章のまとめA",
+"icon": "🏁",
+"tag": "tag-wariai",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "wari_san"
+},
+"wari_mb": {
+"label": "章のまとめB",
+"icon": "🏁",
+"tag": "tag-wariai",
+"category": "sansu",
+"month": "eikoh_202701",
+"parent": "wari_san"
 }
 }
