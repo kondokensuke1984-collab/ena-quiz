@@ -188,6 +188,13 @@ export const ITEMS: Item[] = [
   { id: 'fn_shishimai', kind: 'furniture', name: 'ししまい',          emoji: '🦁', price: 0, desc: '1月の スタンプ7日の ごほうび',  once: true, reward: true },
   { id: 'fw_hitsuji',  kind: 'fwear',     name: 'ひつじの かぶりもの', emoji: '🐏', price: 0, desc: '1月の スタンプ14日の ごほうび（2027年は ひつじどし）', once: true, reward: true },
   { id: 'fn_kagamimochi', kind: 'furniture', name: 'おおきな かがみもち', emoji: '🍊', price: 0, desc: '1月の スタンプ20日の ごほうび', once: true, reward: true, anywhere: true },
+  // ── 1月の しまの ごほうび（たてものの ステージを ぜんぶ クリア。lib/jan.ts）──
+  { id: 'fn_ja_mono',   kind: 'furniture', name: 'ミニ モノコード', emoji: '🎸', price: 0, desc: '1月の しま「おとの ホール」を クリアした ごほうび', once: true, reward: true, anywhere: true },
+  { id: 'fn_ja_burner', kind: 'furniture', name: 'じっけん づくえ', emoji: '⚗️', price: 0, desc: '1月の しま「じっけんしつ」を クリアした ごほうび', once: true, reward: true, anywhere: true },
+  { id: 'fn_ja_tank',   kind: 'furniture', name: 'かいだん 水そう', emoji: '🚰', price: 0, desc: '1月の しま「みずの とう」を クリアした ごほうび', once: true, reward: true, anywhere: true },
+  { id: 'fn_ja_train',  kind: 'furniture', name: 'しんかんせんの もけい', emoji: '🚄', price: 0, desc: '1月の しま「かずの ひろば」を クリアした ごほうび', once: true, reward: true, anywhere: true },
+  { id: 'fn_ja_wind',   kind: 'furniture', name: 'ふうしゃ', emoji: '🌀', price: 0, desc: '1月の しま「でんりょく センター」を クリアした ごほうび', once: true, reward: true, anywhere: true },
+  { id: 'fn_ja_ship',   kind: 'furniture', name: 'コンテナせんの もけい', emoji: '🚢', price: 0, desc: '1月の しま「ぼうえき みなと」を クリアした ごほうび', once: true, reward: true, anywhere: true },
   ...PHOTO_ITEMS,
   // ── ハロウィンの おかし・つりの ずかんの ごほうび（ショップでは売らない）──
   { id: 'gf_candy',    kind: 'gift',      name: 'ハロウィンの おかし', emoji: '🍬', price: 0, desc: 'ハロウィンの よるに もらえる・なかよし +2', love: 2, reward: true },
@@ -255,7 +262,7 @@ export const ITEMS: Item[] = [
 ];
 
 /** その場所に置ける家具か */
-export function placeableIn(item: Item | undefined, area: 'main' | 'east' | 'nov' | 'house' | 'school' | 'moon' | 'mars' | 'sun'): boolean {
+export function placeableIn(item: Item | undefined, area: 'main' | 'east' | 'nov' | 'jan' | 'house' | 'school' | 'moon' | 'mars' | 'sun'): boolean {
   if (!item || area === 'moon' || area === 'mars' || area === 'sun') return false;
   if (item.anywhere) return item.kind === 'furniture' || item.kind === 'indoor';
   if (area === 'school') return item.kind === 'classroom';

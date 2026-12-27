@@ -121,6 +121,47 @@ function NovGroundBase({ tod }: { tod: TimeOfDay }) {
 }
 export const NovGround = React.memo(NovGroundBase);
 
+const JAN_DOTS = Array.from({ length: 46 }, (_, i) => [130 + ((i * 149) % 780), 230 + ((i * 83) % 450), 2 + (i % 3)] as const);
+/** 1月の島：ゆきの はらに 松と 門松、左に さんばし、右下に みなとの 入り江 */
+function JanGroundBase() {
+  return (
+    <>
+      <defs>
+        <linearGradient id="seaJ" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e3a8a" /><stop offset="100%" stopColor="#0891b2" /></linearGradient>
+        <radialGradient id="snowJ" cx="50%" cy="50%" r="62%"><stop offset="0%" stopColor="#ffffff" /><stop offset="75%" stopColor="#f0f9ff" /><stop offset="100%" stopColor="#dbeafe" /></radialGradient>
+      </defs>
+      <rect x="0" y="0" width={ISLAND_W} height={ISLAND_H} fill="url(#seaJ)" />
+      {[0.12, 0.2].map((t, i) => (
+        <path key={t} d={`M0 ${ISLAND_H * t} q 60 -10 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0`} fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth={3 - i} />
+      ))}
+      <ellipse cx="520" cy={ISLAND_H * 0.6} rx="470" ry="300" fill="#e7dcc0" />
+      <ellipse cx="520" cy={ISLAND_H * 0.6} rx="430" ry="265" fill="url(#snowJ)" />
+      <path d="M100 450 H880 M280 455 V350 M500 450 V330 M730 450 V350 M280 450 V585 M510 450 V555 M740 450 V570" fill="none" stroke="#cbd5e1" strokeWidth="26" strokeLinecap="round" opacity="0.7" />
+      <rect x="-5" y="436" width="110" height="30" fill="#b45309" stroke="#4c1d95" strokeWidth="2.4" />
+      {Array.from({ length: 6 }, (_, i) => <line key={i} x1={10 + i * 16} x2={10 + i * 16} y1="436" y2="466" stroke="#78350f" strokeWidth="2" />)}
+      <path d="M20 462 L72 462 L66 478 L28 478 Z" fill="#fff" stroke="#4c1d95" strokeWidth="2.2" strokeLinejoin="round" />
+      <path d="M690 600 Q760 560 860 590 L900 660 Q820 700 730 690 Z" fill="#7dd3fc" stroke="#0284c7" strokeWidth="3" />
+      <path d="M720 625 q 20 -8 40 0 t 40 0" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="2.4" />
+      {JAN_DOTS.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#bfdbfe" opacity="0.7" />)}
+      {[[170, 340], [390, 245], [625, 240], [850, 350], [140, 545], [400, 650], [900, 500]].map(([x, y], i) => (
+        <g key={'p' + i} transform={`translate(${x} ${y})`}>
+          <rect x="-5" y="0" width="10" height="26" fill="#7c4a1d" stroke="#4c1d95" strokeWidth="2" />
+          <path d="M-32 4 L0 -36 L32 4 Z M-25 -20 L0 -56 L25 -20 Z" fill="#15803d" stroke="#4c1d95" strokeWidth="2.2" strokeLinejoin="round" />
+          <path d="M-16 -33 L0 -56 L16 -33 Q8 -28 0 -36 Q-8 -28 -16 -33 Z M-25 -5 Q-14 -12 -6 -4 Q4 -12 12 -4 Q20 -10 25 -5 L32 4 H-32 Z" fill="#fff" />
+        </g>
+      ))}
+      {[[150, 418], [150, 492]].map(([x, y]) => (
+        <g key={y} transform={`translate(${x} ${y})`}>
+          {[[-9, -34], [0, -46], [9, -30]].map(([dx, h]) => <path key={dx} d={`M${dx - 4} -10 V${h + 6} L${dx + 4} ${h} V-10 Z`} fill="#86efac" stroke="#166534" strokeWidth="1.8" />)}
+          <path d="M-20 -14 L-12 -28 L-6 -14 M20 -14 L12 -28 L6 -14" fill="#15803d" stroke="#166534" strokeWidth="2" />
+          <rect x="-15" y="-15" width="30" height="17" rx="3" fill="#d6a85f" stroke="#4c1d95" strokeWidth="2" /><path d="M-15 -7 H15" stroke="#dc2626" strokeWidth="3" />
+        </g>
+      ))}
+    </>
+  );
+}
+export const JanGround = React.memo(JanGroundBase);
+
 const WALL: Record<string, (id: string) => React.ReactNode> = {
   wl_beige: () => <rect x="0" y="0" width={ISLAND_W} height="400" fill="#fef3c7" />,
   wl_star: () => (

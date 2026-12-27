@@ -30,7 +30,7 @@ export interface MonsterState {
 }
 
 /** 島の場所。main＝いまの島、east＝となりの島、house＝おうちの中、school＝がっこうの きょうしつ */
-export type Area = 'main' | 'east' | 'nov' | 'house' | 'school' | 'moon' | 'mars' | 'sun';
+export type Area = 'main' | 'east' | 'nov' | 'jan' | 'house' | 'school' | 'moon' | 'mars' | 'sun';
 /** ロケットで おりて あるける ほし */
 export type Planet = 'moon' | 'mars' | 'sun';
 
@@ -116,6 +116,7 @@ export interface SaveV1 {
   suisan: SuisanSave;  // モクタの ぎょこうづくり：クリアしたステージID・あそんだ回数・水あげ(万円)・いけす・放流・ずかん・さかなすくいの best
   forestry: { cleared: string[]; plays: number };  // モクタの もりづくり：クリアした森ID・あそんだ回数
   zukei: { cleared: string[]; plays: number; stars: Record<string, number> };     // ずけいこうぼう：クリアしたステージID・あそんだ回数
+  jan: { cleared: string[]; plays: number };       // 1月の しま：クリアした ステージID・あそんだ回数
   tane: { cleared: string[]; plays: number };      // たねの けんきゅうじょ：クリアしたステージID・あそんだ回数
   arbor: { dex: string[]; day: string; gathered: number; rested: boolean; tea: boolean; talked: number };
   snow: { dex: string[]; day: string; made: number };  // ゆきの こや：つくれた ゆきだるまID・きょう つくった かず

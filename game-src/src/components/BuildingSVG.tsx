@@ -381,7 +381,83 @@ function SnowHut() {
   );
 }
 
+// ───────── 1月の しま（ゆきの やね） ─────────
+function JanHut({ wall, roof, children }: { wall: string; roof: string; children: React.ReactNode }) {
+  return (
+    <g>
+      {shadow(60)}
+      <rect x="-50" y="-44" width="100" height="44" rx="3" fill={wall} {...S} />
+      <path d="M-58 -44 L0 -88 L58 -44 Z" fill={roof} {...S} />
+      <path d="M-46 -53 L0 -88 L46 -53 Q38 -48 31 -58 Q22 -52 15 -64 Q6 -58 0 -68 Q-6 -58 -15 -64 Q-22 -52 -31 -58 Q-38 -48 -46 -53 Z" fill="#fff" stroke="#4c1d95" strokeWidth="1.6" strokeLinejoin="round" />
+      <rect x="-38" y="-36" width="20" height="16" rx="2" fill="#fde68a" {...S} />
+      <rect x="18" y="-36" width="20" height="16" rx="2" fill="#fde68a" {...S} />
+      <rect x="-8" y="-28" width="16" height="28" rx="2" fill="#92400e" {...S} />
+      <circle cx="0" cy="-48" r="14" fill="#fff" {...S} strokeWidth={2} />
+      {children}
+    </g>
+  );
+}
+const OtoHall = () => (
+  <JanHut wall="#ede9fe" roof="#7c3aed">
+    <path d="M-5 -42 V-55 L6 -58 V-45" fill="none" stroke="#4c1d95" strokeWidth="2.6" /><circle cx="-7" cy="-42" r="3.6" fill="#4c1d95" /><circle cx="4" cy="-45" r="3.6" fill="#4c1d95" />
+  </JanHut>
+);
+const JikkenLab = () => (
+  <JanHut wall="#ecfdf5" roof="#0d9488">
+    <path d="M-3 -58 H3 V-51 L9 -39 H-9 L-3 -51 Z" fill="#e0f2fe" stroke="#4c1d95" strokeWidth="1.8" strokeLinejoin="round" /><path d="M-6 -45 H6 L9 -39 H-9 Z" fill="#f472b6" />
+  </JanHut>
+);
+const KazuHall = () => (
+  <JanHut wall="#fff7ed" roof="#ea580c">
+    <text x="0" y="-43" fontSize="13" fontWeight="900" fill="#4c1d95" textAnchor="middle">123</text>
+  </JanHut>
+);
+function MizuTower() {
+  return (
+    <g>
+      {shadow(46)}
+      <path d="M-30 0 L-22 -50 M30 0 L22 -50 M-27 -20 L24 -40 M27 -20 L-24 -40" stroke="#4c1d95" strokeWidth="5" fill="none" />
+      <rect x="-9" y="-26" width="18" height="26" rx="2" fill="#92400e" {...S} />
+      <rect x="-36" y="-92" width="72" height="44" rx="6" fill="#e0f2fe" {...S} />
+      <path d="M-34 -72 q9 -6 17 0 t17 0 t17 0 t17 0 V-54 Q34 -50 30 -50 H-30 Q-34 -50 -34 -54 Z" fill="#38bdf8" />
+      <path d="M-42 -92 L0 -116 L42 -92 Z" fill="#0284c7" {...S} />
+      <path d="M-32 -98 L0 -116 L32 -98 Q20 -92 12 -102 Q0 -94 -12 -102 Q-20 -92 -32 -98 Z" fill="#fff" stroke="#4c1d95" strokeWidth="1.6" />
+    </g>
+  );
+}
+function DenkiCenter() {
+  return (
+    <g>
+      {shadow(62)}
+      <rect x="-54" y="-40" width="74" height="40" rx="3" fill="#fef9c3" {...S} />
+      <rect x="-58" y="-48" width="82" height="10" rx="4" fill="#fff" {...S} />
+      <rect x="-46" y="-30" width="18" height="14" rx="2" fill="#fde047" {...S} /><rect x="-22" y="-28" width="16" height="28" rx="2" fill="#475569" {...S} />
+      <path d="M8 -34 L0 -20 H7 L2 -8 L15 -24 H8 L12 -34 Z" fill="#facc15" stroke="#4c1d95" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M38 0 L41 -78 H45 L48 0 Z" fill="#f8fafc" {...S} />
+      <g transform="translate(43 -78)">{[0, 120, 240].map((a) => <path key={a} transform={`rotate(${a})`} d="M-3 0 Q-7 -18 0 -36 Q5 -18 3 0 Z" fill="#fff" stroke="#4c1d95" strokeWidth="1.8" />)}<circle r="4" fill="#f97316" stroke="#4c1d95" strokeWidth="1.6" /></g>
+    </g>
+  );
+}
+function BouekiPort() {
+  return (
+    <g>
+      {shadow(62)}
+      <rect x="-56" y="-42" width="56" height="42" rx="3" fill="#fee2e2" {...S} />
+      <path d="M-62 -42 L-28 -66 L6 -42 Z" fill="#b91c1c" {...S} /><path d="M-52 -49 L-28 -66 L-4 -49 Q-14 -44 -20 -54 Q-28 -46 -36 -54 Q-42 -44 -52 -49 Z" fill="#fff" stroke="#4c1d95" strokeWidth="1.6" />
+      <rect x="-48" y="-30" width="16" height="13" rx="2" fill="#fde68a" {...S} /><rect x="-24" y="-28" width="16" height="28" rx="2" fill="#92400e" {...S} />
+      {[['#38bdf8', 8, -16], ['#4ade80', 34, -16], ['#fb923c', 20, -32]].map(([c, x, y]) => <g key={c as string}><rect x={x} y={y} width="26" height="16" fill={c as string} {...S} /><path d={`M${Number(x) + 8} ${Number(y) + 3} v10 M${Number(x) + 17} ${Number(y) + 3} v10`} stroke="#4c1d95" strokeWidth="1.2" /></g>)}
+      <path d="M60 0 V-70 H22 V-46" fill="none" stroke="#4c1d95" strokeWidth="8" /><path d="M60 0 V-70 H22" fill="none" stroke="#f59e0b" strokeWidth="4.5" /><path d="M22 -66 V-34" stroke="#475569" strokeWidth="2" />
+    </g>
+  );
+}
+
 const DRAW: Record<string, () => React.ReactNode> = {
+  bd_otohall: OtoHall,
+  bd_jikken: JikkenLab,
+  bd_mizu: MizuTower,
+  bd_kazu: KazuHall,
+  bd_denki: DenkiCenter,
+  bd_boueki: BouekiPort,
   bd_xtree: XmasTree,
   bd_kotatsu: SnowHut,
   bd_base: SpaceBase,
@@ -404,7 +480,7 @@ const DRAW: Record<string, () => React.ReactNode> = {
 
 /** 建物の置き場所（割合）。さんばしは地面の絵として IslandStage で描く */
 /** area＝建つ場所（なし＝main）。glow＝夜に光る ところ（足もとから dy、半径 r） */
-export interface BuildingSpot { x: number; y: number; area?: 'main' | 'east' | 'nov'; glow?: { dy: number; r: number } }
+export interface BuildingSpot { x: number; y: number; area?: 'main' | 'east' | 'nov' | 'jan'; glow?: { dy: number; r: number } }
 export const BUILDING_SPOTS: Record<string, BuildingSpot> = {
   bd_house: { x: 0.2, y: 0.42 },
   bd_light: { x: 0.87, y: 0.43 },
@@ -421,6 +497,13 @@ export const BUILDING_SPOTS: Record<string, BuildingSpot> = {
   bd_forest: { x: 0.3, y: 0.76, area: 'nov', glow: { dy: -0.05, r: 44 } },
   bd_port: { x: 0.74, y: 0.78, area: 'nov', glow: { dy: -0.04, r: 50 } },
   bd_detective: { x: 0.5, y: 0.64, area: 'nov', glow: { dy: -0.05, r: 44 } },
+  // 1月の島（11月の島と おなじ：ふねで いく・ぜんぶ むりょう）。みなとは 右下の 入り江の まえ
+  bd_otohall: { x: 0.28, y: 0.46, area: 'jan', glow: { dy: -0.05, r: 46 } },
+  bd_jikken: { x: 0.5, y: 0.42, area: 'jan', glow: { dy: -0.05, r: 46 } },
+  bd_mizu: { x: 0.73, y: 0.46, area: 'jan', glow: { dy: -0.08, r: 46 } },
+  bd_kazu: { x: 0.28, y: 0.77, area: 'jan', glow: { dy: -0.05, r: 46 } },
+  bd_denki: { x: 0.51, y: 0.73, area: 'jan', glow: { dy: -0.04, r: 50 } },
+  bd_boueki: { x: 0.74, y: 0.76, area: 'jan', glow: { dy: -0.04, r: 50 } },
   // うちゅうセット（east の した半分と みぎ。池・はしを よける）
   bd_base: { x: 0.26, y: 0.74, area: 'east', glow: { dy: -0.04, r: 50 } },
   bd_planet: { x: 0.48, y: 0.8, area: 'east', glow: { dy: -0.03, r: 55 } },

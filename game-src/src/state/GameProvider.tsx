@@ -36,6 +36,7 @@ import { IMO_BY_ID, IMO_PER_DAY, IMO_REWARDS } from '../lib/yakiimo';
 import { FOREST_BY_ID } from '../lib/forestry';
 import { STAGE_BY_ID as ZUKEI_STAGE_BY_ID, type StageId as ZukeiStageId } from '../lib/zukei';
 import { STAGE_BY_ID as TANE_STAGE_BY_ID, type StageId as TaneStageId } from '../lib/tane';
+import { JAN_STAGE_BY_ID, janGains, type JanStageId } from '../lib/jan';
 import { STAGE_BY_ID } from '../lib/suisan';
 import { ARBOR_REWARDS, GATHER_PER_DAY, TALK_PER_DAY, arborToday, rollLeaf, type Leaf } from '../lib/arbor';
 import { GIVE_PER_DAY, XTREE_REWARDS, xtreeToday } from '../lib/xtree';
@@ -298,6 +299,9 @@ export interface GameApi {
   forestryPlay(): void;
   zukeiPlay(): void;
   zukeiClear(stageId: ZukeiStageId, stars?: number): { isNew: boolean; reward: string | null } | null;
+  /** 1月の しま：あそびはじめ／ステージを クリア（たてものが そろうと 家具、13こで しょうごう。メダルは ふやさない） */
+  janPlay(): void;
+  janClear(stageId: JanStageId): { isNew: boolean; rewards: string[]; title: string | null } | null;
   tanePlay(): void;
   taneClear(stageId: TaneStageId): { isNew: boolean; reward: string | null } | null;
   /** モクタの もりづくり：森を クリア。はじめてなら ごほうびの家具（その品ID）。メダルは ふやさない */
@@ -1478,6 +1482,25 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       }));
       sfx(isNew ? 'star' : 'gift');
       return { isNew, reward };
+    },
+
+    janPlay: () => {
+      setSave((s) => ({ ...s, jan: { ...s.jan, plays: s.jan.plays + 1 } }));
+    },
+
+    janClear: (stageId) => {
+      if (!JAN_STAGE_BY_ID[stageId]) return null;
+      const cur = saveRef.current;
+      const isNew = !cur.jan.cleared.includes(stageId);
+      const r = janGains(isNew ? [...cur.jan.cleared, stageId] : cur.jan.cleared, cur.owned, cur.titles);
+      setSave((s) => ({
+        ...s,
+        jan: { ...s.jan, cleared: s.jan.cleared.includes(stageId) ? s.jan.cleared : [...s.jan.cleared, stageId] },
+        owned: [...s.owned, ...r.rewards.filter((x) => !s.owned.includes(x))],
+        titles: r.title && !s.titles.includes(r.title) ? [...s.titles, r.title] : s.titles,
+      }));
+      sfx(isNew ? 'reveal' : 'gift');
+      return { isNew, ...r };
     },
 
     tanePlay: () => {

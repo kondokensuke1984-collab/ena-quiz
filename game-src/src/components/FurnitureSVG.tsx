@@ -949,6 +949,50 @@ const DRAWINGS: Record<string, Draw> = {
       <path d="M0 -24 l0 7 M4.8 -13.5 l5.2 -1.8 M-4.8 -13.5 l-5.2 -1.8 M3 -8 l2.5 4.5 M-3 -8 l-2.5 4.5" stroke="#1f2937" strokeWidth="1.2" />
     </g>
   ),
+  // ── 1月の しまの ごほうび ──
+  fn_ja_mono: () => (
+    <g>
+      <ellipse cx="0" cy="2" rx="28" ry="6" fill="rgba(0,0,0,0.2)" />
+      <path d="M-20 0 L-16 -14 M20 0 L16 -14" stroke="#78350f" strokeWidth="5" strokeLinecap="round" />
+      <rect x="-28" y="-26" width="56" height="13" rx="3" fill="#d6a85f" {...S} /><circle cx="0" cy="-19.5" r="3.6" fill="#78350f" />
+      <path d="M-20 -26 L-16 -34 L-12 -26 Z M10 -26 L14 -34 L18 -26 Z" fill="#92400e" stroke="#4c1d95" strokeWidth="1.4" /><path d="M-26 -34 H26" stroke="#475569" strokeWidth="2" />
+    </g>
+  ),
+  fn_ja_burner: () => (
+    <g>
+      <ellipse cx="0" cy="2" rx="28" ry="6" fill="rgba(0,0,0,0.2)" />
+      <path d="M-22 0 V-18 M22 0 V-18" stroke="#475569" strokeWidth="5" /><rect x="-28" y="-24" width="56" height="8" rx="2" fill="#e2e8f0" {...S} />
+      <path d="M-18 -24 L-14 -36 V-44 H-8 V-36 L-4 -24 Z" fill="#f9a8d4" {...S} /><rect x="9" y="-40" width="6" height="16" fill="#94a3b8" stroke="#4c1d95" strokeWidth="1.6" /><path d="M5 -40 Q6 -50 12 -58 Q18 -50 19 -40 Z" fill="#3b82f6" stroke="#4c1d95" strokeWidth="1.6" />
+    </g>
+  ),
+  fn_ja_tank: () => (
+    <g>
+      <ellipse cx="0" cy="2" rx="28" ry="6" fill="rgba(0,0,0,0.2)" />
+      <path d="M-24 -30 H24 V-16 H0 V0 H-24 Z" fill="#60a5fa" /><path d="M0 -16 H24 V0 H0 Z" fill="#cbd5e1" stroke="#4c1d95" strokeWidth="2" /><path d="M-24 -42 V0 H24 V-42" fill="none" {...S} />
+      <path d="M-32 -50 H-14 V-44" fill="none" stroke="#64748b" strokeWidth="5" /><path d="M-14 -44 V-30" stroke="#60a5fa" strokeWidth="3" />
+    </g>
+  ),
+  fn_ja_train: () => (
+    <g>
+      <ellipse cx="0" cy="3" rx="36" ry="6" fill="rgba(0,0,0,0.2)" />
+      <path d="M-36 0 H36" stroke="#92400e" strokeWidth="5" strokeDasharray="4 3" /><path d="M-32 -4 V-22 Q-32 -28 -26 -28 H6 Q24 -26 34 -10 V-4 Z" fill="#fff" {...S} /><path d="M-32 -12 H32" stroke="#2563eb" strokeWidth="4" />
+      {[-26, -14, -2].map((x) => <rect key={x} x={x} y="-24" width="8" height="7" rx="1.5" fill="#38bdf8" />)}
+    </g>
+  ),
+  fn_ja_wind: () => (
+    <g>
+      <ellipse cx="0" cy="2" rx="16" ry="5" fill="rgba(0,0,0,0.2)" />
+      <path d="M-5 0 L-2.4 -58 H2.4 L5 0 Z" fill="#f8fafc" {...S} />
+      <g transform="translate(0 -58)">{[0, 120, 240].map((a) => <path key={a} transform={`rotate(${a})`} d="M-3 0 Q-6 -14 0 -28 Q5 -14 3 0 Z" fill="#fff" stroke="#4c1d95" strokeWidth="1.8" />)}<circle r="3.6" fill="#f97316" stroke="#4c1d95" strokeWidth="1.4" /></g>
+    </g>
+  ),
+  fn_ja_ship: () => (
+    <g>
+      <ellipse cx="0" cy="2" rx="34" ry="6" fill="rgba(0,0,0,0.2)" />
+      <path d="M-34 -14 H34 L28 0 H-28 Z" fill="#b91c1c" {...S} /><rect x="-30" y="-36" width="13" height="22" fill="#fff" {...S} /><rect x="-27" y="-32" width="7" height="5" fill="#38bdf8" />
+      {[['#38bdf8', -13, -25], ['#4ade80', 2, -25], ['#facc15', 17, -25], ['#fb923c', -6, -36], ['#a78bfa', 9, -36]].map(([c, x, y]) => <rect key={c as string} x={x} y={y} width="15" height="11" fill={c as string} stroke="#4c1d95" strokeWidth="1.6" />)}
+    </g>
+  ),
   fn_shishimai: () => (
     <g>
       <ellipse cx="0" cy="2" rx="24" ry="6" fill="rgba(0,0,0,0.2)" />

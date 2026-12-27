@@ -36,7 +36,7 @@ import { pickLesson, type Lesson } from '../lib/lesson';
 import { buildLetters } from '../lib/letters';
 import { photoMonthOf } from '../lib/items';
 import type { Area, Planet, Pos } from '../types';
-import { EastGround, NovGround, earthAge, MarsGround, MoonGround, SunGround, SUN_HITS, PLANET_CFG, RoomGround, SchoolGround, SCHOOL_DESKS, SCHOOL_HITS, trophyAt, certAt, gameAt, GAME_SPOT, moshiShelfAt, MOSHI_SHELF_SPOT, dexShelfAt, DEX_SHELF_SPOT } from '../components/AreaStages';
+import { EastGround, NovGround, JanGround, earthAge, MarsGround, MoonGround, SunGround, SUN_HITS, PLANET_CFG, RoomGround, SchoolGround, SCHOOL_DESKS, SCHOOL_HITS, trophyAt, certAt, gameAt, GAME_SPOT, moshiShelfAt, MOSHI_SHELF_SPOT, dexShelfAt, DEX_SHELF_SPOT } from '../components/AreaStages';
 import { planetStoneSpot, STONE_FOOD, SUN_TITLE } from '../lib/space';
 import { MochiUsagi, Usu } from '../components/MochiUsagiSVG';
 import { USAGI_AREAS, USAGI_KEY, USAGI_NAME, USAGI_SPOT, USU_SPOT, usagiLine } from '../lib/usagi';
@@ -65,6 +65,8 @@ import { SnowHutModal } from '../components/SnowHutModal';
 import { ForestryModal } from '../components/ForestryModal';
 import { ZukeiModal } from '../components/ZukeiModal';
 import { TaneModal } from '../components/TaneModal';
+import { JanModal } from '../components/jan/JanModal';
+import { JAN_BUILDINGS, JAN_BUILT, JAN_STAGES, type JanBd } from '../lib/jan';
 import { SuisanModal } from '../components/SuisanModal';
 import { suisanOpen } from '../lib/suisan';
 import { SpaceTripModal } from '../components/SpaceTripModal';
@@ -164,7 +166,7 @@ const SOUND_LABEL: Record<SoundMode, string> = { sfx: '🔊 こうかおん', al
 const MAX_ON_ISLAND = 7;
 // おうちの中に ついてきた子の 立ち位置
 const HOUSE_SPAWNS: Pos[] = [{ x: 0.32, y: 0.72 }, { x: 0.42, y: 0.8 }, { x: 0.3, y: 0.86 }, { x: 0.5, y: 0.74 }];
-const AREA_TITLE: Record<Area, string> = { main: '🏝 アンリノ島', east: '🌸 はなばたけの しま', nov: '🍁 11月の しま', house: '🏠 おうちの なか', school: '🏫 しまの がっこう', moon: PLANET_CFG.moon.title, mars: PLANET_CFG.mars.title, sun: PLANET_CFG.sun.title };   // 教科キャラを一度に出す数のめやす（主役＋あそびに来る住人）
+const AREA_TITLE: Record<Area, string> = { main: '🏝 アンリノ島', east: '🌸 はなばたけの しま', nov: '🍁 11月の しま', jan: '🎍 1月の しま', house: '🏠 おうちの なか', school: '🏫 しまの がっこう', moon: PLANET_CFG.moon.title, mars: PLANET_CFG.mars.title, sun: PLANET_CFG.sun.title };   // 教科キャラを一度に出す数のめやす（主役＋あそびに来る住人）
 
 /** カメラ（main だけ）：主人公を まんなかに、世界の はしで とめる。px */
 function camTarget(p: Pos): Pos {
@@ -181,7 +183,7 @@ function todayKey(): string {
 
 type ModalKind =
   | 'feed' | 'roster' | 'stamp' | 'mail' | 'fish' | 'farm' | 'stars' | 'detective' | 'harvest' | 'kojo' | 'nenga' | 'moonView'
-  | 'imo' | 'arbor' | 'spaceGo' | 'spaceDex' | 'library' | 'desk' | 'organ' | 'micro' | 'transfer' | 'board' | 'opening' | 'iken' | 'forestry' | 'zukei' | 'tane' | 'suisan' | 'suisanVoyage' | 'dex' | 'wish' | 'xmas' | 'xtree' | 'snowhut';
+  | 'imo' | 'arbor' | 'spaceGo' | 'spaceDex' | 'library' | 'desk' | 'organ' | 'micro' | 'transfer' | 'board' | 'opening' | 'iken' | 'forestry' | JanBd | 'zukei' | 'tane' | 'suisan' | 'suisanVoyage' | 'dex' | 'wish' | 'xmas' | 'xtree' | 'snowhut';
 
 /** むきと あしだけ かわる しゅじんこう（島の 画面ぜんぶを かきなおさない） */
 function PosedKid({ poseRef, subRef, ...rest }: {
@@ -293,7 +295,7 @@ export function IslandScreen() {
   const planet: Planet | null = area === 'moon' || area === 'mars' || area === 'sun' ? area : null;
   const pcfg = planet ? PLANET_CFG[planet] : null;
   const indoor = area === 'house' || area === 'school';
-  const want3d = (area === 'main' || area === 'east' || area === 'nov') && pref3d && HAS_WEBGL;
+  const want3d = (area === 'main' || area === 'east' || area === 'nov' || area === 'jan') && pref3d && HAS_WEBGL;
   // 島を いききしたら 3D を つくりなおす（よみこみ中の 表示を もういちど）
   useEffect(() => { setReady3d(false); }, [area]);
   const on3d = want3d && ready3d;
@@ -310,7 +312,7 @@ export function IslandScreen() {
   const expansion = expansionOf(save.buildings);
   setArea(area, expansion);
   const hasBridge = save.buildings.includes('bd_bridge');
-  const builtSpots = indoor ? [] : area === 'nov' ? NOV_BUILT : save.buildings.filter((id) => spotInArea(id, area));
+  const builtSpots = indoor ? [] : area === 'nov' ? NOV_BUILT : area === 'jan' ? JAN_BUILT : save.buildings.filter((id) => spotInArea(id, area));
   const nextBuild = ITEM_BY_ID[nextBuildId(save.buildings) ?? ''];
   const [fade, setFade] = useState(false);
   const [sleeping, setSleeping] = useState(false);
@@ -333,6 +335,11 @@ export function IslandScreen() {
         f.level > 1 && heartsOf(save.friendsPlay[f.char]?.pts ?? 0) >= FOLLOW_HEARTS && !save.friendsPlay[f.char]?.followOff);
     }
     if (area === 'east' || area === 'nov') return vis;
+    // 1月の島：1月の なかま（クルル・ヒビキ・ミナモ）が いつも いる ＋ あそびに きた 住人
+    if (area === 'jan') {
+      const jan = snap.friends.filter((f) => f.month === '202701');
+      return [...jan, ...vis.filter((f) => !jan.some((j) => j.char === f.char))].slice(0, 6);
+    }
     // たいよう：へんしん できるのは じぶんだけ（なかまは しまで おるすばん）
     if (area === 'sun') return [];
     // 月：ついてくる子（♥3）と 主役が いっしょに のってくる（たまごは おるすばん）
@@ -862,6 +869,10 @@ export function IslandScreen() {
     if (area === 'east' && save.buildings.includes('bd_kotatsu') && dist(raw, { x: BUILDING_SPOTS.bd_kotatsu.x, y: BUILDING_SPOTS.bd_kotatsu.y - 0.05 }) < 0.09) { setModal('snowhut'); return; }
     if (area === 'east' && save.buildings.includes('bd_imo') && dist(raw, { x: IMO_SPOT.x, y: IMO_SPOT.y - 0.06 }) < 0.09) { setModal('imo'); return; }
     if (area === 'east' && save.buildings.includes('bd_arbor') && dist(raw, { x: ARBOR_SPOT.x, y: ARBOR_SPOT.y - 0.05 }) < 0.09) { setModal('arbor'); return; }
+    if (area === 'jan') {
+      const hit = JAN_BUILDINGS.find(({ id }) => dist(raw, { x: BUILDING_SPOTS[id].x, y: BUILDING_SPOTS[id].y - 0.06 }) < 0.09);
+      if (hit) { setModal(hit.id); return; }
+    }
     if (area === 'nov') {
       const hit = NOV_BUILT.find((id) => dist(raw, { x: BUILDING_SPOTS[id].x, y: BUILDING_SPOTS[id].y - 0.06 }) < 0.09);
       if (hit) { setModal(NOV_MODAL[hit]); return; }
@@ -1103,7 +1114,7 @@ export function IslandScreen() {
   const nearXtree = nearEastBd('bd_xtree');
   const nearSnowHut = nearEastBd('bd_kotatsu');
   const nearNovBd = (id: string) => area === 'nov' && dist(playerPos.current, BUILDING_SPOTS[id]) <= 0.1;
-  const nearNovBack = area === 'nov' && dist(pp, DOORS.novToMain) <= 0.1;
+  const nearNovBack = (area === 'nov' || area === 'jan') && dist(pp, DOORS.novToMain) <= 0.1;
   const nearRocket = nearEastBd('bd_rocket');
   const nearBase = nearEastBd('bd_base');
   const nearLibrary = nearEastBd('bd_planet');   // としょかん（もと プラネタリウム）
@@ -1548,6 +1559,7 @@ export function IslandScreen() {
   act(nearMonster, 'feed', '🍚 ごはん', () => (monster.stage === 'egg' || foods.length ? setModal('feed') : g.showToast('ごはんが ないよ。ショップで かおう', 'ng')));
   act(nearChest, 'chest', '🎁 たからばこを あける', openChest, false);
   act(nearMail, 'mail', `💌 てがみを よむ${unread > 0 ? `（${unread}）` : ''}`, () => setModal('mail'), false);
+  act(nearPier, 'janGo', '⛵ 1月の しまへ', () => travel('jan', ENTRY.jan));
   act(nearPier, 'novGo', '⛵ 11月の しまへ', () => travel('nov', ENTRY.nov));
   act(nearPier, 'fish', '🎣 つりを する', () => setModal('fish'));
   act(nearPier && suisanOpen(), 'voyage', '🚤 ふねで 海へ しゅっこう', () => setModal('suisanVoyage'));
@@ -1563,6 +1575,7 @@ export function IslandScreen() {
   act(nearNovBd('bd_forest'), 'forest', '🌲 もりづくり', () => setModal('forestry'));
   act(nearNovBd('bd_detective'), 'detective', '🔍 名探偵あんりの じけんぼ', () => setModal('detective'));
   act(nearNovBd('bd_port'), 'port', '⚓ ぎょこうに はいる', () => setModal('suisan'));
+  for (const b of JAN_BUILDINGS) act(area === 'jan' && dist(pp, BUILDING_SPOTS[b.id]) <= 0.1, b.id, `${b.emoji} ${b.name}`, () => setModal(b.id));
   act(nearNovBack, 'novBack', '⛵ もとの しまへ', () => travel('main', { x: PIER_POS.x, y: PIER_POS.y + 0.07 }));
   act(nearRocket, 'rocket', '🚀 うちゅうへ いく', () => setModal('spaceGo'));
   act(nearBase, 'base', '🛰️ うちゅうずかん', () => setModal('spaceDex'));
@@ -1649,8 +1662,20 @@ export function IslandScreen() {
         </div>
       </div>
 
+      {/* ── 1月の しま（むりょうで いける。1月の 13単元の ゲーム） ── */}
+      {(area === 'main' || area === 'east' || area === 'nov' || area === 'jan') && (
+        <button
+          className="mb-2.5 flex w-full items-center gap-2 rounded-2xl bg-gradient-to-r from-[#1e40af] to-[#0891b2] px-3 py-2 text-left shadow active:scale-[0.98] lg:landscape:col-start-2"
+          onClick={() => (area === 'jan' ? travel('main', { x: PIER_POS.x, y: PIER_POS.y + 0.07 }) : travel('jan', ENTRY.jan))}
+        >
+          <span className="text-xl">{area === 'jan' ? '⛵' : '🎍'}</span>
+          <span className="min-w-0 flex-1 truncate text-[13.5px] font-black text-white">{area === 'jan' ? 'もとの しまへ もどる' : '1月の しまへ'}</span>
+          <span className="text-[10.5px] font-black text-sky-100">ゲーム {save.jan.cleared.length}/{JAN_STAGES.length} クリア</span>
+        </button>
+      )}
+
       {/* ── 11月の しま（名探偵あんりの じけんぼも ここ。むりょうで いける） ── */}
-      {(area === 'main' || area === 'east' || area === 'nov') && (
+      {(area === 'main' || area === 'east' || area === 'nov' || area === 'jan') && (
         <button
           className="mb-2.5 flex w-full items-center gap-2 rounded-2xl bg-gradient-to-r from-[#9a3412] to-[#ea580c] px-3 py-2 text-left shadow active:scale-[0.98] lg:landscape:col-start-2"
           onClick={() => (area === 'nov' ? travel('main', { x: PIER_POS.x, y: PIER_POS.y + 0.07 }) : travel('nov', ENTRY.nov))}
@@ -1749,7 +1774,7 @@ export function IslandScreen() {
           <Suspense fallback={null}>
             <World3D
               key={area}
-              area={area === 'east' || area === 'nov' ? area : 'main'}
+              area={area === 'east' || area === 'nov' || area === 'jan' ? area : 'main'}
               ref={w3d}
               live={{ playerPos, monsterPos, friendPos, flip, walkPhase, tapTarget, pose: kidPose }}
               chars={chars}
@@ -1796,6 +1821,7 @@ export function IslandScreen() {
           {!on3d && area === 'main' && <FarmPatch plots={save.farm.plots} stages={farmStages} today={day} />}
           {!on3d && area === 'east' && <EastGround tod={tod} birthday={bday} />}
           {!on3d && area === 'nov' && <NovGround tod={tod} />}
+          {!on3d && area === 'jan' && <JanGround />}
           {area === 'moon' && <MoonGround moonAge={moonAge} />}
           {area === 'mars' && <MarsGround />}
           {area === 'sun' && <SunGround />}
@@ -1877,7 +1903,7 @@ export function IslandScreen() {
           {sleeping && <text x={ISLAND_W / 2} y={ISLAND_H * 0.4} fontSize="64" textAnchor="middle" className="twinkle">💤</text>}
         </svg>
 
-        {(area === 'main' || area === 'east' || area === 'nov') && HAS_WEBGL && (
+        {(area === 'main' || area === 'east' || area === 'nov' || area === 'jan') && HAS_WEBGL && (
           <button
             className="i3d-toggle rounded-xl bg-white/85 px-2.5 py-1 text-[12px] font-black text-indigo-900 shadow active:scale-95"
             onClick={() => {
@@ -1931,6 +1957,8 @@ export function IslandScreen() {
                 ? 'こくばん・テレビ・けいじばん・おともだちを タップしてみよう'
                 : pcfg
                 ? planet === 'sun' ? `${pcfg.hint}（みつけた ${sunSeen}/${SUN_HITS.length}）` : pcfg.hint
+                : area === 'jan'
+                ? 'たてものを タップすると、1月に ならう ことを ゲームで たしかめられるよ（ぜんぶ むりょう）。ひだりの さんばしで もとの しまに もどれるよ'
                 : area === 'nov'
                 ? 'ずけいこうぼう・たねの けんきゅうじょ・もりづくり・ぎょこう・名探偵じむしょを タップすると あそべるよ（ぜんぶ むりょう）。ひだりの さんばしで もとの しまに もどれるよ'
                 : area === 'east'
@@ -2130,6 +2158,7 @@ export function IslandScreen() {
       {modal === 'forestry' && <ForestryModal onClose={() => setModal(null)} />}
       {modal === 'zukei' && <ZukeiModal onClose={() => setModal(null)} />}
       {modal === 'tane' && <TaneModal onClose={() => setModal(null)} />}
+      {JAN_BUILT.includes(modal ?? '') && <JanModal bd={modal as JanBd} onClose={() => setModal(null)} />}
       {modal === 'suisan' && <SuisanModal onClose={() => setModal(null)} />}
       {modal === 'suisanVoyage' && <SuisanModal startView="ports" onClose={() => setModal(null)} />}
       {modal === 'arbor' && <ArborModal friends={imoCustomers} studied={studied} onClose={() => setModal(null)} />}

@@ -58,6 +58,7 @@ export function freshSave(now = Date.now()): SaveV1 {
     forestry: { cleared: [], plays: 0 },
     zukei: { cleared: [], plays: 0, stars: {} },
     tane: { cleared: [], plays: 0 },
+    jan: { cleared: [], plays: 0 },
     suisan: { cleared: [], plays: 0, coin: 8, pond: [], sea: [], dex: [], scoopBest: 0, portDex: [] },
     arbor: { dex: [], day: '', gathered: 0, rested: false, tea: false, talked: 0 },
     xtree: { dex: [], day: '', given: 0 },
@@ -168,7 +169,7 @@ export function loadSave(): SaveV1 {
       today: typeof s.micro?.today === 'number' ? s.micro!.today : 0,
       ready: s.micro?.ready === true,
     },
-    area: s.area === 'east' || s.area === 'nov' || s.area === 'house' || s.area === 'school' || s.area === 'moon' || s.area === 'mars' || s.area === 'sun' ? s.area : 'main',
+    area: s.area === 'east' || s.area === 'nov' || s.area === 'jan' || s.area === 'house' || s.area === 'school' || s.area === 'moon' || s.area === 'mars' || s.area === 'sun' ? s.area : 'main',
     room: { ...f.room, ...obj(s.room, {}) },
     fish: {
       ...f.fish,
@@ -200,6 +201,10 @@ export function loadSave(): SaveV1 {
       cleared: Array.isArray(s.zukei?.cleared) ? s.zukei!.cleared.filter((x) => typeof x === 'string') : [],
       plays: typeof s.zukei?.plays === 'number' ? s.zukei!.plays : 0,
       stars: Object.fromEntries(Object.entries(s.zukei?.stars ?? {}).filter(([, v]) => typeof v === 'number' && v >= 1 && v <= 3)) as Record<string, number>,
+    },
+    jan: {
+      cleared: Array.isArray(s.jan?.cleared) ? s.jan!.cleared.filter((x) => typeof x === 'string') : [],
+      plays: typeof s.jan?.plays === 'number' ? s.jan!.plays : 0,
     },
     tane: {
       cleared: Array.isArray(s.tane?.cleared) ? s.tane!.cleared.filter((x) => typeof x === 'string') : [],

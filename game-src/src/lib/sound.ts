@@ -236,3 +236,29 @@ export function playSong(notes: { freq: number; beats: number }[], bpm: number, 
     try { bus.disconnect(); } catch { /* もう きれている */ }
   };
 }
+
+/** げんを はじいた 音（1月の島 おとの ホール）。freq＝高さ、amp＝大きさ（0.45〜1.7） */
+export function pluck(freq: number, amp = 1): void {
+  if (mode === 'off' || !ctx) return;
+  const t = ctx.currentTime + 0.01;
+  tone(freq, t, 1.3, 'triangle', 0.13 * amp);
+  tone(freq * 2, t, 0.7, 'sine', 0.04 * amp);
+  tone(freq * 3, t, 0.35, 'sine', 0.02 * amp);
+}
+/** すず（vol 0〜1）。空気を ぬくと 小さくなる */
+export function bellRing(vol: number): void {
+  if (mode === 'off' || !ctx || vol <= 0.01) return;
+  const t = ctx.currentTime + 0.01;
+  [0, 0.12, 0.24].forEach((d) => { tone(2350, t + d, 0.25, 'sine', 0.13 * vol); tone(3520, t + d, 0.16, 'sine', 0.05 * vol); });
+}
+/** ヤッホー（やまびこは vol を 小さく）／ゴロゴロ */
+export function yahoo(vol = 1): void {
+  if (mode === 'off' || !ctx) return;
+  const t = ctx.currentTime + 0.01;
+  tone(520, t, 0.18, 'triangle', 0.15 * vol); tone(700, t + 0.18, 0.42, 'triangle', 0.15 * vol, 660);
+}
+export function rumble(): void {
+  if (mode === 'off' || !ctx) return;
+  const t = ctx.currentTime + 0.01;
+  noise(t, 0.9, 0.16); tone(70, t, 1.1, 'sawtooth', 0.12, 38);
+}

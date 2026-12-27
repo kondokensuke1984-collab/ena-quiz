@@ -18,6 +18,7 @@ import {
 import { loadArt, signArt, emojiArt, type ArtSpec, type SpriteArt } from './sprites';
 import { eastBuildingModel } from './eastModels';
 import { novBuildingModel, NOV_LABEL } from './novModels';
+import { janBuildingModel, JAN_LABEL } from './janModels';
 import {
   buildingModel, mailbox, ikenBox, chest as chestModel, forest, rock, flowers, grassTufts, pumpkin, xmasTree, kadomatsu, acorn,
   type Model, type TreeSpot,
@@ -288,13 +289,14 @@ export class IslandEngine {
 
   // ── 島の かざり（季節・広さ・はし などで 作りなおす） ──
   setWorld(o: WorldOpts) {
+    if (this.area === 'jan') o = { ...o, season: 1 };   // 1月の島は いつ きても ゆき
     const key = [o.pier, o.bridge, o.moshi, o.expansion, o.season, o.halloween, o.birthday, Math.min(3, o.soccerCups)].join('|');
     if (key !== this.worldKey) {
       const seasonChanged = this.season !== o.season || !this.worldKey;
       this.worldKey = key;
       this.season = o.season;
       if (seasonChanged) this.buildGround(o.season);
-      if (this.area === 'east') this.buildEastDeco(o); else if (this.area === 'nov') this.buildNovDeco(); else this.buildDeco(o);
+      if (this.area === 'east') this.buildEastDeco(o); else if (this.area === 'nov' || this.area === 'jan') this.buildNovDeco(); else this.buildDeco(o);
       this.applySky();
     }
     const bkey = o.built.join(',');
@@ -361,22 +363,24 @@ export class IslandEngine {
       bd_imo: [[0, -2.5, 4.5]], bd_arbor: [[0, -3.5, 5]], bd_base: [[0, -3, 4.5]], bd_planet: [[0, -3.5, 5.5]],
       bd_rocket: [[0, -3, 2.4], [4, -3, 1]], bd_xtree: [[0, -2, 2.6]], bd_kotatsu: [[0, -3, 4.8]],
       bd_zukei: [[0, -3, 5]], bd_tane: [[0, -3, 5]], bd_forest: [[0, -2.5, 4.2]], bd_port: [[-1.9, -2.8, 4.2], [3.5, -1, 1.2]], bd_detective: [[0, -3, 5]],
+      bd_otohall: [[0, -3, 5]], bd_jikken: [[0, -3, 5]], bd_mizu: [[0, -3, 4]], bd_kazu: [[0, -3, 5]], bd_denki: [[-1.7, -2.8, 4.4], [4.4, -1.5, 1]], bd_boueki: [[-2.8, -2.8, 3.8], [3.4, -1.5, 2.6]],
     };
     // となりの島で タップしたとき（IslandScreen の ふだんの 処理に あわせた 場所）
     const EAST_TAP: Record<string, number> = { bd_imo: -0.06, bd_arbor: -0.05, bd_rocket: -0.1, bd_base: -0.05, bd_planet: -0.05, bd_xtree: -0.07, bd_kotatsu: -0.05 };
     for (const id of built) {
       const spot = BUILDING_SPOTS[id];
       if (!spot || (spot.area ?? 'main') !== this.area) continue;   // いまの 島の 建物だけ
-      const m = this.area === 'east' ? eastBuildingModel(id) : this.area === 'nov' ? novBuildingModel(id) : buildingModel(id);
+      const m = this.area === 'east' ? eastBuildingModel(id) : this.area === 'nov' ? novBuildingModel(id) : this.area === 'jan' ? janBuildingModel(id) : buildingModel(id);
       if (!m) continue;
       this.addModel('bld', this.buildings, m, fx(spot), fz(spot));
       // タップしたら 建物の 正面へ 歩く（足もとの 点だと 建物に めりこむ）
-      const tap = id === 'bd_house' ? DOORS.mainToHouse : id === 'bd_school' ? DOORS.mainToSchool : this.area === 'east' ? { x: spot.x, y: spot.y + (EAST_TAP[id] ?? 0.05) } : this.area === 'nov' ? { x: spot.x, y: spot.y - 0.06 } : { x: spot.x, y: spot.y + 0.05 };
+      const tap = id === 'bd_house' ? DOORS.mainToHouse : id === 'bd_school' ? DOORS.mainToSchool : this.area === 'east' ? { x: spot.x, y: spot.y + (EAST_TAP[id] ?? 0.05) } : this.area === 'nov' || this.area === 'jan' ? { x: spot.x, y: spot.y - 0.06 } : { x: spot.x, y: spot.y + 0.05 };
       this.addHit('bld', m.obj, tap);
       bakeStatic(m.obj);
       for (const [dx, dz, r] of FOOT[id] ?? []) cols.push({ x: fx(spot) + dx, z: fz(spot) + dz, r });
       // 11月の島は ぜんぶ むりょうで 入れる。なんの たてものか ふだを たてる
-      if (this.area === 'nov' && NOV_LABEL[id]) this.sprite('bld', signArt(NOV_LABEL[id], { size: 0.7 }), fx(spot), GRASS_H + 11.5, fz(spot) - 2, this.buildings);
+      const label = this.area === 'nov' ? NOV_LABEL[id] : this.area === 'jan' ? JAN_LABEL[id] : undefined;
+      if (label) this.sprite('bld', signArt(label, { size: 0.7 }), fx(spot), GRASS_H + (id === 'bd_mizu' ? 14 : 11.5), fz(spot) - 2, this.buildings);
     }
     this.colliders.set('bld', cols);
     this.applySky();
@@ -627,13 +631,14 @@ export class IslandEngine {
     bakeStatic(this.deco);
   }
 
-  /** 11月の島の まわり：もみじの 木・おちば・みなとの 入り江・左の さんばしと ボート（2D の NovGround と おなじ 配置） */
+  /** 11月の島（と 1月の島＝ゆき・松・門松）の まわり：もみじの 木・おちば・みなとの 入り江・左の さんばしと ボート（2D の NovGround と おなじ 配置） */
   private buildNovDeco() {
     this.clearGroup(this.deco, 'deco');
     const R = rng(20261126);
-    const AUTUMN = 11;   // この島は いつ きても あき
+    const jan = this.area === 'jan';
+    const AUTUMN = jan ? 1 : 11;   // 11月の島は いつ きても あき、1月の島は いつ きても ゆき
     const clear: { x: number; z: number; r: number }[] = [];
-    for (const s of Object.values(BUILDING_SPOTS)) if (s.area === 'nov') clear.push({ x: fx(s), z: fz(s) - 3, r: 8 });
+    for (const s of Object.values(BUILDING_SPOTS)) if (s.area === this.area) clear.push({ x: fx(s), z: fz(s) - 3, r: 8 });
     clear.push({ x: 82, z: 66, r: 10 }, { x: 12, z: 45, r: 9 });   // みなと・さんばしの まえ
     const free = (x: number, z: number, r: number) => clear.every((c) => Math.hypot(x - c.x, z - c.z) > c.r + r);
 
@@ -643,7 +648,8 @@ export class IslandEngine {
     const spaced = (x: number, z: number, r: number) => taken.every((t) => Math.hypot(x - t.x, z - t.z) > t.r + r);
     // 2D の 大きな もみじ 4本（赤・だいだい・きいろ・こい赤）
     const MOMIJI = [[24, 30, 0xef4444], [80, 34, 0xf97316], [16, 56, 0xfacc15], [86, 52, 0xdc2626]] as const;
-    for (const [x, z, c] of MOMIJI) put({ x, y: GRASS_H, z, kind: 'round', s: 1.25, color: c }, 5);
+    if (jan) { for (const [x, z] of [[14, 33], [39, 23], [62, 23], [88, 34]]) put({ x, y: GRASS_H, z, kind: 'pine', s: 1.2 }, 4); }
+    else for (const [x, z, c] of MOMIJI) put({ x, y: GRASS_H, z, kind: 'round', s: 1.25, color: c }, 5);
     const N = 30;
     for (let i = 0; i < N; i++) {
       const a = (i / N) * Math.PI * 2 + 0.05;
@@ -651,16 +657,16 @@ export class IslandEngine {
       const x = GROUND.cx + Math.cos(a) * GROUND.grx * k, z = GROUND.cz + Math.sin(a) * GROUND.grz * k;
       if (!free(x, z, 3) || !spaced(x, z, 3)) continue;
       const south = Math.sin(a) > 0.5;
-      put({ x, y: GRASS_H, z, kind: south ? 'bush' : (['round', 'round', 'pine', 'round'] as const)[i % 4], s: 0.85 + R() * 0.3 }, 3.2);
+      put({ x, y: GRASS_H, z, kind: south ? 'bush' : jan ? 'pine' : (['round', 'round', 'pine', 'round'] as const)[i % 4], s: 0.85 + R() * 0.3 }, 3.2);
     }
     for (let n = 0; n < 300 && trees.length < 40; n++) {
       const a = R() * Math.PI * 2, e = 0.4 + R() * 0.45;
       const x = GROUND.cx + Math.cos(a) * GROUND.grx * e, z = GROUND.cz + Math.sin(a) * GROUND.grz * e;
       if (z > 60 && Math.abs(x - 50) < 24) continue;
       if (!free(x, z, 3.5) || !spaced(x, z, 4.5)) continue;
-      put({ x, y: GRASS_H, z, kind: R() < 0.8 ? 'round' : 'pine', s: 0.85 + R() * 0.35 }, 4);
+      put({ x, y: GRASS_H, z, kind: R() < (jan ? 0.3 : 0.8) ? 'round' : 'pine', s: 0.85 + R() * 0.35 }, 4);
     }
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < (jan ? 0 : 7); i++) {
       const a = (i / 7) * Math.PI * 2 + 0.4;
       const x = GROUND.cx + Math.cos(a) * GROUND.srx * 0.955, z = GROUND.cz + Math.sin(a) * GROUND.srz * 0.955;
       if (!free(x, z, 2) || (Math.sin(a) > 0.5 && i % 2)) continue;
@@ -677,10 +683,10 @@ export class IslandEngine {
       if (!free(x, z, 0.5)) continue;
       tufts.push({ x, y: GRASS_H, z, s: 0.7 + R() * 0.5 });
     }
-    this.deco.add(grassTufts(tufts, false));
+    this.deco.add(grassTufts(tufts, jan));
     const leafGeo = new THREE.CircleGeometry(0.6, 5).rotateX(-Math.PI / 2);
     const leafMats = [0xdc2626, 0xf97316, 0xeab308, 0xfb923c].map((c) => toon(c));
-    for (let i = 0; i < 90; i++) {
+    for (let i = 0; i < (jan ? 0 : 90); i++) {
       const a = R() * Math.PI * 2, e = Math.sqrt(R()) * 0.92;
       const x = GROUND.cx + Math.cos(a) * GROUND.grx * e, z = GROUND.cz + Math.sin(a) * GROUND.grz * e;
       if (!free(x, z, 0.3)) continue;
@@ -689,7 +695,8 @@ export class IslandEngine {
       m.rotation.y = R() * 6;
       this.deco.add(m);
     }
-    for (const [x, z] of [[40, 40], [62, 54], [30, 64]]) { const a = acorn(); a.position.set(x, GRASS_H, z); this.deco.add(a); }
+    if (jan) for (const z of [40.5, 49.5]) { this.addModel('deco', this.deco, kadomatsu(), 14.5, z); }
+    else for (const [x, z] of [[40, 40], [62, 54], [30, 64]]) { const a = acorn(); a.position.set(x, GRASS_H, z); this.deco.add(a); }
     for (let i = 0; i < 8; i++) {
       const a = R() * Math.PI * 2, onSand = i % 2 === 0, k = onSand ? 0.96 : 0.9;
       const x = GROUND.cx + Math.cos(a) * (onSand ? GROUND.srx : GROUND.grx) * k, z = GROUND.cz + Math.sin(a) * (onSand ? GROUND.srz : GROUND.grz) * k;

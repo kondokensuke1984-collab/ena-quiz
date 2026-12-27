@@ -6,14 +6,14 @@ import * as THREE from 'three';
 import { toon, toonNew, part, boxG, gableG, windowMat, blobShadow } from './common';
 import type { Model } from './models';
 
-function win(w: number, h: number, x: number, y: number, z: number, color?: number): THREE.Group {
+export function win(w: number, h: number, x: number, y: number, z: number, color?: number): THREE.Group {
   const g = new THREE.Group();
   g.add(part(boxG(w + 0.4, h + 0.4, 0.2), toon(0xffffff), x, y, z));
   g.add(part(boxG(w, h, 0.3), color ? toon(color, { emissive: color }) : windowMat, x, y, z + 0.05, false));
   return g;
 }
 
-function door(w: number, h: number, x: number, z: number, color: number): THREE.Group {
+export function door(w: number, h: number, x: number, z: number, color: number): THREE.Group {
   const g = new THREE.Group();
   g.add(part(boxG(w, h, 0.3), toon(color), x, h / 2, z));
   g.add(part(new THREE.SphereGeometry(0.18, 8, 6), toon(0xfde68a), x + w * 0.28, h * 0.48, z + 0.2, false));
@@ -21,7 +21,7 @@ function door(w: number, h: number, x: number, z: number, color: number): THREE.
 }
 
 /** 三角やねの こや（ずけい・たね・たんてい は おなじ かたちで 色と かんばんが ちがう） */
-function gableHouse(o: { W: number; H: number; D: number; wall: number; roof: number; win?: number; door: number; roofH: number }): THREE.Group {
+export function gableHouse(o: { W: number; H: number; D: number; wall: number; roof: number; win?: number; door: number; roofH: number }): THREE.Group {
   const g = new THREE.Group();
   g.add(part(boxG(o.W, o.H, o.D), toon(o.wall), 0, o.H / 2, -o.D / 2));
   g.add(part(gableG(o.W + 1.6, o.roofH, o.D + 1.2), toon(o.roof), 0, o.H, -o.D / 2));
@@ -32,7 +32,7 @@ function gableHouse(o: { W: number; H: number; D: number; wall: number; roof: nu
 }
 
 /** やねの 前に たてる かんばんの 板 */
-function board(w: number, h: number, y: number, z: number): THREE.Mesh {
+export function board(w: number, h: number, y: number, z: number): THREE.Mesh {
   return part(boxG(w, h, 0.3), toon(0xffffff), 0, y, z, 0.06);
 }
 
