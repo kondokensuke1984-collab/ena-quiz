@@ -73,11 +73,14 @@ Promise.all([
   fetch('data/questions_' + SPECIAL_MONTH + '.json').then(r => r.json()),
   fetch('data/subjects_' + SPECIAL_MONTH + '.json').then(r => r.json()),
   fetch('data/tests.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => null),
-]).then(([qs, ss, tj]) => {
+  // 速さ２・鉱産資源は 1月へ うつした（2026-12-27）ので 1月の ファイルからも よむ
+  fetch('data/questions_202701.json').then(r => r.json()).catch(() => []),
+  fetch('data/subjects_202701.json').then(r => r.json()).catch(() => ({})),
+]).then(([qs, ss, tj, qs1, ss1]) => {
   const t = tj && (tj.tests || []).find(x => x.key === SPECIAL_TEST_KEY);
   if (t && Array.isArray(t.covers) && t.covers.length) specialCovers = t.covers;
-  specialSubs = ss || {};
-  specialQs = qs || [];
+  specialSubs = Object.assign({}, ss1, ss);
+  specialQs = (qs || []).concat(qs1 || []);
 }).catch(() => { specialQs = []; });
 function specialUnitOf(q) { const s = specialSubs[q.subject] || {}; return s.parent || q.subject; }
 function specialPool(units) {

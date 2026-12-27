@@ -149,6 +149,35 @@
    ]
   },
   {
+   "key": "4ka_0118",
+   "name": "4科演習（1/18）",
+   "month": "202701",
+   "date": "2027-01-18",
+   "covers": [
+    "hayasa12b",
+    "heikin1",
+    "kosan",
+    "denryoku"
+   ]
+  },
+  {
+   "key": "gakuryoku1",
+   "name": "学力判定テスト",
+   "month": "202701",
+   "date": "2027-01-27",
+   "covers": [
+    "heikin1",
+    "suitai1",
+    "suiryo1",
+    "oto1",
+    "oto2",
+    "denryoku",
+    "boueki",
+    "tsushin",
+    "toukei"
+   ]
+  },
+  {
    "extra": true,
    "key": "sansu9moshi",
    "name": "算数9月もし",

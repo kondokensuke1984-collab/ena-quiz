@@ -1,14 +1,18 @@
 {
  "units": [
-  "kumo1",
-  "kumo2",
-  "kogyo1",
-  "kogyo2",
-  "kosan",
-  "kakuchu12",
-  "hayasa12a",
   "hayasa12b",
-  "mainichi12"
+  "heikin1",
+  "suitai1",
+  "suiryo1",
+  "kisoku1",
+  "oto1",
+  "oto2",
+  "kigu",
+  "kosan",
+  "denryoku",
+  "boueki",
+  "tsushin",
+  "toukei"
  ],
  "periods": [
   {
@@ -58,17 +62,44 @@
    "from": "2026-12-15",
    "to": "2026-12-31",
    "month": "202612",
-   "note": "学力判定テスト（12/18）の はんい（算数 角柱と円柱・速さ1・2・毎日の計算／理科 雲と雨1・2／社会 工業1・2・鉱産資源）",
+   "note": "学力判定テスト（12/18）の はんい（算数 角柱と円柱・速さ1・2・毎日の計算／理科 雲と雨1・2／社会 工業1・2・鉱産資源）。速さ2・鉱産資源は 1月へ うつした",
    "units": [
     "kumo1",
     "kumo2",
     "kogyo1",
     "kogyo2",
-    "kosan",
     "kakuchu12",
     "hayasa12a",
-    "hayasa12b",
     "mainichi12"
+   ]
+  },
+  {
+   "from": "2027-01-01",
+   "to": "2027-01-18",
+   "month": "202701",
+   "note": "4科演習（1/18）の はんい（算数 速さ2・平均／社会 鉱産資源・電力。理科 天気の変化は 問題が はいったら 足す）",
+   "units": [
+    "hayasa12b",
+    "heikin1",
+    "kosan",
+    "denryoku"
+   ]
+  },
+  {
+   "from": "2027-01-19",
+   "to": "2027-01-31",
+   "month": "202701",
+   "note": "学力判定テスト（1/27）の はんい（算数 平均・角すいと円すい・水量とグラフ／理科 音1・2／社会 電力・貿易・通信・統計資料）",
+   "units": [
+    "heikin1",
+    "suitai1",
+    "suiryo1",
+    "oto1",
+    "oto2",
+    "denryoku",
+    "boueki",
+    "tsushin",
+    "toukei"
    ]
   }
  ]
