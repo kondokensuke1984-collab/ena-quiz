@@ -1,15 +1,15 @@
-// 1月の島（jan）の ゲーム：1月の 13単元を、手を うごかして たしかめながら れんしゅうする。
-//   ・たてもの 6つ × ステージ（1単元＝1ステージ、ぜんぶで 13）。まちがえると ❤️が へる（3つ）
-//   ・ステージを クリア → スタンプ。たてものの ステージを ぜんぶ クリア → 家具。13こ ぜんぶ → しょうごう
+// 1月の島（jan）の ゲーム：1月の 15単元を、手を うごかして たしかめながら れんしゅうする。
+//   ・たてもの 6つ × ステージ（1単元＝1ステージ、ぜんぶで 15）。まちがえると ❤️が へる（3つ）
+//   ・ステージを クリア → スタンプ。たてものの ステージを ぜんぶ クリア → 家具。15こ ぜんぶ → しょうごう
 //   ・メダルは つかわない・ふやさない（11月の島と おなじ）
-// 理科・社会の 中身は 1月の 問題データ（data/questions_202701.json の ot1/ot2/jkg/ksg/drk/bek/tsn/tki）の
+// 理科・社会の 中身は 1月の 問題データ（data/questions_202701.json の ot1/ot2/jkg/tnk1/tnk2/ksg/drk/bek/tsn/tki）の
 // 答えと 解説に ある ことだけを 使う。ふやすときも、問題データで 確かめた ことだけに する。
 
 import type { CharKey } from './chars';
 
 export type JanBd = 'bd_otohall' | 'bd_jikken' | 'bd_mizu' | 'bd_kazu' | 'bd_denki' | 'bd_boueki';
 export type JanStageId =
-  | 'oto1' | 'oto2' | 'kigu' | 'suiryo' | 'suitai' | 'heikin' | 'kisoku' | 'hayasa'
+  | 'oto1' | 'oto2' | 'kigu' | 'tenki1' | 'tenki2' | 'suiryo' | 'suitai' | 'heikin' | 'kisoku' | 'hayasa'
   | 'denryoku' | 'kosan' | 'boueki' | 'tsushin' | 'toukei';
 
 export const JAN_HEARTS = 3;
@@ -20,6 +20,8 @@ export const JAN_STAGES: JanStage[] = [
   { id: 'oto1', bd: 'bd_otohall', cat: '理科', unit: '音１', game: 'やまびこ はかせ', emoji: '⛰️', intro: '音は 空気の 中を 1秒間に 340m すすむよ。やまびこは「いって かえる」ことに ちゅうい！' },
   { id: 'oto2', bd: 'bd_otohall', cat: '理科', unit: '音２', game: 'モノコード こうぼう', emoji: '🎸', intro: 'げんの 長さ・太さ・はりの 強さを かえて、ねらった 音を つくろう。ほんとうに 音が なるよ！' },
   { id: 'kigu', bd: 'bd_jikken', cat: '理科', unit: '実験器具', game: 'てじゅん マスター', emoji: '⚗️', intro: 'ガスバーナーや けんび鏡を、正しい じゅんばんで つかえるかな？ ただしい じゅんに タップしよう！' },
+  { id: 'tenki1', bd: 'bd_jikken', cat: '理科', unit: '天気の変化１', game: 'おてんき けんきゅうじょ', emoji: '🌦️', intro: '雲や 空気の かたまりを うごかして、日本の 天気の ひみつを しらべよう！' },
+  { id: 'tenki2', bd: 'bd_jikken', cat: '理科', unit: '天気の変化２', game: '台風 ついせきたい', emoji: '🌀', intro: '前線や 台風を じぶんで うごかして、雨や 風の ふきかたを たしかめよう！' },
   { id: 'suiryo', bd: 'bd_mizu', cat: '算数', unit: '水量とグラフ', game: '水そう シミュレーター', emoji: '🚰', intro: '水を いれると グラフが うごくよ。グラフが まがる ところで、水そうに なにが おきているかな？' },
   { id: 'suitai', bd: 'bd_mizu', cat: '算数', unit: '角すいと円すい', game: 'すいの こうぼう', emoji: '🍦', intro: 'おうぎ形を まげて 円すいを つくったり、水を うつして 体積を たしかめたり するよ（円周率は 3.14）' },
   { id: 'heikin', bd: 'bd_kazu', cat: '算数', unit: '平均', game: 'ゆきならし', emoji: '⛄', intro: '平均は「でこぼこを たいらに ならした 高さ」。ゆきの ブロックを うごかして たいらに しよう！' },
@@ -37,7 +39,7 @@ export interface JanBuilding { id: JanBd; name: string; emoji: string; char: Cha
 /** たてもの（しまの ならび）。char＝あんないする 1月の なかま */
 export const JAN_BUILDINGS: JanBuilding[] = [
   { id: 'bd_otohall', name: 'おとの ホール', emoji: '🎸', char: 'bat', charName: 'ヒビキ', hello: 'ぼくは 音で まわりを しらべる こうもり！ 音の ふしぎを じっけんしよう。', reward: 'fn_ja_mono' },
-  { id: 'bd_jikken', name: 'じっけんしつ', emoji: '⚗️', char: 'bat', charName: 'ヒビキ', hello: 'きけんな どうぐも、じゅんばんを まもれば だいじょうぶ。いっしょに れんしゅうしよう！', reward: 'fn_ja_burner' },
+  { id: 'bd_jikken', name: 'じっけんしつ', emoji: '⚗️', char: 'bat', charName: 'ヒビキ', hello: 'きけんな どうぐも、じゅんばんを まもれば だいじょうぶ。天気の じっけんも できるよ！', reward: 'fn_ja_burner' },
   { id: 'bd_mizu', name: 'みずの とう', emoji: '🚰', char: 'flamingo', charName: 'ミナモ', hello: '水べの ことなら まかせて！ 水そうと 円すいで じっけんだよ。', reward: 'fn_ja_tank' },
   { id: 'bd_kazu', name: 'かずの ひろば', emoji: '🧮', char: 'flamingo', charName: 'ミナモ', hello: 'ならして、ならべて、はしらせて。かずと あそぼう！', reward: 'fn_ja_train' },
   { id: 'bd_denki', name: 'でんりょく センター', emoji: '💡', char: 'pigeon', charName: 'クルル', hello: 'まちの あかりは どこから くるのかな？ そらから みると よく わかるよ！', reward: 'fn_ja_wind' },
@@ -71,22 +73,29 @@ export type TaskFig =
   | { t: 'forestry' }
   | { t: 'dollar'; from: number; to: number };
 
+export type PairMap = 'plant' | 'kidan';
+export type OrderScene = 'burnerOn' | 'burnerOff' | 'winter' | 'taifu';
 interface Base { text: string; hint: string; explain: string; answer: string }
 export type Task = Base & (
   | { t: 'echo'; kind: 'mountain' | 'thunder'; sec: number; value: number }
   | { t: 'bell'; choices: string[] }
   | { t: 'race'; choices: string[] }
   | { t: 'string'; knobs: Knob[]; pitch: -1 | 0 | 1; amp: -1 | 0 | 1; best?: boolean }
-  | { t: 'order'; steps: { id: string; label: string }[]; scene?: 'burnerOn' | 'burnerOff'; note?: string }
+  | { t: 'order'; steps: { id: string; label: string }[]; scene?: OrderScene; note?: string }
   | { t: 'tank'; tank: Tank; value: number; unit: string }
   | { t: 'net'; r: number; l: number; value: number }
   | { t: 'pour'; choices: string[] }
   | { t: 'level'; vals: number[]; unit: string }
   | { t: 'train'; value: number; unit: string; dist: string; sign: string }
   | { t: 'num'; value: number; unit: string; fig?: TaskFig }
-  | { t: 'pair'; left: { id: string; label: string }[]; right: { id: string; label: string }[]; map?: boolean }
+  | { t: 'pair'; left: { id: string; label: string }[]; right: { id: string; label: string }[]; map?: PairMap }
   | { t: 'multi'; items: string[]; ok: string[]; scene?: 'night' }
   | { t: 'yen'; start: number; goal: 'up' | 'down' }           // up＝円高・down＝円安
+  | { t: 'cloud'; ok: number }                                  // 雲の 量 0〜10
+  | { t: 'airwall'; choices: string[] }                         // 冷たい 空気と 暖かい 空気の じっけん
+  | { t: 'front'; ok: 'warm' | 'cold' }                         // warm＝温暖前線・cold＝寒冷前線
+  | { t: 'spin' }                                               // 台風の 風（反時計回りに ふきこむ）
+  | { t: 'side'; head: number; ok: 'right' | 'left'; flip: boolean }   // head＝すすむ むき（画面の 角度。北＝-90）
   | { t: 'graph'; ok: GraphKind }
   | { t: 'slope'; pts: number[]; ok: number }
   | { t: 'choice'; choices: string[]; fig?: TaskFig }
@@ -152,7 +161,7 @@ export function shuffle<T>(xs: readonly T[]): T[] {
 export const nice = (x: number) => Number(x.toFixed(4));
 
 type PairRow = [string, string];
-function pair(text: string, hint: string, rows: readonly PairRow[], n: number, explain: string, map = false): Task {
+function pair(text: string, hint: string, rows: readonly PairRow[], n: number, explain: string, map?: PairMap): Task {
   const use = map ? rows : shuffle(rows).slice(0, n);
   return {
     t: 'pair', text, hint, map,
@@ -161,7 +170,7 @@ function pair(text: string, hint: string, rows: readonly PairRow[], n: number, e
     answer: use.map(([l, r]) => `${l} → ${r}`).join('\n'), explain,
   };
 }
-function order(text: string, steps: string[], explain: string, scene?: 'burnerOn' | 'burnerOff', hint = 'さいしょに やることは どれかな？', note?: string): Task {
+function order(text: string, steps: string[], explain: string, scene?: OrderScene, hint = 'さいしょに やることは どれかな？', note?: string): Task {
   return { t: 'order', text, hint, explain, scene, note, steps: steps.map((label, i) => ({ id: String(i), label })), answer: steps.map((s, i) => `${i + 1}. ${s}`).join('\n') };
 }
 const choice = (text: string, answer: string, wrong: string[], hint: string, explain: string, fig?: TaskFig): Task =>
@@ -233,6 +242,45 @@ const kigu: Maker[] = [
   () => order('電子てんびんで 水よう液の 重さを はかる じゅんに タップ！', [
     '容器を のせる', '表示を 0に する', '容器に 水よう液を いれる', '表示の 数字を よむ',
   ], '先に 容器を のせてから 0に すると、容器の 重さが ひかれて、いれた 水よう液だけの 重さが わかる。', undefined, '容器の 重さを ひくには、いつ 0に すれば いいかな？'),
+];
+
+const CLOUD_Q = [
+  { ok: 1, q: '「快晴」で いられる、いちばん 雲が 多い 空' }, { ok: 2, q: '「晴れ」で いられる、いちばん 雲が 少ない 空' },
+  { ok: 8, q: '「晴れ」で いられる、いちばん 雲が 多い 空' }, { ok: 9, q: '「くもり」に なる、いちばん 雲が 少ない 空' },
+] as const;
+const tenki1: Maker[] = [
+  () => { const c = pick(CLOUD_Q); return { t: 'cloud', ok: c.ok, answer: `雲の 量 ${c.ok}`, text: `${c.q}を つくろう！（雨や 雪は ふっていないよ）`,
+    hint: '「晴れ」の はんいは とても 広いよ。雲が 半分より 多くても 晴れの ことが あるんだ。', explain: '空ぜんたいを 10と した ときの 雲の 量を「雲量」という。\n快晴＝0〜1／晴れ＝2〜8／くもり＝9〜10' }; },
+  () => pair('気団の カードを えらんで、地図の ○を タップ！ 4つの 気団を 正しい 場所に おこう。', '大陸で できると かわいている、海で できると しめっている。北は 冷たい、南は 暖かい。', [
+    ['シベリア', '冷たい・かわいている'], ['オホーツク海', '冷たい・しめっている'], ['揚子江', '暖かい・かわいている'], ['小笠原', '暖かい・しめっている'],
+  ], 4, '気団の せいしつは、できた 場所で きまる。\n大陸＝かわいている／海＝しめっている\n北＝冷たい／南＝暖かい', 'kidan'),
+  () => ({ t: 'airwall', answer: '冷たい 空気が 下に もぐりこむ', choices: shuffle(['冷たい 空気が 下に もぐりこむ', '暖かい 空気が 下に もぐりこむ', '2つは うごかない']),
+    text: '冷たい 空気と 暖かい 空気を 板で わけたよ。板を はずすと、どうなるかな？', hint: '重いのは、冷たい 空気と 暖かい 空気の どちらかな？ じっけんして みよう。',
+    explain: '冷たい 空気は 重く、暖かい 空気は 軽い。\nだから 冷たい 空気は 下に もぐりこみ、暖かい 空気は 上に おし上げられる。前線では これと おなじ ことが おきているよ。' }),
+  () => order('冬、日本海側に 雪が ふるのは どうして？ おこる じゅんに タップ！', [
+    '大陸から 冷たく かわいた 風が ふく', '日本海の 上で 水蒸気を たくさん ふくむ', '山に ぶつかって のぼり、雲が できる', '日本海側に 雪が ふる', 'かわいた 風が 山を こえ、太平洋側は 晴れる',
+  ], '冬は 西高東低の 気圧配置で、北西の 季節風が ふく。\n日本海で 水蒸気を ふくむから 日本海側は 雪。雪を ふらせた あとの かわいた 風で、太平洋側は 晴れる。', 'winter', '風は 大陸から 日本海、山、太平洋側へ すすむよ。'),
+  () => pair('ボス！ 天気の ことばを つなごう！', '「1年中 ふく 風」と「季節で むきが かわる 風」を 見わけよう。', [
+    ['偏西風', '日本の 上空を 1年中、西から 東へ ふく 風'], ['季節風', '冬は 北西、夏は 南東から ふく 風'], ['ひまわり', '赤道の 上空から 雲の ようすを 見つづける 気象衛星'], ['アメダス', '全国 約1300か所で 雨や 気温を 自動で はかる しくみ'],
+  ], 4, '偏西風が ふいているので、日本の 天気は 西から 東へ かわる ことが 多い。\n季節風は 冬と 夏で むきが 反対に なるよ。'),
+];
+
+const tenki2: Maker[] = [
+  () => { const warm = pick([true, false]); return { t: 'front', ok: warm ? 'warm' : 'cold', answer: warm ? '温暖前線' : '寒冷前線',
+    text: warm ? '「広い はんいに、長い 時間、おだやかな 雨」を ふらせる 前線を つくろう！' : '「せまい はんいに、短い 時間、強い 雨」を ふらせる 前線を つくろう！',
+    hint: '2つの ボタンを ためして、雲の かたちと 雨の はんいを くらべよう。',
+    explain: '温暖前線＝暖かい 空気が 冷たい 空気の 上に ゆるやかに のり上げる → 広い はんいに 長く おだやかな 雨\n寒冷前線＝冷たい 空気が 下に もぐりこみ、暖かい 空気を 急に おし上げる → せまい はんいに 短く 強い 雨' }; },
+  () => ({ t: 'spin', answer: '反時計回りに ふきこむ', text: '日本に くる 台風の 風は、どう ふいているかな？ 上から 見た 風の うずを つくろう！',
+    hint: '台風は 大きな「低気圧」。低気圧では、風は 中心に あつまるかな、出ていくかな？', explain: '台風は 大きな 低気圧。北半球では、中心に むかって 反時計回りに 風が ふきこむ。\n中心の「台風の目」は 雲が ほとんど なく、風も 弱いよ。' }),
+  () => { const danger = pick([true, false]); return { t: 'side', head: pick([-90, -60, -45, -120]), ok: danger ? 'right' : 'left', flip: pick([true, false]), answer: danger ? 'すすむ むきの 右がわ' : 'すすむ むきの 左がわ',
+    text: danger ? '台風が 赤い 矢印の むきに すすんでいるよ。風が とくに 強くなる「危険半円」は どちら？ タップ！' : '台風が 赤い 矢印の むきに すすんでいるよ。風が すこし 弱まる「可航半円」は どちら？ タップ！',
+    hint: '台風の 風の むきと、すすむ むきが おなじに なる ほうが、風が 強くなるよ。', explain: '右がわ（危険半円）＝台風の 風と、台風を うごかす 風が おなじ むきで 強めあう。\n左がわ（可航半円）＝むきが ぎゃくで 弱めあう。でも「安全」と いう いみでは ないよ。' }; },
+  () => pair('季節と 天気の とくちょうを つなごう！', '梅雨は 2つの 気団の「おしあい」。冬の 気圧配置は 西高東低だよ。', [
+    ['冬', '西高東低。北西の 風で 日本海側に 雪が ふる'], ['梅雨', '2つの 気団の 間に 前線が とどまり、雨の 日が つづく'], ['夏', '南高北低。積乱雲が できて 夕立が ふる'], ['秋', '高気圧と 低気圧が かわるがわる 来る。台風も 近づきやすい'],
+  ], 4, '冬＝シベリア気団、夏＝小笠原気団が 発達する。\n梅雨前線は、オホーツク海気団と 小笠原気団の 間に できるよ。'),
+  () => order('ボス！ 台風は どんな 道を すすむ？ すすむ じゅんに タップ！', [
+    '南の 海の 上で うまれる', '貿易風に ながされて 西へ すすむ', '太平洋高気圧の ふちに そって 北へ すすむ', '偏西風に のって 東（北東）へ すすむ',
+  ], '南の 海で うまれる → 貿易風で 西へ → 太平洋高気圧の ふちに そって 北へ → 偏西風で 東（北東）へ。\n台風の 道が まがるのは、まわりの 風に ながされるからだよ。', 'taifu', '台風は はじめ 西へ、さいごは 東よりに すすむよ。'),
 ];
 
 const suiryo: Maker[] = [
@@ -372,7 +420,7 @@ const denryoku: Maker[] = [
   () => pair('発電所の カードを えらんで、地図の ○を タップ！ 5つとも たてられたら、まちに あかりが つくよ。',
     '火力は 燃料を 船で はこぶ。原子力は 冷やすのに たくさんの 海水が いる。水力は ダムから 水を おとす。', [
       ['水力', '山おくの ダム'], ['火力', '大都市に 近い 海ぞい'], ['原子力', '大都市から はなれた 海ぞい'], ['地熱', '火山の 近く'], ['風力', '風の 強い 高い 土地'],
-    ], 5, '水力＝山おくの ダム／火力＝燃料の 輸入に べんりな、大都市に 近い 海ぞい／原子力＝冷やす 海水が いるので、大都市から はなれた 海ぞい／地熱＝火山の 近く／風力＝風の 強い 高地や 海ぞい', true),
+    ], 5, '水力＝山おくの ダム／火力＝燃料の 輸入に べんりな、大都市に 近い 海ぞい／原子力＝冷やす 海水が いるので、大都市から はなれた 海ぞい／地熱＝火山の 近く／風力＝風の 強い 高地や 海ぞい', 'plant'),
   () => pair('電気の つくりかたを つなごう！', 'タービンや 水車、風車を「何の 力で」まわすかな？', [
     ['火力発電', '燃料を もやした 蒸気で タービンを まわす'], ['水力発電', '水が おちる 力で 水車を まわす'], ['原子力発電', 'ウランなどの 核反応を つかう'], ['風力発電', '風の 力で 風車を まわす'], ['太陽光発電', '太陽電池で 光を 電気に かえる'], ['地熱発電', '火山の 地下の 蒸気や 熱水を つかう'],
   ], 4, 'もやして 蒸気＝火力、おちる 水＝水力、核反応＝原子力、風＝風力、太陽電池＝太陽光、火山の 地下の 蒸気＝地熱。'),
@@ -458,6 +506,6 @@ const toukei: Maker[] = [
   () => num('ボス！ 林業で はたらく 人は、1960年が 43.9万人、2020年が 6.4万人。2020年は 1960年の 約何倍？（小数第三位を 四捨五入）', 0.15, '倍', '「2020年は 1960年の 何倍」だから 6.4÷43.9。', '6.4÷43.9＝0.145… → 約0.15倍\nもとに する 1960年の 数で わるよ。', { t: 'forestry' }),
 ];
 
-const MAKERS: Record<JanStageId, Maker[]> = { oto1, oto2, kigu, suiryo, suitai, heikin, kisoku, hayasa, denryoku, kosan, boueki, tsushin, toukei };
+const MAKERS: Record<JanStageId, Maker[]> = { oto1, oto2, kigu, tenki1, tenki2, suiryo, suitai, heikin, kisoku, hayasa, denryoku, kosan, boueki, tsushin, toukei };
 export const taskCount = (id: JanStageId) => MAKERS[id].length;
 export const makeTask = (id: JanStageId, i: number): Task => MAKERS[id][i]();

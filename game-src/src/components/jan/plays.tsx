@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   checkString, GRAPH_NAME, KNOB_LABEL, STRING_BASE, stringAmp, stringFreq, tankAt, tankFull,
-  type GraphKind, type Knob, type StringSet, type Task,
+  type GraphKind, type Knob, type OrderScene, type StringSet, type Task,
 } from '../../lib/jan';
 import { bellRing, pluck, rumble, sfx, soundMode, yahoo } from '../../lib/sound';
 import { Btn, Card, Choices, Decide, INK, NumPad, T, W } from './parts';
 import { Fig, GraphPic } from './figs';
+import { AirWall, CloudPlay, FrontPlay, KidanMap, SidePlay, SpinPlay, TaifuScene, WinterScene } from './weather';
 
 type Of<K extends Task['t']> = Extract<Task, { t: K }>;
 interface P<K extends Task['t']> { task: Of<K>; done: boolean; judge: (ok: boolean) => void }
@@ -176,6 +177,11 @@ function Burner({ scene, got }: { scene: 'burnerOn' | 'burnerOff'; got: string[]
     </Card>
   );
 }
+function Scene({ scene, got }: { scene: OrderScene; got: string[] }) {
+  if (scene === 'winter') return <WinterScene got={got} />;
+  if (scene === 'taifu') return <TaifuScene got={got} />;
+  return <Burner scene={scene} got={got} />;
+}
 function Order({ task, done, judge }: P<'order'>) {
   const [got, setGot] = useState<string[]>([]);
   const [mix] = useState(() => {
@@ -186,7 +192,7 @@ function Order({ task, done, judge }: P<'order'>) {
   const label = (id: string) => task.steps.find((s) => s.id === id)!.label;
   return (
     <>
-      {task.scene && <Burner scene={task.scene} got={done ? task.steps.map((s) => s.id) : got} />}
+      {task.scene && <Scene scene={task.scene} got={done ? task.steps.map((s) => s.id) : got} />}
       {got.map((id, i) => (
         <div key={id} className={`mb-1 flex items-center gap-2 rounded-xl px-2 py-1.5 text-[12.5px] font-black text-ink ${done ? (id === String(i) ? 'bg-emerald-100' : 'bg-rose-100') : 'bg-amber-100'}`}>
           <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white">{i + 1}</span><span>{label(id)}{done && (id === String(i) ? '　⭕' : '　✖')}</span>
@@ -394,7 +400,8 @@ function Pair({ task, done, judge }: P<'pair'>) {
   const all = used.length === task.left.length;
   return (
     <>
-      {task.map && <PlantMap put={put} right={task.right} onSpot={place} all={done && task.right.every((r) => put[r.id] === r.id)} />}
+      {task.map === 'kidan' && <KidanMap put={put} right={task.right} onSpot={place} />}
+      {task.map === 'plant' && <PlantMap put={put} right={task.right} onSpot={place} all={done && task.right.every((r) => put[r.id] === r.id)} />}
       {!done && (
         <div className="mb-2 flex flex-wrap gap-1.5">
           {task.left.map((l) => (
@@ -484,6 +491,11 @@ export function PlayArea({ task, done, judge }: { task: Task; done: boolean; jud
     case 'pair': return <Pair task={task} {...p} />;
     case 'multi': return <Multi task={task} {...p} />;
     case 'yen': return <Yen task={task} {...p} />;
+    case 'cloud': return <CloudPlay task={task} {...p} />;
+    case 'airwall': return <AirWall task={task} {...p} />;
+    case 'front': return <FrontPlay task={task} {...p} />;
+    case 'spin': return <SpinPlay task={task} {...p} />;
+    case 'side': return <SidePlay task={task} {...p} />;
     case 'graph': return <GraphPick task={task} {...p} />;
     case 'slope': return <Slope task={task} {...p} />;
     case 'choice': return <>{task.fig && <Fig fig={task.fig} />}{!done && <Choices items={task.choices} off={done} onPick={(c) => judge(c === task.answer)} />}</>;

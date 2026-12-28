@@ -1662,7 +1662,7 @@ export function IslandScreen() {
         </div>
       </div>
 
-      {/* ── 1月の しま（むりょうで いける。1月の 13単元の ゲーム） ── */}
+      {/* ── 1月の しま（むりょうで いける。1月の 15単元の ゲーム） ── */}
       {(area === 'main' || area === 'east' || area === 'nov' || area === 'jan') && (
         <button
           className="mb-2.5 flex w-full items-center gap-2 rounded-2xl bg-gradient-to-r from-[#1e40af] to-[#0891b2] px-3 py-2 text-left shadow active:scale-[0.98] lg:landscape:col-start-2"

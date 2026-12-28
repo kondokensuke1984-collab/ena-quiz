@@ -299,7 +299,7 @@ export interface GameApi {
   forestryPlay(): void;
   zukeiPlay(): void;
   zukeiClear(stageId: ZukeiStageId, stars?: number): { isNew: boolean; reward: string | null } | null;
-  /** 1月の しま：あそびはじめ／ステージを クリア（たてものが そろうと 家具、13こで しょうごう。メダルは ふやさない） */
+  /** 1月の しま：あそびはじめ／ステージを クリア（たてものが そろうと 家具、15こで しょうごう。メダルは ふやさない） */
   janPlay(): void;
   janClear(stageId: JanStageId): { isNew: boolean; rewards: string[]; title: string | null } | null;
   tanePlay(): void;
