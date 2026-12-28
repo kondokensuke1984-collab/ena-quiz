@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天気の変化２ | 要点まとめ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--c:#4338ca;--l:#e0e7ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans JP',sans-serif;background:#f1f5f9;color:#1e293b;line-height:1.8;-webkit-text-size-adjust:100%}
+.hd{background:var(--c);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.hd .in{max-width:960px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hd .t{display:flex;align-items:center;gap:10px}
+.num{font-family:'M PLUS Rounded 1c',sans-serif;background:#fff;color:var(--c);font-weight:800;font-size:22px;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+h1{font-family:'M PLUS Rounded 1c',sans-serif;font-size:20px;margin:0;letter-spacing:.04em}
+.btns{display:flex;gap:8px;align-items:center}
+.btn{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:7px 14px;text-decoration:none;color:#1e293b;background:#fde68a}
+.btn.back{background:rgba(255,255,255,.25);color:#fff}
+.btn.on{background:#ef4444;color:#fff}
+main{max-width:960px;margin:0 auto;padding:16px 16px 64px}
+.tag{display:inline-block;background:var(--l);color:var(--c);font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px;margin:4px 0 12px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 18px;margin:0 0 16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card h2{font-family:'M PLUS Rounded 1c',sans-serif;font-size:18px;margin:0 0 8px;color:var(--c);display:flex;align-items:center;gap:8px}
+.card h2 .n{background:var(--c);color:#fff;font-size:13px;border-radius:8px;padding:1px 8px}
+.card h3{font-size:15px;margin:14px 0 4px;color:#334155}
+.card p{margin:6px 0}
+.card ul{margin:6px 0;padding-left:1.3em}
+.card li{margin:3px 0}
+.k{font-weight:700;color:#b91c1c}
+body.red .k{background:#ef4444;color:transparent;border-radius:4px;cursor:pointer;user-select:none;transition:.15s}
+body.red .k.open{background:#fef08a;color:#991b1b}
+rt{font-size:.55em;color:#64748b;font-weight:400}
+body.red .k:not(.open) rt{color:transparent}
+.note{background:var(--l);border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border:1px solid #cbd5e1;padding:4px 8px;text-align:center}
+th{background:var(--l);color:#334155}
+td.l{text-align:left}
+.low{background:#fee2e2;font-weight:700}
+.high{background:#dcfce7;font-weight:700}
+.bars{margin:8px 0}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:14px}
+.bar .lb{width:6.5em;flex:none;text-align:right}
+.bar .tr{flex:1;background:#f1f5f9;border-radius:6px;height:20px;position:relative;overflow:hidden}
+.bar .fi{height:100%;background:var(--c);border-radius:6px}
+.bar .v{width:5.2em;flex:none;font-weight:700}
+.cap{font-size:12px;color:#64748b;margin:2px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mini{border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;background:#f8fafc}
+.mini h3{margin:0 0 4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.flow .st{flex:1;min-width:120px;background:var(--l);border:2px solid var(--c);border-radius:12px;padding:8px;text-align:center;font-size:13px}
+.flow .st b{display:block;font-size:16px;color:var(--c)}
+.flow .ar{align-self:center;color:var(--c);font-weight:800}
+@media print{.btns{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="in">
+  <div class="t"><span class="num">14</span><h1>天気の変化２</h1></div>
+  <div class="btns"><button class="btn" id="rb" onclick="toggleRed()">赤シート ON</button><a class="btn back" href="/">もどる</a></div>
+</div></header>
+<main>
+<span class="tag">要点のまとめ｜季節風と冬の天気・前線と低気圧・台風・高潮</span>
+<section class="card"><h2><span class="n">1</span>季節風</h2>
+<p>陸と海では温まりやすさ・冷えやすさがちがうので、季節によって風向きが変わります。この風を<b class="k">季節風</b>といいます。昼と夜で向きが変わる<b class="k">海陸風</b>と、しくみは同じです。</p><table><tr><th></th><th>高気圧</th><th>気圧配置</th><th>季節風</th></tr><tr><td>冬</td><td><b class="k">シベリア気団</b>（大陸）</td><td><b class="k">西高東低</b></td><td><b class="k">北西</b></td></tr><tr><td>夏</td><td><b class="k">小笠原気団</b>（太平洋）</td><td><b class="k">南高北低</b></td><td><b class="k">南東</b></td></tr></table>
+</section>
+<section class="card"><h2><span class="n">2</span>冬の天気</h2>
+<svg viewBox="0 0 600 290" style="display:block;width:100%;max-width:620px;margin:10px auto" xmlns="http://www.w3.org/2000/svg"><defs><marker id="b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker><marker id="o" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ea580c"/></marker></defs><rect width="600" height="290" rx="14" fill="#f0f9ff"/><path d="M90 222H300V262H90Z" fill="#60a5fa"/><path d="M520 222H600V262H520Z" fill="#60a5fa"/><path d="M0 206H70Q90 212 104 236H282Q300 222 326 212Q370 160 412 104Q424 92 438 106Q470 170 512 212Q524 220 534 240H600V276Q600 290 586 290H14Q0 290 0 276Z" fill="#a16207"/><g transform="translate(136 104) scale(0.6)" fill="#cbd5e1"><circle cx="-16" cy="2" r="12"/><circle cx="0" cy="-6" r="16"/><circle cx="17" cy="2" r="12"/><rect x="-24" y="2" width="50" height="12" rx="6"/></g><g transform="translate(185 112) scale(0.9)" fill="#cbd5e1"><circle cx="-16" cy="2" r="12"/><circle cx="0" cy="-6" r="16"/><circle cx="17" cy="2" r="12"/><rect x="-24" y="2" width="50" height="12" rx="6"/></g><g transform="translate(262 104) scale(1.2)" fill="#cbd5e1"><circle cx="-16" cy="2" r="12"/><circle cx="0" cy="-6" r="16"/><circle cx="17" cy="2" r="12"/><rect x="-24" y="2" width="50" height="12" rx="6"/></g><g transform="translate(356 84) scale(1.9)" fill="#94a3b8"><circle cx="-16" cy="2" r="12"/><circle cx="0" cy="-6" r="16"/><circle cx="17" cy="2" r="12"/><rect x="-24" y="2" width="50" height="12" rx="6"/></g><text x="318" y="134" font-size="15" fill="#2563eb">❄</text><text x="342" y="150" font-size="15" fill="#2563eb">❄</text><text x="362" y="128" font-size="15" fill="#2563eb">❄</text><text x="330" y="168" font-size="15" fill="#2563eb">❄</text><path d="M130 214q-6 -10 0 -20t0 -20" fill="none" stroke="#0284c7" stroke-width="2.5"/><path d="M156 214q-6 -10 0 -20t0 -20" fill="none" stroke="#0284c7" stroke-width="2.5"/><path d="M182 214q-6 -10 0 -20t0 -20" fill="none" stroke="#0284c7" stroke-width="2.5"/><path d="M208 214q-6 -10 0 -20t0 -20" fill="none" stroke="#0284c7" stroke-width="2.5"/><path d="M234 214q-6 -10 0 -20t0 -20" fill="none" stroke="#0284c7" stroke-width="2.5"/><path d="M260 214q-6 -10 0 -20t0 -20" fill="none" stroke="#0284c7" stroke-width="2.5"/><path d="M286 214q-6 -10 0 -20t0 -20" fill="none" stroke="#0284c7" stroke-width="2.5"/><path d="M14 150H78" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#b)"/><path d="M448 92Q478 140 516 176" fill="none" stroke="#ea580c" stroke-width="4" marker-end="url(#o)"/><text x="36" y="232" font-size="15" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">大陸</text><text x="195" y="256" font-size="15" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">日本海</text><text x="424" y="190" font-size="15" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">山脈</text><text x="564" y="256" font-size="14" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">太平洋</text><text x="8" y="136" font-size="14" fill="#1d4ed8" text-anchor="start" font-weight="700" font-family="Noto Sans JP,sans-serif">冷たく乾いた風</text><text x="350" y="28" font-size="16" fill="#1d4ed8" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">日本海側：雪</text><text x="520" y="82" font-size="16" fill="#c2410c" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">太平洋側：晴れ</text><text x="526" y="132" font-size="14" fill="#c2410c" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">乾いた風</text><text x="150" y="60" font-size="14" fill="#0369a1" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">海から水蒸気をもらう</text></svg><ul><li>大陸から<b class="k">冷たく乾燥した</b>季節風が吹く。</li><li>日本海の上で<b class="k">水蒸気</b>をたくさんふくむ。</li><li><b class="k">山脈</b>にぶつかって上昇し、雲になって<b class="k">日本海側</b>に雪や雨を降らせる。</li><li>山を越えた風は乾いているので、<b class="k">太平洋側</b>は晴れの日が多い。</li></ul>
+</section>
+<section class="card"><h2><span class="n">3</span>前線と低気圧</h2>
+<p>暖かい空気と冷たい空気の境目の面を<b class="k">前線面</b>、それが地表と接するところを<b class="k">前線</b>といいます。</p><svg viewBox="0 0 600 270" style="display:block;width:100%;max-width:620px;margin:10px auto" xmlns="http://www.w3.org/2000/svg"><defs><marker id="b2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker><marker id="r2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#dc2626"/></marker></defs><rect width="600" height="270" rx="14" fill="#fff7ed"/><path d="M0 100H70Q160 130 190 230H0Z" fill="#bfdbfe"/><path d="M370 230L600 120V230Z" fill="#bfdbfe"/><path d="M0 230H600V256Q600 270 586 270H14Q0 270 0 256Z" fill="#d6d3d1"/><g transform="translate(190 150) scale(1.6)" fill="#94a3b8"><circle cx="-16" cy="2" r="12"/><circle cx="0" cy="-6" r="16"/><circle cx="17" cy="2" r="12"/><rect x="-24" y="2" width="50" height="12" rx="6"/></g><g transform="translate(180 105) scale(1.9)" fill="#94a3b8"><circle cx="-16" cy="2" r="12"/><circle cx="0" cy="-6" r="16"/><circle cx="17" cy="2" r="12"/><rect x="-24" y="2" width="50" height="12" rx="6"/></g><g transform="translate(186 66) scale(1.7)" fill="#94a3b8"><circle cx="-16" cy="2" r="12"/><circle cx="0" cy="-6" r="16"/><circle cx="17" cy="2" r="12"/><rect x="-24" y="2" width="50" height="12" rx="6"/></g><g transform="translate(430 165) scale(1.5)" fill="#94a3b8"><circle cx="-16" cy="2" r="12"/><circle cx="0" cy="-6" r="16"/><circle cx="17" cy="2" r="12"/><rect x="-24" y="2" width="50" height="12" rx="6"/></g><g transform="translate(490 132) scale(1.5)" fill="#cbd5e1"><circle cx="-16" cy="2" r="12"/><circle cx="0" cy="-6" r="16"/><circle cx="17" cy="2" r="12"/><rect x="-24" y="2" width="50" height="12" rx="6"/></g><g transform="translate(550 102) scale(1.2)" fill="#e2e8f0"><circle cx="-16" cy="2" r="12"/><circle cx="0" cy="-6" r="16"/><circle cx="17" cy="2" r="12"/><rect x="-24" y="2" width="50" height="12" rx="6"/></g><path d="M170 182l-5 40" stroke="#2563eb" stroke-width="3"/><path d="M184 182l-5 40" stroke="#2563eb" stroke-width="3"/><path d="M198 182l-5 40" stroke="#2563eb" stroke-width="3"/><path d="M450 196l-3 14" stroke="#60a5fa" stroke-width="2"/><path d="M470 196l-3 14" stroke="#60a5fa" stroke-width="2"/><path d="M490 196l-3 14" stroke="#60a5fa" stroke-width="2"/><path d="M510 196l-3 14" stroke="#60a5fa" stroke-width="2"/><path d="M530 196l-3 14" stroke="#60a5fa" stroke-width="2"/><path d="M30 200H120" fill="none" stroke="#2563eb" stroke-width="5" marker-end="url(#b2)"/><path d="M236 206Q250 160 238 110" fill="none" stroke="#dc2626" stroke-width="5" marker-end="url(#r2)"/><path d="M318 196L398 146" fill="none" stroke="#dc2626" stroke-width="5" marker-end="url(#r2)"/><text x="66" y="176" font-size="14" fill="#1d4ed8" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">冷たい空気</text><text x="290" y="222" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">暖かい空気</text><text x="545" y="222" font-size="14" fill="#1d4ed8" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">冷たい空気</text><text x="190" y="256" font-size="16" fill="#1d4ed8" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">寒冷前線</text><text x="370" y="256" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">温暖前線</text><text x="190" y="26" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">積乱雲</text><text x="500" y="80" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">雲が横に広がる</text><text x="24" y="256" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">西</text><text x="576" y="256" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">東</text></svg><table><tr><th></th><th>温暖前線</th><th>寒冷前線</th></tr><tr><td>空気の動き</td><td>暖かい空気が冷たい空気の上に<b class="k">乗り上げる</b></td><td>冷たい空気が暖かい空気の下に<b class="k">もぐりこむ</b></td></tr><tr><td>雨の範囲</td><td><b class="k">広い</b></td><td><b class="k">せまい</b></td></tr><tr><td>雨の降り方</td><td><b class="k">長時間・おだやか</b></td><td><b class="k">短時間・強い</b></td></tr><tr><td>低気圧の</td><td><b class="k">東側</b></td><td><b class="k">西側</b></td></tr></table><ul><li>前線をともなうことが多い低気圧＝<b class="k">温帯低気圧</b></li><li>台風に発達することがある低気圧＝<b class="k">熱帯低気圧</b></li></ul>
+</section>
+<section class="card"><h2><span class="n">4</span>台風</h2>
+<p>日本の南の海上で生まれた<b class="k">熱帯低気圧</b>が発達し、最大風速が<b class="k">秒速17.2m</b>以上になったものです。</p><svg viewBox="0 0 420 330" style="display:block;width:100%;max-width:440px;margin:10px auto" xmlns="http://www.w3.org/2000/svg"><defs><marker id="r3" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b91c1c"/></marker><marker id="n3" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#312e81"/></marker></defs><rect width="420" height="330" rx="14" fill="#e0f2fe"/><path d="M210 75A105 105 0 0 1 210 285Z" fill="#fca5a5"/><path d="M210 75A105 105 0 0 0 210 285Z" fill="#86efac"/><path d="M296 164L265 139" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r3)"/><path d="M260 108L220 112" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r3)"/><path d="M194 94L169 125" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r3)"/><path d="M138 130L142 170" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r3)"/><path d="M124 196L155 221" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r3)"/><path d="M160 252L200 248" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r3)"/><path d="M226 266L251 235" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r3)"/><path d="M282 230L278 190" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r3)"/><circle cx="210" cy="180" r="20" fill="#fff" stroke="#334155" stroke-width="2"/><text x="210" y="186" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">目</text><path d="M210 66V26" fill="none" stroke="#312e81" stroke-width="7" marker-end="url(#n3)"/><text x="226" y="40" font-size="15" fill="#312e81" text-anchor="start" font-weight="700" font-family="Noto Sans JP,sans-serif">進む方向</text><text x="368" y="150" font-size="16" fill="#b91c1c" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">右側</text><text x="362" y="172" font-size="15" fill="#b91c1c" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">危険半円</text><text x="366" y="194" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">風が強い</text><text x="52" y="150" font-size="16" fill="#15803d" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">左側</text><text x="56" y="172" font-size="15" fill="#15803d" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">可航半円</text><text x="54" y="194" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">風が弱まる</text><text x="210" y="314" font-size="14" fill="#b91c1c" text-anchor="middle" font-weight="700" font-family="Noto Sans JP,sans-serif">風は反時計回りに吹き込む</text></svg><ul><li>風は中心に向かって<b class="k">反時計回り</b>に吹き込み、うずまき状に<b class="k">積乱雲</b>ができる。</li><li>中心の雲がほとんどない部分＝<b class="k">台風の目</b>。<b class="k">下降気流</b>で、風も弱くおだやか。すぐまわりは激しい雨。</li><li>進む方向の右側＝<b class="k">危険半円</b>。台風の風と、台風を動かす風が<b class="k">同じ向き</b>になり強まる。</li><li>左側＝<b class="k">可航半円</b>。風の向きが<b class="k">逆</b>になり弱まる。</li><li>中心の気圧が低いほど、風が強い。</li></ul><h3>台風の進み方</h3><div class="flow"><div class="st"><b>南の海上</b>で発生</div><div class="ar">→</div><div class="st"><b>西・北へ</b>太平洋の高気圧のふちにそう</div><div class="ar">→</div><div class="st"><b>北東へ</b><b class="k">偏西風</b>に乗る</div></div><p>通り過ぎたあと、よく晴れることを<b class="k">台風一過</b>といいます。</p>
+</section>
+<section class="card"><h2><span class="n">5</span>高潮が起こるしくみ</h2>
+<p>台風が近づくと、海面が高くなる<b class="k">高潮</b>が起こることがあります。</p><div class="grid"><div class="mini"><h3><b class="k">吸い上げ</b>効果</h3><p>台風の中心は気圧が低く、海面をおす力が弱いので、海面が持ち上がる。1hPa低くなると約<b class="k">1cm</b>上がる。</p></div><div class="mini"><h3><b class="k">吹き寄せ</b>効果</h3><p>強い風が海岸に向かって吹き、海水が岸に集まって海面が上がる。高潮の被害の大きな原因。</p></div></div>
+</section>
+<section class="card"><h2><span class="n">6</span>台風の強さと大きさ</h2>
+<table><tr><th>強さ</th><th>最大風速</th></tr><tr><td>強い</td><td><b class="k">33m</b>/秒以上</td></tr><tr><td>非常に強い</td><td><b class="k">44m</b>/秒以上</td></tr><tr><td>猛烈な</td><td><b class="k">54m</b>/秒以上</td></tr></table><table><tr><th>大きさ</th><th>風速15m/秒以上の範囲の半径</th></tr><tr><td>大型（大きい）</td><td><b class="k">500km</b>以上</td></tr><tr><td>超大型（非常に大きい）</td><td><b class="k">800km</b>以上</td></tr></table>
+</section>
+
+</main>
+<script>
+var red=false;
+function toggleRed(){red=!red;document.body.classList.toggle('red',red);
+ var b=document.getElementById('rb');b.classList.toggle('on',red);b.textContent=red?'赤シート OFF':'赤シート ON';
+ if(!red)document.querySelectorAll('.k.open').forEach(function(e){e.classList.remove('open')});}
+document.addEventListener('click',function(e){var t=e.target.closest('.k');if(t&&red)t.classList.toggle('open');});
+</script>
+</body>
+</html>

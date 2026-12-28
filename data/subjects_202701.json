@@ -244,6 +244,76 @@
 "month": "202701",
 "parent": "oto2"
 },
+"tenki1": {
+"label": "天気の変化１",
+"icon": "🌦️",
+"tag": "tag-tenki1",
+"category": "rika",
+"month": "202701",
+"isGroup": true,
+"ref": "/tenki1.html",
+"refLabel": "カラーページ（要点まとめ）",
+"refSub": "ひまわり・アメダス・雲量と天気記号・4つの気団・四季の天気"
+},
+"tenki1_kihon": {
+"label": "基本問題",
+"icon": "📝",
+"tag": "tag-tenki1",
+"category": "rika",
+"month": "202701",
+"parent": "tenki1"
+},
+"tenki1_renshu": {
+"label": "練習問題",
+"icon": "✏️",
+"tag": "tag-tenki1",
+"category": "rika",
+"month": "202701",
+"parent": "tenki1"
+},
+"tenki1_kakomon": {
+"label": "過去問演習",
+"icon": "📋",
+"tag": "tag-tenki1",
+"category": "rika",
+"month": "202701",
+"parent": "tenki1"
+},
+"tenki2": {
+"label": "天気の変化２",
+"icon": "🌀",
+"tag": "tag-tenki2",
+"category": "rika",
+"month": "202701",
+"isGroup": true,
+"ref": "/tenki2.html",
+"refLabel": "カラーページ（要点まとめ）",
+"refSub": "季節風と冬の天気・温暖前線と寒冷前線・台風・高潮"
+},
+"tenki2_kihon": {
+"label": "基本問題",
+"icon": "📝",
+"tag": "tag-tenki2",
+"category": "rika",
+"month": "202701",
+"parent": "tenki2"
+},
+"tenki2_renshu": {
+"label": "練習問題",
+"icon": "✏️",
+"tag": "tag-tenki2",
+"category": "rika",
+"month": "202701",
+"parent": "tenki2"
+},
+"tenki2_kakomon": {
+"label": "過去問演習",
+"icon": "📋",
+"tag": "tag-tenki2",
+"category": "rika",
+"month": "202701",
+"parent": "tenki2"
+},
 "kigu": {
 "label": "実験器具",
 "icon": "⚗️",
