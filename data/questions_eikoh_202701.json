@@ -7460,5 +7460,2363 @@
 "answer": "（例）まちがいを書きためておくと、あとで自分の力になるから。",
 "q": "冬期 総合問題（15）\n先生のノートの名前が「まちがい貯金」なのは、なぜだと考えられますか。",
 "explanation": "お金をためると後で役に立つことと、重ねています。\n「ためる」と「あとで役に立つ」が書けていれば正解です。"
+},
+{
+"id": "teng1t_01",
+"subject": "teng_1t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"起きる",
+"朝食を食べる",
+"学校に行く",
+"（わたしの）宿題をする"
+],
+"answer": 0,
+"say": "/audio/touki5en/c6ec1bb206.mp3",
+"q": "冬期 1 一日の生活：単語（1）\n\"get up\" の意味はどれですか？",
+"explanation": "get up ＝ 起きる\n「ねる」は go to bed。セットで覚えよう。"
+},
+{
+"id": "teng1t_02",
+"subject": "teng_1t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"（わたしの）顔をあらう",
+"学校に行く",
+"家に帰る",
+"（わたしの）イヌの散歩をする"
+],
+"answer": 0,
+"say": "/audio/touki5en/23c34f67cd.mp3",
+"q": "冬期 1 一日の生活：単語（2）\n\"wash my face\" の意味はどれですか？",
+"explanation": "wash my face ＝ （わたしの）顔をあらう\nwash ＝ あらう、face ＝ 顔。wash the dishes なら「皿をあらう」。"
+},
+{
+"id": "teng1t_03",
+"subject": "teng_1t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"朝食を食べる",
+"家に帰る",
+"（わたしの）宿題をする",
+"（わたしの）部屋をそうじする"
+],
+"answer": 0,
+"say": "/audio/touki5en/c1b521b31b.mp3",
+"q": "冬期 1 一日の生活：単語（3）\n\"eat breakfast\" の意味はどれですか？",
+"explanation": "eat breakfast ＝ 朝食を食べる\n昼食は lunch、夕食は dinner。"
+},
+{
+"id": "teng1t_04",
+"subject": "teng_1t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"学校に行く",
+"（わたしの）宿題をする",
+"（わたしの）イヌの散歩をする",
+"おふろに入る"
+],
+"answer": 0,
+"say": "/audio/touki5en/32b80dc691.mp3",
+"q": "冬期 1 一日の生活：単語（4）\n\"go to school\" の意味はどれですか？",
+"explanation": "go to school ＝ 学校に行く\ngo to ＋ 場所 で「〜に行く」。"
+},
+{
+"id": "teng1t_05",
+"subject": "teng_1t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"家に帰る",
+"（わたしの）イヌの散歩をする",
+"（わたしの）部屋をそうじする",
+"ねる"
+],
+"answer": 0,
+"say": "/audio/touki5en/2979c8fac3.mp3",
+"q": "冬期 1 一日の生活：単語（5）\n\"go home\" の意味はどれですか？",
+"explanation": "go home ＝ 家に帰る\ngo home には to をつけない。× go to home"
+},
+{
+"id": "teng1t_06",
+"subject": "teng_1t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"（わたしの）宿題をする",
+"（わたしの）部屋をそうじする",
+"おふろに入る",
+"起きる"
+],
+"answer": 0,
+"say": "/audio/touki5en/315d7b10c4.mp3",
+"q": "冬期 1 一日の生活：単語（6）\n\"do my homework\" の意味はどれですか？",
+"explanation": "do my homework ＝ （わたしの）宿題をする\nhomework ＝ 宿題。「する」は do を使う。"
+},
+{
+"id": "teng1t_07",
+"subject": "teng_1t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"（わたしの）イヌの散歩をする",
+"おふろに入る",
+"ねる",
+"（わたしの）顔をあらう"
+],
+"answer": 0,
+"say": "/audio/touki5en/edf8f322ac.mp3",
+"q": "冬期 1 一日の生活：単語（7）\n\"walk my dog\" の意味はどれですか？",
+"explanation": "walk my dog ＝ （わたしの）イヌの散歩をする\nwalk ＝ 歩く、散歩させる。"
+},
+{
+"id": "teng1t_08",
+"subject": "teng_1t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"（わたしの）部屋をそうじする",
+"ねる",
+"起きる",
+"朝食を食べる"
+],
+"answer": 0,
+"say": "/audio/touki5en/8381428e71.mp3",
+"q": "冬期 1 一日の生活：単語（8）\n\"clean my room\" の意味はどれですか？",
+"explanation": "clean my room ＝ （わたしの）部屋をそうじする\nclean ＝ そうじする、room ＝ 部屋。"
+},
+{
+"id": "teng1t_09",
+"subject": "teng_1t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"おふろに入る",
+"起きる",
+"（わたしの）顔をあらう",
+"学校に行く"
+],
+"answer": 0,
+"say": "/audio/touki5en/f5c06959d6.mp3",
+"q": "冬期 1 一日の生活：単語（9）\n\"take a bath\" の意味はどれですか？",
+"explanation": "take a bath ＝ おふろに入る\nbath ＝ おふろ。take を使うのがポイント。"
+},
+{
+"id": "teng1t_10",
+"subject": "teng_1t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"ねる",
+"（わたしの）顔をあらう",
+"朝食を食べる",
+"家に帰る"
+],
+"answer": 0,
+"say": "/audio/touki5en/2aa6db0f71.mp3",
+"q": "冬期 1 一日の生活：単語（10）\n\"go to bed\" の意味はどれですか？",
+"explanation": "go to bed ＝ ねる\nbed は「ベッド」。ベッドに行く → ねる。"
+},
+{
+"id": "teng1t_11",
+"subject": "teng_1t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "get up",
+"sayE": "/audio/touki5en/c6ec1bb206.mp3",
+"q": "冬期 1 一日の生活：単語（11）\n「起きる」を英語で書きなさい。\nヒント：2語。g で始まる3文字・u で始まる2文字",
+"explanation": "起きる ＝ get up\n「ねる」は go to bed。セットで覚えよう。"
+},
+{
+"id": "teng1t_12",
+"subject": "teng_1t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "wash my face",
+"sayE": "/audio/touki5en/23c34f67cd.mp3",
+"q": "冬期 1 一日の生活：単語（12）\n「（わたしの）顔をあらう」を英語で書きなさい。\nヒント：3語。w で始まる4文字・m で始まる2文字・f で始まる4文字",
+"explanation": "（わたしの）顔をあらう ＝ wash my face\nwash ＝ あらう、face ＝ 顔。wash the dishes なら「皿をあらう」。"
+},
+{
+"id": "teng1t_13",
+"subject": "teng_1t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "eat breakfast",
+"sayE": "/audio/touki5en/c1b521b31b.mp3",
+"q": "冬期 1 一日の生活：単語（13）\n「朝食を食べる」を英語で書きなさい。\nヒント：2語。e で始まる3文字・b で始まる9文字",
+"explanation": "朝食を食べる ＝ eat breakfast\n昼食は lunch、夕食は dinner。"
+},
+{
+"id": "teng1t_14",
+"subject": "teng_1t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "go to school",
+"sayE": "/audio/touki5en/32b80dc691.mp3",
+"q": "冬期 1 一日の生活：単語（14）\n「学校に行く」を英語で書きなさい。\nヒント：3語。g で始まる2文字・t で始まる2文字・s で始まる6文字",
+"explanation": "学校に行く ＝ go to school\ngo to ＋ 場所 で「〜に行く」。"
+},
+{
+"id": "teng1t_15",
+"subject": "teng_1t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "go home",
+"sayE": "/audio/touki5en/2979c8fac3.mp3",
+"q": "冬期 1 一日の生活：単語（15）\n「家に帰る」を英語で書きなさい。\nヒント：2語。g で始まる2文字・h で始まる4文字",
+"explanation": "家に帰る ＝ go home\ngo home には to をつけない。× go to home"
+},
+{
+"id": "teng1t_16",
+"subject": "teng_1t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "do my homework",
+"sayE": "/audio/touki5en/315d7b10c4.mp3",
+"q": "冬期 1 一日の生活：単語（16）\n「（わたしの）宿題をする」を英語で書きなさい。\nヒント：3語。d で始まる2文字・m で始まる2文字・h で始まる8文字",
+"explanation": "（わたしの）宿題をする ＝ do my homework\nhomework ＝ 宿題。「する」は do を使う。"
+},
+{
+"id": "teng1t_17",
+"subject": "teng_1t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "walk my dog",
+"sayE": "/audio/touki5en/edf8f322ac.mp3",
+"q": "冬期 1 一日の生活：単語（17）\n「（わたしの）イヌの散歩をする」を英語で書きなさい。\nヒント：3語。w で始まる4文字・m で始まる2文字・d で始まる3文字",
+"explanation": "（わたしの）イヌの散歩をする ＝ walk my dog\nwalk ＝ 歩く、散歩させる。"
+},
+{
+"id": "teng1t_18",
+"subject": "teng_1t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "clean my room",
+"sayE": "/audio/touki5en/8381428e71.mp3",
+"q": "冬期 1 一日の生活：単語（18）\n「（わたしの）部屋をそうじする」を英語で書きなさい。\nヒント：3語。c で始まる5文字・m で始まる2文字・r で始まる4文字",
+"explanation": "（わたしの）部屋をそうじする ＝ clean my room\nclean ＝ そうじする、room ＝ 部屋。"
+},
+{
+"id": "teng1t_19",
+"subject": "teng_1t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "take a bath",
+"sayE": "/audio/touki5en/f5c06959d6.mp3",
+"q": "冬期 1 一日の生活：単語（19）\n「おふろに入る」を英語で書きなさい。\nヒント：3語。t で始まる4文字・a で始まる1文字・b で始まる4文字",
+"explanation": "おふろに入る ＝ take a bath\nbath ＝ おふろ。take を使うのがポイント。"
+},
+{
+"id": "teng1t_20",
+"subject": "teng_1t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "go to bed",
+"sayE": "/audio/touki5en/2aa6db0f71.mp3",
+"q": "冬期 1 一日の生活：単語（20）\n「ねる」を英語で書きなさい。\nヒント：3語。g で始まる2文字・t で始まる2文字・b で始まる3文字",
+"explanation": "ねる ＝ go to bed\nbed は「ベッド」。ベッドに行く → ねる。"
+},
+{
+"id": "teng2t_01",
+"subject": "teng_2t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"テニス",
+"野球",
+"バスケットボール",
+"卓球"
+],
+"answer": 0,
+"say": "/audio/touki5en/1fbfb23351.mp3",
+"q": "冬期 2 スポーツ：単語（1）\n\"tennis\" の意味はどれですか？",
+"explanation": "tennis ＝ テニス\nn を2つ重ねる。"
+},
+{
+"id": "teng2t_02",
+"subject": "teng_2t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"サッカー",
+"バスケットボール",
+"バレーボール",
+"バドミントン"
+],
+"answer": 0,
+"say": "/audio/touki5en/da443a0ad9.mp3",
+"q": "冬期 2 スポーツ：単語（2）\n\"soccer\" の意味はどれですか？",
+"explanation": "soccer ＝ サッカー\nc を2つ重ねる。"
+},
+{
+"id": "teng2t_03",
+"subject": "teng_2t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"野球",
+"バレーボール",
+"卓球",
+"ドッジボール"
+],
+"answer": 0,
+"say": "/audio/touki5en/276f8db0b8.mp3",
+"q": "冬期 2 スポーツ：単語（3）\n\"baseball\" の意味はどれですか？",
+"explanation": "baseball ＝ 野球\nbase（ベース）＋ ball（ボール）。"
+},
+{
+"id": "teng2t_04",
+"subject": "teng_2t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"バスケットボール",
+"卓球",
+"バドミントン",
+"ホッケー"
+],
+"answer": 0,
+"say": "/audio/touki5en/d0199f51d2.mp3",
+"q": "冬期 2 スポーツ：単語（4）\n\"basketball\" の意味はどれですか？",
+"explanation": "basketball ＝ バスケットボール\nbasket（かご）＋ ball（ボール）。"
+},
+{
+"id": "teng2t_05",
+"subject": "teng_2t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"バレーボール",
+"バドミントン",
+"ドッジボール",
+"テニス"
+],
+"answer": 0,
+"say": "/audio/touki5en/91111fb1f8.mp3",
+"q": "冬期 2 スポーツ：単語（5）\n\"volleyball\" の意味はどれですか？",
+"explanation": "volleyball ＝ バレーボール\nl を2つ重ねる。v の発音は、下くちびるに前歯を軽くあてる。"
+},
+{
+"id": "teng2t_06",
+"subject": "teng_2t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"卓球",
+"ドッジボール",
+"ホッケー",
+"サッカー"
+],
+"answer": 0,
+"say": "/audio/touki5en/2db1f3816b.mp3",
+"q": "冬期 2 スポーツ：単語（6）\n\"table tennis\" の意味はどれですか？",
+"explanation": "table tennis ＝ 卓球\ntable（台）の上でする tennis（テニス）。ping-pong ともいう。"
+},
+{
+"id": "teng2t_07",
+"subject": "teng_2t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"バドミントン",
+"ホッケー",
+"テニス",
+"野球"
+],
+"answer": 0,
+"say": "/audio/touki5en/019b0b2711.mp3",
+"q": "冬期 2 スポーツ：単語（7）\n\"badminton\" の意味はどれですか？",
+"explanation": "badminton ＝ バドミントン\nbad・min・ton と区切って覚えよう。"
+},
+{
+"id": "teng2t_08",
+"subject": "teng_2t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"ドッジボール",
+"テニス",
+"サッカー",
+"バスケットボール"
+],
+"answer": 0,
+"say": "/audio/touki5en/9eafef2433.mp3",
+"q": "冬期 2 スポーツ：単語（8）\n\"dodgeball\" の意味はどれですか？",
+"explanation": "dodgeball ＝ ドッジボール\ndodge ＝ さっとよける。d をわすれずに。"
+},
+{
+"id": "teng2t_09",
+"subject": "teng_2t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"ホッケー",
+"サッカー",
+"野球",
+"バレーボール"
+],
+"answer": 0,
+"say": "/audio/touki5en/df0349ce11.mp3",
+"q": "冬期 2 スポーツ：単語（9）\n\"hockey\" の意味はどれですか？",
+"explanation": "hockey ＝ ホッケー\nck のあとに ey。"
+},
+{
+"id": "teng2t_10",
+"subject": "teng_2t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "tennis",
+"sayE": "/audio/touki5en/1fbfb23351.mp3",
+"q": "冬期 2 スポーツ：単語（10）\n「テニス」を英語で書きなさい。\nヒント：t で始まる6文字",
+"explanation": "テニス ＝ tennis\nn を2つ重ねる。"
+},
+{
+"id": "teng2t_11",
+"subject": "teng_2t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "soccer",
+"sayE": "/audio/touki5en/da443a0ad9.mp3",
+"q": "冬期 2 スポーツ：単語（11）\n「サッカー」を英語で書きなさい。\nヒント：s で始まる6文字",
+"explanation": "サッカー ＝ soccer\nc を2つ重ねる。"
+},
+{
+"id": "teng2t_12",
+"subject": "teng_2t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "baseball",
+"sayE": "/audio/touki5en/276f8db0b8.mp3",
+"q": "冬期 2 スポーツ：単語（12）\n「野球」を英語で書きなさい。\nヒント：b で始まる8文字",
+"explanation": "野球 ＝ baseball\nbase（ベース）＋ ball（ボール）。"
+},
+{
+"id": "teng2t_13",
+"subject": "teng_2t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "basketball",
+"sayE": "/audio/touki5en/d0199f51d2.mp3",
+"q": "冬期 2 スポーツ：単語（13）\n「バスケットボール」を英語で書きなさい。\nヒント：b で始まる10文字",
+"explanation": "バスケットボール ＝ basketball\nbasket（かご）＋ ball（ボール）。"
+},
+{
+"id": "teng2t_14",
+"subject": "teng_2t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "volleyball",
+"sayE": "/audio/touki5en/91111fb1f8.mp3",
+"q": "冬期 2 スポーツ：単語（14）\n「バレーボール」を英語で書きなさい。\nヒント：v で始まる10文字",
+"explanation": "バレーボール ＝ volleyball\nl を2つ重ねる。v の発音は、下くちびるに前歯を軽くあてる。"
+},
+{
+"id": "teng2t_15",
+"subject": "teng_2t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "table tennis",
+"sayE": "/audio/touki5en/2db1f3816b.mp3",
+"q": "冬期 2 スポーツ：単語（15）\n「卓球」を英語で書きなさい。\nヒント：2語。t で始まる5文字・t で始まる6文字",
+"explanation": "卓球 ＝ table tennis\ntable（台）の上でする tennis（テニス）。ping-pong ともいう。"
+},
+{
+"id": "teng2t_16",
+"subject": "teng_2t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "badminton",
+"sayE": "/audio/touki5en/019b0b2711.mp3",
+"q": "冬期 2 スポーツ：単語（16）\n「バドミントン」を英語で書きなさい。\nヒント：b で始まる9文字",
+"explanation": "バドミントン ＝ badminton\nbad・min・ton と区切って覚えよう。"
+},
+{
+"id": "teng2t_17",
+"subject": "teng_2t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "dodgeball",
+"sayE": "/audio/touki5en/9eafef2433.mp3",
+"q": "冬期 2 スポーツ：単語（17）\n「ドッジボール」を英語で書きなさい。\nヒント：d で始まる9文字",
+"explanation": "ドッジボール ＝ dodgeball\ndodge ＝ さっとよける。d をわすれずに。"
+},
+{
+"id": "teng2t_18",
+"subject": "teng_2t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "hockey",
+"sayE": "/audio/touki5en/df0349ce11.mp3",
+"q": "冬期 2 スポーツ：単語（18）\n「ホッケー」を英語で書きなさい。\nヒント：h で始まる6文字",
+"explanation": "ホッケー ＝ hockey\nck のあとに ey。"
+},
+{
+"id": "teng3t_01",
+"subject": "teng_3t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"オーストラリア",
+"中国",
+"日本",
+"モンゴル"
+],
+"answer": 0,
+"say": "/audio/touki5en/4442e4af09.mp3",
+"q": "冬期 3 国：単語（1）\n\"Australia\" の意味はどれですか？",
+"explanation": "Australia ＝ オーストラリア\nAustria（オーストリア）は別の国。"
+},
+{
+"id": "teng3t_02",
+"subject": "teng_3t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"エジプト",
+"日本",
+"ニュージーランド",
+"韓国"
+],
+"answer": 0,
+"say": "/audio/touki5en/e31959fe28.mp3",
+"q": "冬期 3 国：単語（2）\n\"Egypt\" の意味はどれですか？",
+"explanation": "Egypt ＝ エジプト\nピラミッドで有名な国。y の位置に注意。"
+},
+{
+"id": "teng3t_03",
+"subject": "teng_3t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"中国",
+"ニュージーランド",
+"モンゴル",
+"イギリス"
+],
+"answer": 0,
+"say": "/audio/touki5en/ae54a5c026.mp3",
+"q": "冬期 3 国：単語（3）\n\"China\" の意味はどれですか？",
+"explanation": "China ＝ 中国\nパンダで有名な国。"
+},
+{
+"id": "teng3t_04",
+"subject": "teng_3t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"日本",
+"モンゴル",
+"韓国",
+"アメリカ"
+],
+"answer": 0,
+"say": "/audio/touki5en/53a577bb3b.mp3",
+"q": "冬期 3 国：単語（4）\n\"Japan\" の意味はどれですか？",
+"explanation": "Japan ＝ 日本\n「日本の・日本語」は Japanese。"
+},
+{
+"id": "teng3t_05",
+"subject": "teng_3t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"ニュージーランド",
+"韓国",
+"イギリス",
+"ベトナム"
+],
+"answer": 0,
+"say": "/audio/touki5en/c51ed580ea.mp3",
+"q": "冬期 3 国：単語（5）\n\"New Zealand\" の意味はどれですか？",
+"explanation": "New Zealand ＝ ニュージーランド\n2語とも大文字で始める。"
+},
+{
+"id": "teng3t_06",
+"subject": "teng_3t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"モンゴル",
+"イギリス",
+"アメリカ",
+"オーストラリア"
+],
+"answer": 0,
+"say": "/audio/touki5en/bb6a72b6a9.mp3",
+"q": "冬期 3 国：単語（6）\n\"Mongolia\" の意味はどれですか？",
+"explanation": "Mongolia ＝ モンゴル\n草原と、ゲルという家で有名な国。"
+},
+{
+"id": "teng3t_07",
+"subject": "teng_3t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"韓国",
+"アメリカ",
+"ベトナム",
+"エジプト"
+],
+"answer": 0,
+"say": "/audio/touki5en/a8f809c99c.mp3",
+"q": "冬期 3 国：単語（7）\n\"Korea\" の意味はどれですか？",
+"explanation": "Korea ＝ 韓国\nK で始める。C ではない。"
+},
+{
+"id": "teng3t_08",
+"subject": "teng_3t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"イギリス",
+"ベトナム",
+"オーストラリア",
+"中国"
+],
+"answer": 0,
+"say": "/audio/touki5en/e0caa293ba.mp3",
+"q": "冬期 3 国：単語（8）\n\"the U.K.\" の意味はどれですか？",
+"explanation": "the U.K. ＝ イギリス\nthe United Kingdom を短くした書き方。"
+},
+{
+"id": "teng3t_09",
+"subject": "teng_3t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"アメリカ",
+"オーストラリア",
+"エジプト",
+"日本"
+],
+"answer": 0,
+"say": "/audio/touki5en/af16ee0baa.mp3",
+"q": "冬期 3 国：単語（9）\n\"the U.S.A.\" の意味はどれですか？",
+"explanation": "the U.S.A. ＝ アメリカ\nthe United States of America を短くした書き方。"
+},
+{
+"id": "teng3t_10",
+"subject": "teng_3t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"ベトナム",
+"エジプト",
+"中国",
+"ニュージーランド"
+],
+"answer": 0,
+"say": "/audio/touki5en/fdef6daa79.mp3",
+"q": "冬期 3 国：単語（10）\n\"Vietnam\" の意味はどれですか？",
+"explanation": "Vietnam ＝ ベトナム\nV で始める。B ではない。"
+},
+{
+"id": "teng3t_11",
+"subject": "teng_3t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "Australia",
+"sayE": "/audio/touki5en/4442e4af09.mp3",
+"q": "冬期 3 国：単語（11）\n「オーストラリア」を英語で書きなさい。国の名前は大文字で始める。\nヒント：A で始まる9文字",
+"explanation": "オーストラリア ＝ Australia\nAustria（オーストリア）は別の国。"
+},
+{
+"id": "teng3t_12",
+"subject": "teng_3t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "Egypt",
+"sayE": "/audio/touki5en/e31959fe28.mp3",
+"q": "冬期 3 国：単語（12）\n「エジプト」を英語で書きなさい。国の名前は大文字で始める。\nヒント：E で始まる5文字",
+"explanation": "エジプト ＝ Egypt\nピラミッドで有名な国。y の位置に注意。"
+},
+{
+"id": "teng3t_13",
+"subject": "teng_3t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "China",
+"sayE": "/audio/touki5en/ae54a5c026.mp3",
+"q": "冬期 3 国：単語（13）\n「中国」を英語で書きなさい。国の名前は大文字で始める。\nヒント：C で始まる5文字",
+"explanation": "中国 ＝ China\nパンダで有名な国。"
+},
+{
+"id": "teng3t_14",
+"subject": "teng_3t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "Japan",
+"sayE": "/audio/touki5en/53a577bb3b.mp3",
+"q": "冬期 3 国：単語（14）\n「日本」を英語で書きなさい。国の名前は大文字で始める。\nヒント：J で始まる5文字",
+"explanation": "日本 ＝ Japan\n「日本の・日本語」は Japanese。"
+},
+{
+"id": "teng3t_15",
+"subject": "teng_3t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "New Zealand",
+"sayE": "/audio/touki5en/c51ed580ea.mp3",
+"q": "冬期 3 国：単語（15）\n「ニュージーランド」を英語で書きなさい。国の名前は大文字で始める。\nヒント：2語。N で始まる3文字・Z で始まる7文字",
+"explanation": "ニュージーランド ＝ New Zealand\n2語とも大文字で始める。"
+},
+{
+"id": "teng3t_16",
+"subject": "teng_3t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "Mongolia",
+"sayE": "/audio/touki5en/bb6a72b6a9.mp3",
+"q": "冬期 3 国：単語（16）\n「モンゴル」を英語で書きなさい。国の名前は大文字で始める。\nヒント：M で始まる8文字",
+"explanation": "モンゴル ＝ Mongolia\n草原と、ゲルという家で有名な国。"
+},
+{
+"id": "teng3t_17",
+"subject": "teng_3t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "Korea",
+"sayE": "/audio/touki5en/a8f809c99c.mp3",
+"q": "冬期 3 国：単語（17）\n「韓国」を英語で書きなさい。国の名前は大文字で始める。\nヒント：K で始まる5文字",
+"explanation": "韓国 ＝ Korea\nK で始める。C ではない。"
+},
+{
+"id": "teng3t_18",
+"subject": "teng_3t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"the U.K.",
+"the U.S.A.",
+"The u.k.",
+"a U.K."
+],
+"answer": 0,
+"sayE": "/audio/touki5en/e0caa293ba.mp3",
+"q": "冬期 3 国：単語（18）\n「イギリス」を英語で正しく書いたものはどれですか？",
+"explanation": "イギリス ＝ the U.K.\nthe United Kingdom を短くした書き方。\nthe は小文字、国をあらわす文字は大文字で書く。"
+},
+{
+"id": "teng3t_19",
+"subject": "teng_3t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"the U.S.A.",
+"the U.K.",
+"the u.s.a.",
+"an U.S.A."
+],
+"answer": 0,
+"sayE": "/audio/touki5en/af16ee0baa.mp3",
+"q": "冬期 3 国：単語（19）\n「アメリカ」を英語で正しく書いたものはどれですか？",
+"explanation": "アメリカ ＝ the U.S.A.\nthe United States of America を短くした書き方。\nthe は小文字、国をあらわす文字は大文字で書く。"
+},
+{
+"id": "teng3t_20",
+"subject": "teng_3t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "Vietnam",
+"sayE": "/audio/touki5en/fdef6daa79.mp3",
+"q": "冬期 3 国：単語（20）\n「ベトナム」を英語で書きなさい。国の名前は大文字で始める。\nヒント：V で始まる7文字",
+"explanation": "ベトナム ＝ Vietnam\nV で始める。B ではない。"
+},
+{
+"id": "teng4t_01",
+"subject": "teng_4t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"かばん",
+"ホッチキス",
+"ハンカチ",
+"消しゴム"
+],
+"answer": 0,
+"say": "/audio/touki5en/4a82715423.mp3",
+"q": "冬期 4 日用品と家具：単語（1）\n\"bag\" の意味はどれですか？",
+"explanation": "bag ＝ かばん\n3文字の短い単語。最後に u はつかない。"
+},
+{
+"id": "teng4t_02",
+"subject": "teng_4t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"（つばが前にある）ぼうし",
+"ハンカチ",
+"かぎ",
+"カップ、茶わん"
+],
+"answer": 0,
+"say": "/audio/touki5en/3d791e43c8.mp3",
+"q": "冬期 4 日用品と家具：単語（2）\n\"cap\" の意味はどれですか？",
+"explanation": "cap ＝ （つばが前にある）ぼうし\nまわり全部につばがあるぼうしは hat。cup（カップ）とまちがえない。"
+},
+{
+"id": "teng4t_03",
+"subject": "teng_4t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"ホッチキス",
+"かぎ",
+"消しゴム",
+"箱"
+],
+"answer": 0,
+"say": "/audio/touki5en/66619ae394.mp3",
+"q": "冬期 4 日用品と家具：単語（3）\n\"stapler\" の意味はどれですか？",
+"explanation": "stapler ＝ ホッチキス\n「ホッチキス」は英語ではそのまま通じない。"
+},
+{
+"id": "teng4t_04",
+"subject": "teng_4t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"ハンカチ",
+"消しゴム",
+"カップ、茶わん",
+"ソファー"
+],
+"answer": 0,
+"say": "/audio/touki5en/77643606cd.mp3",
+"q": "冬期 4 日用品と家具：単語（4）\n\"handkerchief\" の意味はどれですか？",
+"explanation": "handkerchief ＝ ハンカチ\nhand（手）＋ kerchief（布）。d は書くけれど、発音しない。"
+},
+{
+"id": "teng4t_05",
+"subject": "teng_4t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"かぎ",
+"カップ、茶わん",
+"箱",
+"テーブル"
+],
+"answer": 0,
+"say": "/audio/touki5en/3c6e0b8a9c.mp3",
+"q": "冬期 4 日用品と家具：単語（5）\n\"key\" の意味はどれですか？",
+"explanation": "key ＝ かぎ\nピアノなどの「けんばん」も key。"
+},
+{
+"id": "teng4t_06",
+"subject": "teng_4t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"消しゴム",
+"箱",
+"ソファー",
+"かばん"
+],
+"answer": 0,
+"say": "/audio/touki5en/91e9b37f58.mp3",
+"q": "冬期 4 日用品と家具：単語（6）\n\"eraser\" の意味はどれですか？",
+"explanation": "eraser ＝ 消しゴム\n「1つの消しゴム」は an eraser。"
+},
+{
+"id": "teng4t_07",
+"subject": "teng_4t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"カップ、茶わん",
+"ソファー",
+"テーブル",
+"（つばが前にある）ぼうし"
+],
+"answer": 0,
+"say": "/audio/touki5en/f3f58ee455.mp3",
+"q": "冬期 4 日用品と家具：単語（7）\n\"cup\" の意味はどれですか？",
+"explanation": "cup ＝ カップ、茶わん\ncap（ぼうし）とまちがえない。"
+},
+{
+"id": "teng4t_08",
+"subject": "teng_4t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"箱",
+"テーブル",
+"かばん",
+"ホッチキス"
+],
+"answer": 0,
+"say": "/audio/touki5en/34be958a92.mp3",
+"q": "冬期 4 日用品と家具：単語（8）\n\"box\" の意味はどれですか？",
+"explanation": "box ＝ 箱\n2つ以上のときは boxes。"
+},
+{
+"id": "teng4t_09",
+"subject": "teng_4t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"ソファー",
+"かばん",
+"（つばが前にある）ぼうし",
+"ハンカチ"
+],
+"answer": 0,
+"say": "/audio/touki5en/7a2cc8b443.mp3",
+"q": "冬期 4 日用品と家具：単語（9）\n\"sofa\" の意味はどれですか？",
+"explanation": "sofa ＝ ソファー\nアラビア語から英語になった単語。"
+},
+{
+"id": "teng4t_10",
+"subject": "teng_4t",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"テーブル",
+"（つばが前にある）ぼうし",
+"ホッチキス",
+"かぎ"
+],
+"answer": 0,
+"say": "/audio/touki5en/aab9e1de16.mp3",
+"q": "冬期 4 日用品と家具：単語（10）\n\"table\" の意味はどれですか？",
+"explanation": "table ＝ テーブル\n勉強などに使う「つくえ」は desk。"
+},
+{
+"id": "teng4t_11",
+"subject": "teng_4t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "bag",
+"sayE": "/audio/touki5en/4a82715423.mp3",
+"q": "冬期 4 日用品と家具：単語（11）\n「かばん」を英語で書きなさい。\nヒント：b で始まる3文字",
+"explanation": "かばん ＝ bag\n3文字の短い単語。最後に u はつかない。"
+},
+{
+"id": "teng4t_12",
+"subject": "teng_4t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "cap",
+"sayE": "/audio/touki5en/3d791e43c8.mp3",
+"q": "冬期 4 日用品と家具：単語（12）\n「（つばが前にある）ぼうし」を英語で書きなさい。\nヒント：c で始まる3文字",
+"explanation": "（つばが前にある）ぼうし ＝ cap\nまわり全部につばがあるぼうしは hat。cup（カップ）とまちがえない。"
+},
+{
+"id": "teng4t_13",
+"subject": "teng_4t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "stapler",
+"sayE": "/audio/touki5en/66619ae394.mp3",
+"q": "冬期 4 日用品と家具：単語（13）\n「ホッチキス」を英語で書きなさい。\nヒント：s で始まる7文字",
+"explanation": "ホッチキス ＝ stapler\n「ホッチキス」は英語ではそのまま通じない。"
+},
+{
+"id": "teng4t_14",
+"subject": "teng_4t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "handkerchief",
+"sayE": "/audio/touki5en/77643606cd.mp3",
+"q": "冬期 4 日用品と家具：単語（14）\n「ハンカチ」を英語で書きなさい。\nヒント：h で始まる12文字",
+"explanation": "ハンカチ ＝ handkerchief\nhand（手）＋ kerchief（布）。d は書くけれど、発音しない。"
+},
+{
+"id": "teng4t_15",
+"subject": "teng_4t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "key",
+"sayE": "/audio/touki5en/3c6e0b8a9c.mp3",
+"q": "冬期 4 日用品と家具：単語（15）\n「かぎ」を英語で書きなさい。\nヒント：k で始まる3文字",
+"explanation": "かぎ ＝ key\nピアノなどの「けんばん」も key。"
+},
+{
+"id": "teng4t_16",
+"subject": "teng_4t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "eraser",
+"sayE": "/audio/touki5en/91e9b37f58.mp3",
+"q": "冬期 4 日用品と家具：単語（16）\n「消しゴム」を英語で書きなさい。\nヒント：e で始まる6文字",
+"explanation": "消しゴム ＝ eraser\n「1つの消しゴム」は an eraser。"
+},
+{
+"id": "teng4t_17",
+"subject": "teng_4t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "cup",
+"sayE": "/audio/touki5en/f3f58ee455.mp3",
+"q": "冬期 4 日用品と家具：単語（17）\n「カップ、茶わん」を英語で書きなさい。\nヒント：c で始まる3文字",
+"explanation": "カップ、茶わん ＝ cup\ncap（ぼうし）とまちがえない。"
+},
+{
+"id": "teng4t_18",
+"subject": "teng_4t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "box",
+"sayE": "/audio/touki5en/34be958a92.mp3",
+"q": "冬期 4 日用品と家具：単語（18）\n「箱」を英語で書きなさい。\nヒント：b で始まる3文字",
+"explanation": "箱 ＝ box\n2つ以上のときは boxes。"
+},
+{
+"id": "teng4t_19",
+"subject": "teng_4t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "sofa",
+"sayE": "/audio/touki5en/7a2cc8b443.mp3",
+"q": "冬期 4 日用品と家具：単語（19）\n「ソファー」を英語で書きなさい。\nヒント：s で始まる4文字",
+"explanation": "ソファー ＝ sofa\nアラビア語から英語になった単語。"
+},
+{
+"id": "teng4t_20",
+"subject": "teng_4t",
+"month": "eikoh_202701",
+"type": "input",
+"answer": "table",
+"sayE": "/audio/touki5en/aab9e1de16.mp3",
+"q": "冬期 4 日用品と家具：単語（20）\n「テーブル」を英語で書きなさい。\nヒント：t で始まる5文字",
+"explanation": "テーブル ＝ table\n勉強などに使う「つくえ」は desk。"
+},
+{
+"id": "teng1b_01",
+"subject": "teng_1b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"What time is it?",
+"What is it?",
+"Where is it?",
+"When do you go?"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/67e07d17d4.mp3",
+"q": "冬期 1 一日の生活：文（1）\n「何時ですか。」を英語で言うと、どれですか？",
+"explanation": "What time is it? ＝ 何時ですか。\nこの it は時こくをあらわすときに使う言葉で、「それは」とは訳さない。"
+},
+{
+"id": "teng1b_02",
+"subject": "teng_1b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"seven thirty",
+"six thirty",
+"eight thirty",
+"seven thirteen"
+],
+"answer": 0,
+"qImage": "/images/t5e_t0730.svg",
+"sayE": "/audio/touki5en/ecf7f5621f.mp3",
+"q": "冬期 1 一日の生活：文（2）\n時計を見て、（　）に入る言葉をえらびなさい。\nA: What time is it?\nB: It's (　　).",
+"explanation": "時計は7時30分。It's seven thirty. ＝ 7時30分です。\n英語の時こくは「時」→「分」の順に数を言うだけでよい。"
+},
+{
+"id": "teng1b_03",
+"subject": "teng_1b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"four",
+"five",
+"twelve",
+"fourteen"
+],
+"answer": 0,
+"qImage": "/images/t5e_t0400.svg",
+"sayE": "/audio/touki5en/17b64605e7.mp3",
+"q": "冬期 1 一日の生活：文（3）\n時計を見て、（　）に入る言葉をえらびなさい。\nA: What time is it?\nB: It's (　　).",
+"explanation": "時計は4時。It's four. ＝ 4時です。\n英語の時こくは「時」→「分」の順に数を言うだけでよい。"
+},
+{
+"id": "teng1b_04",
+"subject": "teng_1b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"nine fifteen",
+"nine fifty",
+"three nine",
+"ten fifteen"
+],
+"answer": 0,
+"qImage": "/images/t5e_t0915.svg",
+"sayE": "/audio/touki5en/1da39e1d1a.mp3",
+"q": "冬期 1 一日の生活：文（4）\n時計を見て、（　）に入る言葉をえらびなさい。\nA: What time is it?\nB: It's (　　).",
+"explanation": "時計は9時15分。It's nine fifteen. ＝ 9時15分です。\n英語の時こくは「時」→「分」の順に数を言うだけでよい。"
+},
+{
+"id": "teng1b_05",
+"subject": "teng_1b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"ten thirty",
+"eleven thirty",
+"six ten",
+"ten thirteen"
+],
+"answer": 0,
+"qImage": "/images/t5e_t1030.svg",
+"sayE": "/audio/touki5en/802993dd0b.mp3",
+"q": "冬期 1 一日の生活：文（5）\n時計を見て、（　）に入る言葉をえらびなさい。\nA: What time is it?\nB: It's (　　).",
+"explanation": "時計は10時30分。It's ten thirty. ＝ 10時30分です。\n英語の時こくは「時」→「分」の順に数を言うだけでよい。"
+},
+{
+"id": "teng1b_06",
+"subject": "teng_1b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"わたしはふだん6時に起きます。",
+"わたしはときどき6時に起きます。",
+"わたしはふだん6時にねます。",
+"わたしは決して6時に起きません。"
+],
+"answer": 0,
+"say": "/audio/touki5en/46b78e57c7.mp3",
+"q": "冬期 1 一日の生活：文（6）\n\"I usually get up at six.\" の意味はどれですか？",
+"explanation": "usually ＝ ふだん、at six ＝ 6時に。"
+},
+{
+"id": "teng1b_07",
+"subject": "teng_1b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"at",
+"in",
+"on",
+"to"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/a03b821cc0.mp3",
+"q": "冬期 1 一日の生活：文（7）\n（　）に入る言葉をえらびなさい。\nわたしは8時におふろに入ります。\nI take a bath (　　) eight.",
+"explanation": "「〜時に」は at ＋ 数字。\n月は in（in April）、曜日は on（on Sunday）。"
+},
+{
+"id": "teng1b_08",
+"subject": "teng_1b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"sometimes",
+"always",
+"never",
+"usually"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/9731cc6e2a.mp3",
+"q": "冬期 1 一日の生活：文（8）\n（　）に入る言葉をえらびなさい。\nわたしはときどき夕食のあとにイヌの散歩をします。\nI (　　) walk my dog after dinner.",
+"explanation": "always（いつも）→ usually（ふだん）→ sometimes（ときどき）→ never（決して〜ない）の順に、回数が少なくなる。"
+},
+{
+"id": "teng1b_09",
+"subject": "teng_1b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"わたしは5時に朝食を食べることは決してありません。",
+"わたしはいつも5時に朝食を食べます。",
+"わたしはときどき5時に朝食を食べます。",
+"わたしは5時に夕食を食べません。"
+],
+"answer": 0,
+"say": "/audio/touki5en/89d8eeee74.mp3",
+"q": "冬期 1 一日の生活：文（9）\n\"I never eat breakfast at five.\" の意味はどれですか？",
+"explanation": "never ＝ 決して〜ない。don't がなくても「〜ない」の意味になる。"
+},
+{
+"id": "teng1b_10",
+"subject": "teng_1b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"do you",
+"are you",
+"can you",
+"is it"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/ae04fc2018.mp3",
+"q": "冬期 1 一日の生活：文（10）\n（　）に入る言葉をえらびなさい。\nあなたは何時に家に帰りますか。\nWhat time (　　) go home?",
+"explanation": "「あなたは何時に〜しますか。」＝ What time do you 〜?"
+},
+{
+"id": "teng1b_11",
+"subject": "teng_1b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"What time do you clean your room?",
+"What time do you clean my room?",
+"What time is your room?",
+"Do you clean your room?"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/943c6cbc59.mp3",
+"q": "冬期 1 一日の生活：文（11）\n相手に「あなたは何時に部屋をそうじしますか。」とたずねる文はどれですか？",
+"explanation": "相手の部屋のことなので my（わたしの）を your（あなたの）にかえる。"
+},
+{
+"id": "teng1b_12",
+"subject": "teng_1b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"I usually do my homework at five.",
+"It's five.",
+"Yes, I do.",
+"I like my homework."
+],
+"answer": 0,
+"sayE": "/audio/touki5en/bbaf3b6038.mp3",
+"q": "冬期 1 一日の生活：文（12）\n\"What time do you do your homework?\" と聞かれました。正しい答え方はどれですか？",
+"explanation": "「何時にしますか」と聞かれたので、「わたしは〜時に…します」と答える。\nIt's five. は「（今）5時です」で、What time is it? への答え。"
+},
+{
+"id": "teng1b_13",
+"subject": "teng_1b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"I usually go to school at seven.",
+"I go usually to school at seven.",
+"I usually go school at seven.",
+"I usually go to school in seven."
+],
+"answer": 0,
+"sayE": "/audio/touki5en/ca57f7da4c.mp3",
+"q": "冬期 1 一日の生活：文（13）\n「わたしはふだん7時に学校に行きます。」を正しく書いた英文はどれですか？",
+"explanation": "usually は動作をあらわす言葉（go）の前に置く。「学校に」の to もわすれずに。"
+},
+{
+"id": "teng1b_14",
+"subject": "teng_1b",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "What time is it?",
+"sayE": "/audio/touki5en/67e07d17d4.mp3",
+"q": "冬期 1 一日の生活：文（14）\n（　）の言葉をならべかえて、日本文に合う英文を書きなさい。\n何時ですか。\n( it / what / where / is / time )\n※使わない言葉が1つあります。文のはじめは大文字にすること。",
+"explanation": "What time（何時）を先に置く。使わないのは where（どこ）。\nつづり・大文字・文の終わりの記号まで合っていれば正解。"
+},
+{
+"id": "teng1b_15",
+"subject": "teng_1b",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "What time do you eat breakfast?",
+"sayE": "/audio/touki5en/c7962ab35f.mp3",
+"q": "冬期 1 一日の生活：文（15）\n（　）の言葉をならべかえて、日本文に合う英文を書きなさい。\nあなたは何時に朝食を食べますか。\n( you / breakfast / what / eat / do / dinner / time )\n※使わない言葉が1つあります。文のはじめは大文字にすること。",
+"explanation": "What time do you 〜? の形。使わないのは dinner（夕食）。\nつづり・大文字・文の終わりの記号まで合っていれば正解。"
+},
+{
+"id": "teng1b_16",
+"subject": "teng_1b",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "I usually go to bed at nine.",
+"sayE": "/audio/touki5en/4fa4575337.mp3",
+"q": "冬期 1 一日の生活：文（16）\n（　）の言葉をならべかえて、日本文に合う英文を書きなさい。\nわたしはふだん9時にねます。\n( bed / I / nine / usually / at / get / go to )\n※使わない言葉が1つあります。文のはじめは大文字にすること。",
+"explanation": "「ねる」は go to bed。使わないのは get。\nつづり・大文字・文の終わりの記号まで合っていれば正解。"
+},
+{
+"id": "teng1b_17",
+"subject": "teng_1b",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "I sometimes clean my room at six.",
+"sayE": "/audio/touki5en/36c98bbeec.mp3",
+"q": "冬期 1 一日の生活：文（17）\n（　）の言葉をならべかえて、日本文に合う英文を書きなさい。\nわたしはときどき6時に部屋をそうじします。\n( at / room / sometimes / my / six / I / never / clean )\n※使わない言葉が1つあります。文のはじめは大文字にすること。",
+"explanation": "sometimes は clean の前。使わないのは never（決して〜ない）。\nつづり・大文字・文の終わりの記号まで合っていれば正解。"
+},
+{
+"id": "teng2b_01",
+"subject": "teng_2b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"わたしは上手にサッカーをすることができます。",
+"わたしはサッカーが好きです。",
+"わたしはサッカーをすることができません。",
+"あなたは上手にサッカーをすることができますか。"
+],
+"answer": 0,
+"say": "/audio/touki5en/25386c3708.mp3",
+"q": "冬期 2 スポーツ：文（1）\n\"I can play soccer well.\" の意味はどれですか？",
+"explanation": "can ＝ 〜することができる、well ＝ 上手に。"
+},
+{
+"id": "teng2b_02",
+"subject": "teng_2b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"わたしはホッケーをすることができません。",
+"わたしはホッケーをすることができます。",
+"わたしはホッケーが好きではありません。",
+"わたしはホッケーを見ません。"
+],
+"answer": 0,
+"say": "/audio/touki5en/dd0f56f438.mp3",
+"q": "冬期 2 スポーツ：文（2）\n\"I can't play hockey.\" の意味はどれですか？",
+"explanation": "can't ＝ 〜することができない。can の反対。\n「好きではない」は don't like。"
+},
+{
+"id": "teng2b_03",
+"subject": "teng_2b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"can play",
+"play can",
+"am play",
+"can like"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/8b56d49d76.mp3",
+"q": "冬期 2 スポーツ：文（3）\n（　）に入る言葉をえらびなさい。\nわたしは上手にバドミントンをすることができます。\nI (　　) badminton well.",
+"explanation": "can のすぐあとに、動作をあらわす言葉（play）を置く。"
+},
+{
+"id": "teng2b_04",
+"subject": "teng_2b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"can't",
+"don't",
+"can",
+"am"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/f737d118a9.mp3",
+"q": "冬期 2 スポーツ：文（4）\n（　）に入る言葉をえらびなさい。\nわたしは上手に野球をすることができません。\nI (　　) play baseball well.",
+"explanation": "「〜できない」は can't。\ndon't play だと「（ふだん）しない」という意味になる。"
+},
+{
+"id": "teng2b_05",
+"subject": "teng_2b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"Can you",
+"Do you",
+"You can",
+"Are you"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/63cf92fad7.mp3",
+"q": "冬期 2 スポーツ：文（5）\n（　）に入る言葉をえらびなさい。\nあなたは上手に卓球をすることができますか。\n(　　) play table tennis well?",
+"explanation": "「〜できますか」とたずねるときは can を前に出して Can you 〜?"
+},
+{
+"id": "teng2b_06",
+"subject": "teng_2b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"Yes, I can.",
+"Yes, I do.",
+"Yes, I am.",
+"No, I can't."
+],
+"answer": 0,
+"sayE": "/audio/touki5en/3b92518461.mp3",
+"q": "冬期 2 スポーツ：文（6）\n\"Can you play volleyball well?\" と聞かれて、「はい、できます。」と答えるときはどれですか？",
+"explanation": "Can you 〜? には can を使って答える。\nはい → Yes, I can. ／ いいえ → No, I can't."
+},
+{
+"id": "teng2b_07",
+"subject": "teng_2b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"No, I can't.",
+"No, I don't.",
+"No, I'm not.",
+"No, you can't."
+],
+"answer": 0,
+"sayE": "/audio/touki5en/5617396f50.mp3",
+"q": "冬期 2 スポーツ：文（7）\n\"Can you play dodgeball well?\" と聞かれて、「いいえ、できません。」と答えるときはどれですか？",
+"explanation": "can で聞かれたら can't で答える。答えるのは自分なので I を使う。"
+},
+{
+"id": "teng2b_08",
+"subject": "teng_2b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"I can play basketball well.",
+"I can well play basketball.",
+"Well I can play basketball.",
+"I well can play basketball."
+],
+"answer": 0,
+"sayE": "/audio/touki5en/6249d54380.mp3",
+"q": "冬期 2 スポーツ：文（8）\nwell（上手に）を正しい場所に入れた文はどれですか？",
+"explanation": "well は play ＋ スポーツ のあと、ふつうは文の最後に置く。"
+},
+{
+"id": "teng2b_09",
+"subject": "teng_2b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"Can you play hockey well?",
+"Do you like hockey?",
+"What time do you play hockey?",
+"Where is my ball?"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/2408de1662.mp3",
+"q": "冬期 2 スポーツ：文（9）\n次の返事に合う質問はどれですか？\nA: (　　　　)\nB: No, I can't. I can play tennis well.",
+"explanation": "B が can't で答えているので、A は Can you 〜? とたずねている。"
+},
+{
+"id": "teng2b_10",
+"subject": "teng_2b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"あなたはどうですか。",
+"お元気ですか。",
+"あなたはだれですか。",
+"いくつですか。"
+],
+"answer": 0,
+"say": "/audio/touki5en/d198e54c1d.mp3",
+"q": "冬期 2 スポーツ：文（10）\n\"How about you?\" の意味はどれですか？",
+"explanation": "自分のことを言ったあと、同じことを相手にたずねるときに使う。\n「お元気ですか」は How are you?"
+},
+{
+"id": "teng2b_11",
+"subject": "teng_2b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"I play tennis.",
+"I play the tennis.",
+"I am tennis.",
+"I do play a tennis."
+],
+"answer": 0,
+"sayE": "/audio/touki5en/9bd8676dfd.mp3",
+"q": "冬期 2 スポーツ：文（11）\n「わたしはテニスをします。」を正しく書いた英文はどれですか？",
+"explanation": "スポーツの名前の前には a や the をつけない。\n楽器のときは play the piano のように the をつける。"
+},
+{
+"id": "teng2b_12",
+"subject": "teng_2b",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "I can play dodgeball well.",
+"sayE": "/audio/touki5en/0951a2ae83.mp3",
+"q": "冬期 2 スポーツ：文（12）\n（　）の言葉をならべかえて、日本文に合う英文を書きなさい。\nわたしは上手にドッジボールをすることができます。\n( well / dodgeball / I / like / play / can )\n※使わない言葉が1つあります。文のはじめは大文字にすること。",
+"explanation": "can ＋ play ＋ スポーツ ＋ well の順。使わないのは like。\nつづり・大文字・文の終わりの記号まで合っていれば正解。"
+},
+{
+"id": "teng2b_13",
+"subject": "teng_2b",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "I can't play soccer well.",
+"sayE": "/audio/touki5en/657cf49171.mp3",
+"q": "冬期 2 スポーツ：文（13）\n（　）の言葉をならべかえて、日本文に合う英文を書きなさい。\nわたしは上手にサッカーをすることができません。\n( play / can't / soccer / I'm / I / well )\n※使わない言葉が1つあります。文のはじめは大文字にすること。",
+"explanation": "使わないのは I'm（わたしは〜です）。\nつづり・大文字・文の終わりの記号まで合っていれば正解。"
+},
+{
+"id": "teng2b_14",
+"subject": "teng_2b",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "Can you play baseball well?",
+"sayE": "/audio/touki5en/5179ba0dc5.mp3",
+"q": "冬期 2 スポーツ：文（14）\n（　）の言葉をならべかえて、日本文に合う英文を書きなさい。\nあなたは上手に野球をすることができますか。\n( baseball / you / well / play / basketball / can )\n※使わない言葉が1つあります。文のはじめは大文字にすること。",
+"explanation": "Can を文のはじめに置く。使わないのは basketball。\nつづり・大文字・文の終わりの記号まで合っていれば正解。"
+},
+{
+"id": "teng2b_15",
+"subject": "teng_2b",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "Can you play table tennis well?",
+"sayE": "/audio/touki5en/63cf92fad7.mp3",
+"q": "冬期 2 スポーツ：文（15）\n相手に「あなたは上手に卓球をすることができますか。」とたずねる英文を書きなさい。",
+"explanation": "Can you play 〜 well? の形。\n大文字の C と、最後の「?」もたしかめよう。Can you play ping-pong well? でも正解。"
+},
+{
+"id": "teng3b_01",
+"subject": "teng_3b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"あなたはどこに行きたいですか。",
+"あなたはいつ行きたいですか。",
+"あなたは何がほしいですか。",
+"あなたはどこにいますか。"
+],
+"answer": 0,
+"say": "/audio/touki5en/18f2b770bb.mp3",
+"q": "冬期 3 国：文（1）\n\"Where do you want to go?\" の意味はどれですか？",
+"explanation": "where ＝ どこ、want to go ＝ 行きたい。"
+},
+{
+"id": "teng3b_02",
+"subject": "teng_3b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"わたしはモンゴルに行きたいです。",
+"わたしはモンゴルに行きます。",
+"わたしはモンゴルが好きです。",
+"わたしはモンゴルに行きたくありません。"
+],
+"answer": 0,
+"say": "/audio/touki5en/17c07120cc.mp3",
+"q": "冬期 3 国：文（2）\n\"I want to go to Mongolia.\" の意味はどれですか？",
+"explanation": "want to go to ＋ 場所 ＝ 〜に行きたい。"
+},
+{
+"id": "teng3b_03",
+"subject": "teng_3b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"want to",
+"want",
+"like to be",
+"can"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/5d19b7f77d.mp3",
+"q": "冬期 3 国：文（3）\n（　）に入る言葉をえらびなさい。\nわたしはオーストラリアに行きたいです。\nI (　　) go to Australia.",
+"explanation": "want だけだと「〜がほしい」。want to ＋ 動作 で「〜したい」になる。"
+},
+{
+"id": "teng3b_04",
+"subject": "teng_3b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"in",
+"at",
+"on",
+"to"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/649094592a.mp3",
+"q": "冬期 3 国：文（4）\n（　）に入る言葉をえらびなさい。\nわたしは8月にベトナムに行きたいです。\nI want to go to Vietnam (　　) August.",
+"explanation": "「〜月に」は in ＋ 月の名前。\n時こくは at、曜日は on。"
+},
+{
+"id": "teng3b_05",
+"subject": "teng_3b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"Where",
+"What",
+"When",
+"Who"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/18f2b770bb.mp3",
+"q": "冬期 3 国：文（5）\n（　）に入る言葉をえらびなさい。\nあなたはどこに行きたいですか。\n(　　) do you want to go?",
+"explanation": "Where ＝ どこ、What ＝ 何、When ＝ いつ、Who ＝ だれ。"
+},
+{
+"id": "teng3b_06",
+"subject": "teng_3b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"I want to go to Egypt.",
+"Yes, I do.",
+"It's on the table.",
+"I go to bed at ten."
+],
+"answer": 0,
+"sayE": "/audio/touki5en/53cc324e24.mp3",
+"q": "冬期 3 国：文（6）\n\"Where do you want to go?\" と聞かれました。正しい答え方はどれですか？",
+"explanation": "行きたい場所を聞かれているので I want to go to 〜. で答える。"
+},
+{
+"id": "teng3b_07",
+"subject": "teng_3b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"5月に中国に行きたい",
+"3月に中国に行きたい",
+"5月に日本に行きたい",
+"5時に中国に行きたい"
+],
+"answer": 0,
+"say": "/audio/touki5en/1d0c74aef5.mp3",
+"q": "冬期 3 国：文（7）\n\"I want to go to China in May.\" から分かることはどれですか？",
+"explanation": "May ＝ 5月。3月は March。"
+},
+{
+"id": "teng3b_08",
+"subject": "teng_3b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"I like Korea.",
+"I like korea.",
+"i like Korea.",
+"I like the Korea."
+],
+"answer": 0,
+"sayE": "/audio/touki5en/9bcee856a9.mp3",
+"q": "冬期 3 国：文（8）\n国の名前の書き方が正しい文はどれですか？",
+"explanation": "国の名前と I は、文の途中でもいつも大文字。\nthe をつけるのは the U.K.、the U.S.A. など一部の国だけ。"
+},
+{
+"id": "teng3b_09",
+"subject": "teng_3b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"I want to go to the U.K.",
+"I want to go to U.K.",
+"I want go to the U.K.",
+"I want to go to the U.K.."
+],
+"answer": 0,
+"sayE": "/audio/touki5en/c1ca265305.mp3",
+"q": "冬期 3 国：文（9）\n「わたしはイギリスに行きたいです。」を正しく書いた英文はどれですか？",
+"explanation": "the U.K. の the をわすれない。\n文の最後に来ても「.」は1つだけでよい。"
+},
+{
+"id": "teng3b_10",
+"subject": "teng_3b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"Egypt ― ピラミッド",
+"Mongolia ― コアラ",
+"Vietnam ― ピラミッド",
+"Australia ― 草原のゲル"
+],
+"answer": 0,
+"q": "冬期 3 国：文（10）\n次の国と、有名なものの組み合わせが正しいのはどれですか？",
+"explanation": "エジプトはピラミッド、モンゴルは草原のゲル、オーストラリアはコアラやカンガルーで有名。"
+},
+{
+"id": "teng3b_11",
+"subject": "teng_3b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"April ― 4月",
+"March ― 5月",
+"July ― 6月",
+"August ― 10月"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/457f1e1a14.mp3",
+"q": "冬期 3 国：文（11）\n月の名前と意味の組み合わせが正しいのはどれですか？",
+"explanation": "March 3月／April 4月／May 5月／June 6月／July 7月／August 8月。月の名前も大文字で始める。"
+},
+{
+"id": "teng3b_12",
+"subject": "teng_3b",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "Where do you want to go?",
+"sayE": "/audio/touki5en/18f2b770bb.mp3",
+"q": "冬期 3 国：文（12）\n（　）の言葉をならべかえて、日本文に合う英文を書きなさい。\nあなたはどこに行きたいですか。\n( go / where / want / you / to / what / do )\n※使わない言葉が1つあります。文のはじめは大文字にすること。",
+"explanation": "Where を先に置き、do you をつづける。使わないのは what。\nつづり・大文字・文の終わりの記号まで合っていれば正解。"
+},
+{
+"id": "teng3b_13",
+"subject": "teng_3b",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "I want to go to Korea.",
+"sayE": "/audio/touki5en/02603c5e25.mp3",
+"q": "冬期 3 国：文（13）\n（　）の言葉をならべかえて、日本文に合う英文を書きなさい。\nわたしは韓国に行きたいです。\n( to / Korea / want / I / go / China / to )\n※使わない言葉が1つあります。文のはじめは大文字にすること。",
+"explanation": "to は2回使う（want to と go to）。使わないのは China。\nつづり・大文字・文の終わりの記号まで合っていれば正解。"
+},
+{
+"id": "teng3b_14",
+"subject": "teng_3b",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "I want to go to New Zealand in July.",
+"sayE": "/audio/touki5en/90c41148fa.mp3",
+"q": "冬期 3 国：文（14）\n（　）の言葉をならべかえて、日本文に合う英文を書きなさい。\nわたしは7月にニュージーランドに行きたいです。\n( July / to go to / I / in / New Zealand / at / want )\n※使わない言葉が1つあります。文のはじめは大文字にすること。",
+"explanation": "「7月に」は in July で、文の最後に置く。使わないのは at。\nつづり・大文字・文の終わりの記号まで合っていれば正解。"
+},
+{
+"id": "teng3b_15",
+"subject": "teng_3b",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "I want to go to the U.S.A.",
+"sayE": "/audio/touki5en/7dfb870dea.mp3",
+"q": "冬期 3 国：文（15）\n「わたしはアメリカに行きたいです。」という英文を書きなさい。",
+"explanation": "the U.S.A. の the をわすれずに。最後の「.」は1つでよい。"
+},
+{
+"id": "teng4b_01",
+"subject": "teng_4b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"わたしのハンカチはどこにありますか。",
+"わたしのハンカチは何ですか。",
+"あなたのハンカチはどこにありますか。",
+"これはわたしのハンカチですか。"
+],
+"answer": 0,
+"say": "/audio/touki5en/fcc9c3531d.mp3",
+"q": "冬期 4 日用品と家具：文（1）\n\"Where is my handkerchief?\" の意味はどれですか？",
+"explanation": "Where is 〜? ＝ 〜はどこにありますか。my ＝ わたしの。"
+},
+{
+"id": "teng4b_02",
+"subject": "teng_4b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"on",
+"in",
+"under",
+"by"
+],
+"answer": 0,
+"qImage": "/images/t5e_p_on.svg",
+"sayE": "/audio/touki5en/58dd3c6447.mp3",
+"q": "冬期 4 日用品と家具：文（2）\n絵を見て、（　）に入る言葉をえらびなさい。\nA: Where is my ball?\nB: It's (　　) the table.",
+"explanation": "ボールはテーブルの上にある。on ＝ 〜の上に\nIt's on the table."
+},
+{
+"id": "teng4b_03",
+"subject": "teng_4b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"in",
+"on",
+"under",
+"by"
+],
+"answer": 0,
+"qImage": "/images/t5e_p_in.svg",
+"sayE": "/audio/touki5en/cf3958a2c8.mp3",
+"q": "冬期 4 日用品と家具：文（3）\n絵を見て、（　）に入る言葉をえらびなさい。\nA: Where is my ball?\nB: It's (　　) the box.",
+"explanation": "ボールは箱の中にある。in ＝ 〜の中に\nIt's in the box."
+},
+{
+"id": "teng4b_04",
+"subject": "teng_4b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"under",
+"on",
+"in",
+"by"
+],
+"answer": 0,
+"qImage": "/images/t5e_p_under.svg",
+"sayE": "/audio/touki5en/7dc14f2830.mp3",
+"q": "冬期 4 日用品と家具：文（4）\n絵を見て、（　）に入る言葉をえらびなさい。\nA: Where is my ball?\nB: It's (　　) the table.",
+"explanation": "ボールはテーブルの下にある。under ＝ 〜の下に\nIt's under the table."
+},
+{
+"id": "teng4b_05",
+"subject": "teng_4b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"by",
+"on",
+"in",
+"under"
+],
+"answer": 0,
+"qImage": "/images/t5e_p_by.svg",
+"sayE": "/audio/touki5en/4b36f42773.mp3",
+"q": "冬期 4 日用品と家具：文（5）\n絵を見て、（　）に入る言葉をえらびなさい。\nA: Where is my ball?\nB: It's (　　) the box.",
+"explanation": "ボールは箱のそばにある。by ＝ 〜のそばに\nIt's by the box."
+},
+{
+"id": "teng4b_06",
+"subject": "teng_4b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"それはソファーのそばにあります。",
+"それはソファーの上にあります。",
+"それはソファーの下にあります。",
+"これはソファーです。"
+],
+"answer": 0,
+"say": "/audio/touki5en/1be444a2f0.mp3",
+"q": "冬期 4 日用品と家具：文（6）\n\"It's by the sofa.\" の意味はどれですか？",
+"explanation": "by ＝ 〜のそばに。It's は It is を短くした形。"
+},
+{
+"id": "teng4b_07",
+"subject": "teng_4b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"Where is",
+"What is",
+"Where do",
+"Is it"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/95a4d92b83.mp3",
+"q": "冬期 4 日用品と家具：文（7）\n（　）に入る言葉をえらびなさい。\nわたしのホッチキスはどこにありますか。\n(　　) my stapler?",
+"explanation": "物の場所をたずねるときは Where is 〜?\nWhere do は「どこに〜しますか」とたずねるとき（Where do you want to go?）。"
+},
+{
+"id": "teng4b_08",
+"subject": "teng_4b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"It's in the bag.",
+"Yes, it is.",
+"It's seven thirty.",
+"I want a key."
+],
+"answer": 0,
+"sayE": "/audio/touki5en/61ddc35587.mp3",
+"q": "冬期 4 日用品と家具：文（8）\n\"Where is my key?\" と聞かれました。正しい答え方はどれですか？",
+"explanation": "場所を聞かれているので It's ＋ on・in・by・under ＋ the 〜. で答える。"
+},
+{
+"id": "teng4b_09",
+"subject": "teng_4b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"an",
+"a",
+"two",
+"to"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/2ba5f987c4.mp3",
+"q": "冬期 4 日用品と家具：文（9）\n（　）に入る言葉をえらびなさい。\nわたしは消しゴムがほしいです。\nI want (　　) eraser.",
+"explanation": "eraser は「ア・イ・ウ・エ・オ」に近い音で始まるので an をつける。\na cup、a key、an eraser、an apple"
+},
+{
+"id": "teng4b_10",
+"subject": "teng_4b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"ありがとう。あなたはえんぴつを持っていますか。",
+"ありがとう。わたしのえんぴつはどこですか。",
+"どうぞ。これはえんぴつです。",
+"ありがとう。えんぴつが好きですか。"
+],
+"answer": 0,
+"say": "/audio/touki5en/15a43cc7e5.mp3",
+"q": "冬期 4 日用品と家具：文（10）\n\"Thank you. Do you have a pencil?\" の意味はどれですか？",
+"explanation": "Do you have 〜? ＝ 〜を持っていますか。答えは Yes, I do. ／ No, I don't."
+},
+{
+"id": "teng4b_11",
+"subject": "teng_4b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"テニスをしましょう。",
+"テニスができます。",
+"テニスが好きです。",
+"テニスをしますか。"
+],
+"answer": 0,
+"say": "/audio/touki5en/3cb2c212ba.mp3",
+"q": "冬期 4 日用品と家具：文（11）\n\"Let's play tennis.\" の意味はどれですか？",
+"explanation": "Let's 〜. ＝ 〜しましょう（さそうときの言い方）。"
+},
+{
+"id": "teng4b_12",
+"subject": "teng_4b",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"cap はぼうし、cup はカップ",
+"cap はカップ、cup はぼうし",
+"どちらもぼうし",
+"どちらもカップ"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/783e9b9d6d.mp3",
+"q": "冬期 4 日用品と家具：文（12）\ncap と cup の説明で正しいものはどれですか？",
+"explanation": "a と u の1文字ちがい。発音もにているので、つづりと音をセットで覚えよう。"
+},
+{
+"id": "teng4b_13",
+"subject": "teng_4b",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "Where is my eraser?",
+"sayE": "/audio/touki5en/41b669485e.mp3",
+"q": "冬期 4 日用品と家具：文（13）\n（　）の言葉をならべかえて、日本文に合う英文を書きなさい。\nわたしの消しゴムはどこにありますか。\n( my / is / eraser / when / where )\n※使わない言葉が1つあります。文のはじめは大文字にすること。",
+"explanation": "Where is ＋ my 〜? の順。使わないのは when（いつ）。\nつづり・大文字・文の終わりの記号まで合っていれば正解。"
+},
+{
+"id": "teng4b_14",
+"subject": "teng_4b",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "It's under the chair.",
+"sayE": "/audio/touki5en/04550ce4c1.mp3",
+"q": "冬期 4 日用品と家具：文（14）\n（　）の言葉をならべかえて、日本文に合う英文を書きなさい。\nそれはいすの下にあります。\n( chair / it's / the / on / under )\n※使わない言葉が1つあります。文のはじめは大文字にすること。",
+"explanation": "under the chair ＝ いすの下に。使わないのは on（〜の上に）。\nつづり・大文字・文の終わりの記号まで合っていれば正解。"
+},
+{
+"id": "teng4b_15",
+"subject": "teng_4b",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "It's by the box.",
+"sayE": "/audio/touki5en/4b36f42773.mp3",
+"q": "冬期 4 日用品と家具：文（15）\n（　）の言葉をならべかえて、日本文に合う英文を書きなさい。\nそれは箱のそばにあります。\n( the / by / in / box / it's )\n※使わない言葉が1つあります。文のはじめは大文字にすること。",
+"explanation": "by ＝ 〜のそばに。使わないのは in（〜の中に）。\nつづり・大文字・文の終わりの記号まで合っていれば正解。"
+},
+{
+"id": "teng4b_16",
+"subject": "teng_4b",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "Where is my bag?",
+"sayE": "/audio/touki5en/03b6750bbf.mp3",
+"q": "冬期 4 日用品と家具：文（16）\n「わたしのかばんはどこにありますか。」とたずねる英文を書きなさい。",
+"explanation": "Where is my 〜? の形。短くした Where's my bag? でも正解。"
+},
+{
+"id": "tengr_01",
+"subject": "teng_r",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"4時30分",
+"5時",
+"6時",
+"7時"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/ec14f82470.mp3",
+"q": "冬期 対話文（1）\n対話文を読んで答えなさい。\nLisa: What time is it, Jun?\nJun: It's four thirty.\nLisa: I usually go home at five. How about you?\nJun: I usually go home at six. I sometimes walk my dog at seven.\n\n今、何時ですか？",
+"explanation": "純が It's four thirty. と答えている。\n\n【意味】\nリサ：何時ですか、純。\n純：4時30分です。\nリサ：わたしはふだん5時に家に帰ります。あなたはどうですか。\n純：ふだん6時に家に帰ります。ときどき7時にイヌの散歩をします。"
+},
+{
+"id": "tengr_02",
+"subject": "teng_r",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"○",
+"×"
+],
+"answer": 0,
+"keepOrder": true,
+"sayE": "/audio/touki5en/ec14f82470.mp3",
+"q": "冬期 対話文（2）\n対話文を読んで答えなさい。\nLisa: What time is it, Jun?\nJun: It's four thirty.\nLisa: I usually go home at five. How about you?\nJun: I usually go home at six. I sometimes walk my dog at seven.\n\n内容と合っていれば○、合っていなければ×をえらびなさい。\n「リサはふだん5時に家に帰る。」",
+"explanation": "I usually go home at five. と言っている。\n\n【意味】\nリサ：何時ですか、純。\n純：4時30分です。\nリサ：わたしはふだん5時に家に帰ります。あなたはどうですか。\n純：ふだん6時に家に帰ります。ときどき7時にイヌの散歩をします。"
+},
+{
+"id": "tengr_03",
+"subject": "teng_r",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"○",
+"×"
+],
+"answer": 1,
+"keepOrder": true,
+"sayE": "/audio/touki5en/ec14f82470.mp3",
+"q": "冬期 対話文（3）\n対話文を読んで答えなさい。\nLisa: What time is it, Jun?\nJun: It's four thirty.\nLisa: I usually go home at five. How about you?\nJun: I usually go home at six. I sometimes walk my dog at seven.\n\n内容と合っていれば○、合っていなければ×をえらびなさい。\n「純はいつも7時にイヌの散歩をする。」",
+"explanation": "sometimes ＝ ときどき。「いつも」は always なので×。\n\n【意味】\nリサ：何時ですか、純。\n純：4時30分です。\nリサ：わたしはふだん5時に家に帰ります。あなたはどうですか。\n純：ふだん6時に家に帰ります。ときどき7時にイヌの散歩をします。"
+},
+{
+"id": "tengr_04",
+"subject": "teng_r",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"卓球",
+"バドミントン",
+"バレーボール",
+"テニス"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/0e75ffce8e.mp3",
+"q": "冬期 対話文（4）\n対話文を読んで答えなさい。\nMia: I can play badminton well. Can you play badminton, Ryo?\nRyo: No, I can't. I can play table tennis well.\nMia: Great! I can't play table tennis. I like volleyball, too.\n\n亮が上手にできるスポーツはどれですか？",
+"explanation": "I can play table tennis well. と言っている。\n\n【意味】\nミア：わたしは上手にバドミントンができます。亮、あなたはバドミントンができますか。\n亮：いいえ、できません。ぼくは上手に卓球ができます。\nミア：すごい。わたしは卓球ができません。バレーボールも好きです。"
+},
+{
+"id": "tengr_05",
+"subject": "teng_r",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"卓球",
+"バドミントン",
+"バレーボール",
+"ホッケー"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/0e75ffce8e.mp3",
+"q": "冬期 対話文（5）\n対話文を読んで答えなさい。\nMia: I can play badminton well. Can you play badminton, Ryo?\nRyo: No, I can't. I can play table tennis well.\nMia: Great! I can't play table tennis. I like volleyball, too.\n\nミアができないスポーツはどれですか？",
+"explanation": "I can't play table tennis. と言っている。\n\n【意味】\nミア：わたしは上手にバドミントンができます。亮、あなたはバドミントンができますか。\n亮：いいえ、できません。ぼくは上手に卓球ができます。\nミア：すごい。わたしは卓球ができません。バレーボールも好きです。"
+},
+{
+"id": "tengr_06",
+"subject": "teng_r",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"○",
+"×"
+],
+"answer": 0,
+"keepOrder": true,
+"sayE": "/audio/touki5en/0e75ffce8e.mp3",
+"q": "冬期 対話文（6）\n対話文を読んで答えなさい。\nMia: I can play badminton well. Can you play badminton, Ryo?\nRyo: No, I can't. I can play table tennis well.\nMia: Great! I can't play table tennis. I like volleyball, too.\n\n内容と合っていれば○、合っていなければ×をえらびなさい。\n「ミアはバレーボールが好きだ。」",
+"explanation": "I like volleyball, too. の too は「〜も」。バレーボールも好きと言っている。\n\n【意味】\nミア：わたしは上手にバドミントンができます。亮、あなたはバドミントンができますか。\n亮：いいえ、できません。ぼくは上手に卓球ができます。\nミア：すごい。わたしは卓球ができません。バレーボールも好きです。"
+},
+{
+"id": "tengr_07",
+"subject": "teng_r",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"オーストラリア",
+"中国",
+"エジプト",
+"アメリカ"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/c38a859d96.mp3",
+"q": "冬期 対話文（7）\n対話文を読んで答えなさい。\nBen: Where do you want to go, Aya?\nAya: I want to go to Australia. I like koalas. How about you?\nBen: I want to go to China in July.\nAya: Do you like pandas?\nBen: Yes, I do.\n\nあやが行きたい国はどこですか？",
+"explanation": "I want to go to Australia. と言っている。\n\n【意味】\nベン：あなたはどこに行きたいですか、あや。\nあや：オーストラリアに行きたいです。コアラが好きです。あなたは？\nベン：ぼくは7月に中国に行きたいです。\nあや：パンダは好きですか。\nベン：はい、好きです。"
+},
+{
+"id": "tengr_08",
+"subject": "teng_r",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"7月",
+"6月",
+"4月",
+"1月"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/c38a859d96.mp3",
+"q": "冬期 対話文（8）\n対話文を読んで答えなさい。\nBen: Where do you want to go, Aya?\nAya: I want to go to Australia. I like koalas. How about you?\nBen: I want to go to China in July.\nAya: Do you like pandas?\nBen: Yes, I do.\n\nベンはいつ中国に行きたいと言っていますか？",
+"explanation": "in July ＝ 7月に。June（6月）とまちがえない。\n\n【意味】\nベン：あなたはどこに行きたいですか、あや。\nあや：オーストラリアに行きたいです。コアラが好きです。あなたは？\nベン：ぼくは7月に中国に行きたいです。\nあや：パンダは好きですか。\nベン：はい、好きです。"
+},
+{
+"id": "tengr_09",
+"subject": "teng_r",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"パンダ",
+"コアラ",
+"イヌ",
+"ネコ"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/c38a859d96.mp3",
+"q": "冬期 対話文（9）\n対話文を読んで答えなさい。\nBen: Where do you want to go, Aya?\nAya: I want to go to Australia. I like koalas. How about you?\nBen: I want to go to China in July.\nAya: Do you like pandas?\nBen: Yes, I do.\n\nベンが好きな動物はどれですか？",
+"explanation": "Do you like pandas? に Yes, I do. と答えている。\n\n【意味】\nベン：あなたはどこに行きたいですか、あや。\nあや：オーストラリアに行きたいです。コアラが好きです。あなたは？\nベン：ぼくは7月に中国に行きたいです。\nあや：パンダは好きですか。\nベン：はい、好きです。"
+},
+{
+"id": "tengr_10",
+"subject": "teng_r",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"つくえの下",
+"つくえの上",
+"かばんの中",
+"かばんのそば"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/e3b5adf0a4.mp3",
+"q": "冬期 対話文（10）\n対話文を読んで答えなさい。\nYui: Where is my cap, Sam?\nSam: It's under the desk.\nYui: Thank you. Do you have a ball?\nSam: Yes, I do. It's in the bag.\nYui: Let's play dodgeball!\n\nゆいのぼうしはどこにありますか？",
+"explanation": "under the desk ＝ つくえの下。\n\n【意味】\nゆい：わたしのぼうしはどこですか、サム。\nサム：つくえの下です。\nゆい：ありがとう。ボールを持っていますか。\nサム：はい、持っています。かばんの中です。\nゆい：ドッジボールをしましょう。"
+},
+{
+"id": "tengr_11",
+"subject": "teng_r",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"かばんの中",
+"つくえの下",
+"箱の中",
+"かばんの上"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/e3b5adf0a4.mp3",
+"q": "冬期 対話文（11）\n対話文を読んで答えなさい。\nYui: Where is my cap, Sam?\nSam: It's under the desk.\nYui: Thank you. Do you have a ball?\nSam: Yes, I do. It's in the bag.\nYui: Let's play dodgeball!\n\nサムのボールはどこにありますか？",
+"explanation": "It's in the bag. と言っている。\n\n【意味】\nゆい：わたしのぼうしはどこですか、サム。\nサム：つくえの下です。\nゆい：ありがとう。ボールを持っていますか。\nサム：はい、持っています。かばんの中です。\nゆい：ドッジボールをしましょう。"
+},
+{
+"id": "tengr_12",
+"subject": "teng_r",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"ドッジボール",
+"野球",
+"サッカー",
+"宿題"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/e3b5adf0a4.mp3",
+"q": "冬期 対話文（12）\n対話文を読んで答えなさい。\nYui: Where is my cap, Sam?\nSam: It's under the desk.\nYui: Thank you. Do you have a ball?\nSam: Yes, I do. It's in the bag.\nYui: Let's play dodgeball!\n\n2人はこれから何をしますか？",
+"explanation": "Let's play dodgeball! ＝ ドッジボールをしましょう。\n\n【意味】\nゆい：わたしのぼうしはどこですか、サム。\nサム：つくえの下です。\nゆい：ありがとう。ボールを持っていますか。\nサム：はい、持っています。かばんの中です。\nゆい：ドッジボールをしましょう。"
+},
+{
+"id": "tengs_01",
+"subject": "teng_s",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"is it",
+"do you",
+"are you",
+"can it"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/67e07d17d4.mp3",
+"q": "冬期 総合問題（1）\n「何時ですか。」になるように、（　）に入る言葉をえらびなさい。\nWhat time (　　)?",
+"explanation": "What time is it? ＝ 何時ですか。"
+},
+{
+"id": "tengs_02",
+"subject": "teng_s",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"What time",
+"Where",
+"Can",
+"What"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/da9172135e.mp3",
+"q": "冬期 総合問題（2）\n「あなたは何時にねますか。」になるように、（　）に入る言葉をえらびなさい。\n(　　) do you go to bed?",
+"explanation": "What time do you 〜? ＝ 何時に〜しますか。"
+},
+{
+"id": "tengs_03",
+"subject": "teng_s",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"Do you",
+"Are you",
+"Where is",
+"Can"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/c0f98f8d7b.mp3",
+"q": "冬期 総合問題（3）\n「あなたはハンカチを持っていますか。」になるように、（　）に入る言葉をえらびなさい。\n(　　) have a handkerchief?",
+"explanation": "Do you have 〜? ＝ 〜を持っていますか。"
+},
+{
+"id": "tengs_04",
+"subject": "teng_s",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"I eat breakfast at seven.",
+"I can eat breakfast.",
+"It's on the table.",
+"I like breakfast."
+],
+"answer": 0,
+"sayE": "/audio/touki5en/e909c28894.mp3",
+"q": "冬期 総合問題（4）\n対話が成り立つように、（　）に入る文をえらびなさい。\nA: What time do you eat breakfast?\nB: (　　　　)",
+"explanation": "何時かを聞かれているので、at ＋ 時こく のある文で答える。"
+},
+{
+"id": "tengs_05",
+"subject": "teng_s",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"Where is my bag?",
+"What time is it?",
+"Do you like my bag?",
+"Where do you want to go?"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/03b6750bbf.mp3",
+"q": "冬期 総合問題（5）\n対話が成り立つように、（　）に入る文をえらびなさい。\nA: (　　　　)\nB: It's by the sofa.",
+"explanation": "by the sofa（ソファーのそば）と場所を答えているので、Where is 〜? とたずねている。"
+},
+{
+"id": "tengs_06",
+"subject": "teng_s",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"I want to go to Vietnam.",
+"It's in the U.K.",
+"Yes, I can.",
+"I get up at six."
+],
+"answer": 0,
+"sayE": "/audio/touki5en/4de6f339fc.mp3",
+"q": "冬期 総合問題（6）\n対話が成り立つように、（　）に入る文をえらびなさい。\nA: I want to go to the U.K. How about you?\nB: (　　　　)",
+"explanation": "How about you? は「あなたはどこに行きたい？」という意味になる。"
+},
+{
+"id": "tengs_07",
+"subject": "teng_s",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"① at　② in",
+"① in　② at",
+"① on　② in",
+"① at　② on"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/d5633340ad.mp3",
+"q": "冬期 総合問題（7）\n（　）に入る言葉の組み合わせで正しいのはどれですか？\nI go to bed (①) nine.\nI want to go to Egypt (②) April.",
+"explanation": "時こくは at、月は in。"
+},
+{
+"id": "tengs_08",
+"subject": "teng_s",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"I can't play hockey well.",
+"I don't like hockey.",
+"I can play hockey well.",
+"Can you play hockey well?"
+],
+"answer": 0,
+"sayE": "/audio/touki5en/30618b75b3.mp3",
+"q": "冬期 総合問題（8）\n日本文に合う英文はどれですか？\nわたしは上手にホッケーをすることができません。",
+"explanation": "「〜することができません」は can't。"
+},
+{
+"id": "tengs_09",
+"subject": "teng_s",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"I want to go to Japan in May.",
+"I want to go to japan in May.",
+"i want to go to Japan in May.",
+"I want to go to Japan in may."
+],
+"answer": 0,
+"sayE": "/audio/touki5en/e51fec6e51.mp3",
+"q": "冬期 総合問題（9）\n次の文のうち、大文字・小文字の使い方が正しいのはどれですか？",
+"explanation": "文のはじめ・I・国の名前・月の名前は大文字で始める。"
+},
+{
+"id": "tengs_10",
+"subject": "teng_s",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"stapler",
+"soccer",
+"hockey",
+"badminton"
+],
+"answer": 0,
+"q": "冬期 総合問題（10）\n1つだけ仲間がちがう言葉はどれですか？",
+"explanation": "stapler（ホッチキス）だけが文ぼうぐ。ほかはスポーツ。"
+},
+{
+"id": "tengs_11",
+"subject": "teng_s",
+"month": "eikoh_202701",
+"type": "choice",
+"options": [
+"key",
+"China",
+"Egypt",
+"Korea"
+],
+"answer": 0,
+"q": "冬期 総合問題（11）\n1つだけ仲間がちがう言葉はどれですか？",
+"explanation": "key（かぎ）だけが物の名前。ほかは国の名前。"
+},
+{
+"id": "tengs_12",
+"subject": "teng_s",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "I usually do my homework at eight.",
+"sayE": "/audio/touki5en/047f4e9483.mp3",
+"q": "冬期 総合問題（12）\n（　）の言葉をならべかえて、日本文に合う英文を書きなさい。\nわたしはふだん8時に宿題をします。\n( homework / usually / I / eight / my / at / do / in )\n※使わない言葉が1つあります。文のはじめは大文字にすること。",
+"explanation": "時こくには at を使う。使わないのは in。\nつづり・大文字・文の終わりの記号まで合っていれば正解。"
+},
+{
+"id": "tengs_13",
+"subject": "teng_s",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "I want to go to China in April.",
+"sayE": "/audio/touki5en/05081d6f23.mp3",
+"q": "冬期 総合問題（13）\n（　）の言葉をならべかえて、日本文に合う英文を書きなさい。\nわたしは4月に中国に行きたいです。\n( to / April / go / China / want / I / on / to / in )\n※使わない言葉が1つあります。文のはじめは大文字にすること。",
+"explanation": "to は2回使う。月には in を使うので、使わないのは on。\nつづり・大文字・文の終わりの記号まで合っていれば正解。"
+},
+{
+"id": "tengs_14",
+"subject": "teng_s",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "Where is my cap?",
+"sayE": "/audio/touki5en/79044c4f16.mp3",
+"q": "冬期 総合問題（14）\n（　）の言葉をならべかえて、日本文に合う英文を書きなさい。\nわたしのぼうしはどこにありますか。\n( cap / where / my / cup / is )\n※使わない言葉が1つあります。文のはじめは大文字にすること。",
+"explanation": "ぼうしは cap。使わないのは cup（カップ）。\nつづり・大文字・文の終わりの記号まで合っていれば正解。"
+},
+{
+"id": "tengs_15",
+"subject": "teng_s",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "Where do you want to go?",
+"sayE": "/audio/touki5en/18f2b770bb.mp3",
+"q": "冬期 総合問題（15）\n相手に、どこに行きたいかをたずねる英文を書きなさい。",
+"explanation": "Where do you want to go? ＝ あなたはどこに行きたいですか。"
+},
+{
+"id": "tengs_16",
+"subject": "teng_s",
+"month": "eikoh_202701",
+"type": "selfjudge",
+"answer": "What time do you get up?",
+"sayE": "/audio/touki5en/4afc2d69f9.mp3",
+"q": "冬期 総合問題（16）\n相手に、何時に起きるかをたずねる英文を書きなさい。",
+"explanation": "What time do you get up? ＝ あなたは何時に起きますか。"
 }
 ]

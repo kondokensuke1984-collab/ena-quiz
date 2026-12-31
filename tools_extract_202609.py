@@ -82,10 +82,10 @@ os.remove(js4)
 school_all = json.loads(out4.stdout)
 school_count = {}
 for m in school_months:
-    qs_m = [q for q in school_all if q['month'] == m]
+    qs_m = [q for q in school_all if q['month'] == m and not q.get('listen')]   # きいて答える問題（英語）は クエストに 音のボタンが ないので 出さない
     used = {q['subject'] for q in qs_m}
     # 月のついた単元＋問題が使っている月なし単元（栄光の「英語」など）
-    su_m = {k: v for k, v in all_subjects.items() if v.get('month') == m or (k in used and not v.get('month'))}
+    su_m = {k: v for k, v in all_subjects.items() if (v.get('month') == m and not v.get('listenOnly')) or (k in used and not v.get('month'))}
     school_count[m] = (len(qs_m), len(su_m))
     with open(os.path.join(ROOT, f'data/questions_{m}.json'), 'w', encoding='utf-8') as f:
         json.dump(qs_m, f, ensure_ascii=False, indent=0)

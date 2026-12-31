@@ -26,7 +26,7 @@ cut=lambda s:re.sub(re.escape(A)+r'.*?'+re.escape(Z)+r'\n','',s,flags=re.S)
 def put(s,head,end,ls): i=s.index(head); e=s.index(end,i)+1; return s[:e]+'\n'.join(ls)+'\n'+s[e:]
 p=os.path.join(R,'index.html'); h=cut(open(p,encoding='utf-8').read())
 h=put(h,'const SUBJECTS = {','\n};',subj); h=put(h,'const QUESTIONS = [','\n];',qs)
-for o,w in [("desc: '冬期講習（算数：分数・平均・速さ・面積・総合問題）と、割合と百分率'","desc: '冬期講習（算数・国語）と、割合と百分率'"),("'eikoh_202701':   { sansu: 'chita' }","'eikoh_202701':   { kokugo: 'shiba', sansu: 'chita' }")]:
+for o,w in [("desc: '冬期講習（算数：分数・平均・速さ・面積・総合問題）と、割合と百分率'","desc: '冬期講習（算数・国語・英語）と、割合と百分率'"),("'eikoh_202701':   { sansu: 'chita' }","'eikoh_202701':   { kokugo: 'shiba', sansu: 'chita', eigo: 'leo' }")]:
     if w not in h: assert h.count(o)==1,o; h=h.replace(o,w)
 open(p,'w',encoding='utf-8').write(h)
 p=os.path.join(R,'js/passage.js'); s=cut(open(p,encoding='utf-8').read())

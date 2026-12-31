@@ -639,7 +639,10 @@ function parseAnsVal(s) {
 }
 function checkInputAns(user, q) {
   const u = parseAnsVal(user), c = parseAnsVal(q.answer);
-  if (u === null || c === null) return toHalf(user).trim() === String(q.answer).trim();
+  if (u === null || c === null) {   // 文字の答え：全角・空白の ちがいは ゆるす（クイズの checkInputAnswer と同じ）
+    const n = s => String(s).normalize('NFKC').replace(/\s/g, '');
+    return n(user) === n(q.answer);
+  }
   if (Math.abs(u - c) > 1e-6) return false;
   if (q.mustReduce) {
     const m = toHalf(user).trim().replace(/と/g, ' ').replace(/\s+/g, ' ').match(/^(?:(\d+) )?(\d+)\/(\d+)$/);
@@ -1075,9 +1078,10 @@ function renderQuestion() {
   const a = document.getElementById('a-area');
   if (q.type === 'input') {
     const frac = String(q.answer).includes('/');
+    const moji = parseAnsVal(q.answer) === null;   // 英単語・読みがななど 文字の答えは 文字の キーボードを 出す
     a.innerHTML =
-      '<input id="in-input" type="text" inputmode="' + (frac ? 'text' : 'decimal') + '" autocomplete="off" ' +
-        'placeholder="' + (frac ? '例）1と1/4 や 5/4' : 'こたえ（数字）') + '" ' +
+      '<input id="in-input" type="text" inputmode="' + (frac || moji ? 'text' : 'decimal') + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ' +
+        'placeholder="' + (frac ? '例）1と1/4 や 5/4' : moji ? 'こたえ' : 'こたえ（数字）') + '" ' +
         'style="width:100%; border:2px solid var(--line); border-radius:12px; padding:12px; font-size:17px; font-weight:700;" ' +
         'onkeydown="if(event.key===\'Enter\')answerInput()">' +
       '<div style="display:flex; gap:8px; margin-top:8px;">' +

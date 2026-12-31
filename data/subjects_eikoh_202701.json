@@ -310,5 +310,93 @@
 "category": "kokugo",
 "month": "eikoh_202701",
 "parent": "touki_kok"
+},
+"touki_eng": {
+"label": "冬期講習",
+"icon": "🎿",
+"tag": "tag-touki",
+"category": "eigo",
+"month": "eikoh_202701",
+"isGroup": true
+},
+"teng_1t": {
+"label": "1 一日の生活：単語",
+"icon": "⏰",
+"tag": "tag-touki",
+"category": "eigo",
+"month": "eikoh_202701",
+"parent": "touki_eng"
+},
+"teng_1b": {
+"label": "1 一日の生活：文",
+"icon": "⏰",
+"tag": "tag-touki",
+"category": "eigo",
+"month": "eikoh_202701",
+"parent": "touki_eng"
+},
+"teng_2t": {
+"label": "2 スポーツ：単語",
+"icon": "⚽",
+"tag": "tag-touki",
+"category": "eigo",
+"month": "eikoh_202701",
+"parent": "touki_eng"
+},
+"teng_2b": {
+"label": "2 スポーツ：文",
+"icon": "⚽",
+"tag": "tag-touki",
+"category": "eigo",
+"month": "eikoh_202701",
+"parent": "touki_eng"
+},
+"teng_3t": {
+"label": "3 国：単語",
+"icon": "🌏",
+"tag": "tag-touki",
+"category": "eigo",
+"month": "eikoh_202701",
+"parent": "touki_eng"
+},
+"teng_3b": {
+"label": "3 国：文",
+"icon": "🌏",
+"tag": "tag-touki",
+"category": "eigo",
+"month": "eikoh_202701",
+"parent": "touki_eng"
+},
+"teng_4t": {
+"label": "4 日用品と家具：単語",
+"icon": "👜",
+"tag": "tag-touki",
+"category": "eigo",
+"month": "eikoh_202701",
+"parent": "touki_eng"
+},
+"teng_4b": {
+"label": "4 日用品と家具：文",
+"icon": "👜",
+"tag": "tag-touki",
+"category": "eigo",
+"month": "eikoh_202701",
+"parent": "touki_eng"
+},
+"teng_r": {
+"label": "対話文",
+"icon": "💬",
+"tag": "tag-touki",
+"category": "eigo",
+"month": "eikoh_202701",
+"parent": "touki_eng"
+},
+"teng_s": {
+"label": "総合問題",
+"icon": "🏁",
+"tag": "tag-touki",
+"category": "eigo",
+"month": "eikoh_202701",
+"parent": "touki_eng"
 }
 }
