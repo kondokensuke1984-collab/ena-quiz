@@ -520,5 +520,229 @@
 "category": "sansu",
 "month": "202701",
 "parent": "hayasa12b"
+},
+"t4_san": {
+"label": "冬期講習",
+"icon": "⛄",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "202701",
+"isGroup": true
+},
+"t4_s1": {
+"label": "1 速さと単位",
+"icon": "🚗",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "202701",
+"parent": "t4_san"
+},
+"t4_s2": {
+"label": "2 道のり・時間",
+"icon": "⏱️",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "202701",
+"parent": "t4_san"
+},
+"t4_s3": {
+"label": "3 面積と角",
+"icon": "🔺",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "202701",
+"parent": "t4_san"
+},
+"t4_s4": {
+"label": "4 円とおうぎ形",
+"icon": "🍕",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "202701",
+"parent": "t4_san"
+},
+"t4_s5": {
+"label": "5 角柱",
+"icon": "🧊",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "202701",
+"parent": "t4_san"
+},
+"t4_s6": {
+"label": "6 円柱・円すい",
+"icon": "🍦",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "202701",
+"parent": "t4_san"
+},
+"t4_s7": {
+"label": "7 分配算・年令算",
+"icon": "👨‍👧",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "202701",
+"parent": "t4_san"
+},
+"t4_s8": {
+"label": "8 割合",
+"icon": "📊",
+"tag": "tag-touki",
+"category": "sansu",
+"month": "202701",
+"parent": "t4_san"
+},
+"t4_rik": {
+"label": "冬期講習",
+"icon": "⛄",
+"tag": "tag-touki",
+"category": "rika",
+"month": "202701",
+"isGroup": true
+},
+"t4_r1": {
+"label": "1 植物",
+"icon": "🌼",
+"tag": "tag-touki",
+"category": "rika",
+"month": "202701",
+"parent": "t4_rik"
+},
+"t4_r2": {
+"label": "2 天気",
+"icon": "🌤️",
+"tag": "tag-touki",
+"category": "rika",
+"month": "202701",
+"parent": "t4_rik"
+},
+"t4_r3": {
+"label": "3 電流",
+"icon": "💡",
+"tag": "tag-touki",
+"category": "rika",
+"month": "202701",
+"parent": "t4_rik"
+},
+"t4_r4": {
+"label": "4 ふり子",
+"icon": "🕰️",
+"tag": "tag-touki",
+"category": "rika",
+"month": "202701",
+"parent": "t4_rik"
+},
+"t4_sha": {
+"label": "冬期講習",
+"icon": "⛄",
+"tag": "tag-touki",
+"category": "shakai",
+"month": "202701",
+"isGroup": true
+},
+"t4_h1": {
+"label": "1 日本の農業",
+"icon": "🌾",
+"tag": "tag-touki",
+"category": "shakai",
+"month": "202701",
+"parent": "t4_sha"
+},
+"t4_h2": {
+"label": "2 日本の工業",
+"icon": "🏭",
+"tag": "tag-touki",
+"category": "shakai",
+"month": "202701",
+"parent": "t4_sha"
+},
+"t4_h3": {
+"label": "3 国内の交通",
+"icon": "🚄",
+"tag": "tag-touki",
+"category": "shakai",
+"month": "202701",
+"parent": "t4_sha"
+},
+"t4_h4": {
+"label": "4 日本の貿易",
+"icon": "🚢",
+"tag": "tag-touki",
+"category": "shakai",
+"month": "202701",
+"parent": "t4_sha"
+},
+"t4_kok": {
+"label": "冬期講習",
+"icon": "⛄",
+"tag": "tag-touki",
+"category": "kokugo",
+"month": "202701",
+"isGroup": true
+},
+"t4_k1": {
+"label": "1 指示語・接続語",
+"icon": "👉",
+"tag": "tag-touki",
+"category": "kokugo",
+"month": "202701",
+"parent": "t4_kok"
+},
+"t4_k2": {
+"label": "2 段落の構成",
+"icon": "🧱",
+"tag": "tag-touki",
+"category": "kokugo",
+"month": "202701",
+"parent": "t4_kok"
+},
+"t4_k3": {
+"label": "3 品詞",
+"icon": "🏷️",
+"tag": "tag-touki",
+"category": "kokugo",
+"month": "202701",
+"parent": "t4_kok"
+},
+"t4_k4": {
+"label": "4 場面",
+"icon": "🎬",
+"tag": "tag-touki",
+"category": "kokugo",
+"month": "202701",
+"parent": "t4_kok"
+},
+"t4_k5": {
+"label": "5 心情の変化",
+"icon": "💗",
+"tag": "tag-touki",
+"category": "kokugo",
+"month": "202701",
+"parent": "t4_kok"
+},
+"t4_k6": {
+"label": "6 文の型・接続語",
+"icon": "🔗",
+"tag": "tag-touki",
+"category": "kokugo",
+"month": "202701",
+"parent": "t4_kok"
+},
+"t4_k7": {
+"label": "7 要旨",
+"icon": "🎯",
+"tag": "tag-touki",
+"category": "kokugo",
+"month": "202701",
+"parent": "t4_kok"
+},
+"t4_k8": {
+"label": "8 和語・ことわざ",
+"icon": "🍵",
+"tag": "tag-touki",
+"category": "kokugo",
+"month": "202701",
+"parent": "t4_kok"
 }
 }
