@@ -28693,6 +28693,28 @@ const CAT_CHARS = {
     ],
   },
 
+  fumi: {
+    title:    '📜 ヤギのフミ',
+    short:    'フミ',
+    render:   (lv, fill, size, o) => renderGoatSVG(lv, fill, size, o),
+    phases:   ['🥚','🐐','🎴','🖌️','📖'],
+    shard:    '📜 ことばの かけら',
+    complete: 'ぜんぶ完璧！ことばも どっかいも ばっちりだよ🐐',
+    grew:     d => `🐐 新しい問題が${d}問！また いっしょに よもう`,
+    grewNew:  d => `🆕 新しい問題が${d}問ふえたよ！`,
+    starKick: '🐐 ぜんぶ完璧！',
+    starSub:  'せつぞくご・ひんし・ことわざ・どっかいが わかったよ！',
+    dexNote:  'をぜんぶ完璧にするたびに、フミに★が1つ増えるよ！',
+    levels: [
+      { ratio:0,    name:'たまごのフミ', hint:'かみの うえで、ねむっているよ' },
+      { ratio:0.12, name:'こヤギのフミ', hint:'おてがみを たべちゃ だめだよ。よむんだよ！' },
+      { ratio:0.30, name:'かるためいじんフミ', hint:'「さるも きから おちる」に にた ことわざは？ かっぱの かわながれ！' },
+      { ratio:0.53, name:'ふでつかいフミ', hint:'「だから」「しかし」…つなぐ ことばで、つぎの ぶんが わかる' },
+      { ratio:0.76, name:'どくしょはかせフミ', hint:'「たいせつなのは」の あとに、いいたいことが かくれているよ' },
+      { ratio:1.00, name:'ことばの王フミ', hint:'かんむりをかぶった、ことばと どっかいの マスター！' },
+    ],
+  },
+
   minamo: {
     title:    '🦩 フラミンゴのミナモ',
     short:    'ミナモ',
@@ -28884,7 +28906,7 @@ const MONTH_CAT_PET = {
   '202610': { shakai: 'momo',  rika: 'tsukimi', kokugo: 'kotoha', sansu: 'yuuka' },
   '202611': { shakai: 'mokuta', rika: 'mogu', sansu: 'madoka' },
   '202612': { shakai: 'tetsumaru', rika: 'shizuku', sansu: 'hayate' },
-  '202701': { shakai: 'kururu', rika: 'hibiki', sansu: 'minamo' },
+  '202701': { shakai: 'kururu', rika: 'hibiki', kokugo: 'fumi', sansu: 'minamo' },
   'g2_kuku':  { sansu: 'piyota' },
   'g2_sansu': { sansu: 'kamekichi_g2' },
   'g2_kanji': { kokugo: 'chuuko' },
@@ -31542,6 +31564,68 @@ function renderFlamingoSVG(level, fillPct, size, opts) {
       <path d="M92 91 Q100 87 108 91 Q110 101 103 109 Q97 111 95 104 Q91 98 92 91 Z" fill="${c.beak}" stroke="${c.line}" stroke-width="1.800" stroke-linejoin="round"/>
       <path d="M95 102 Q102 99 107 101 Q106 106 103 109 Q97 111 95 104 Z" fill="${c.tip}"/>
       ${graph}${crown}${cones}${tank}`;
+  }
+  return petWrapSVG(L, size, bg, deco, body);
+}
+
+function renderGoatSVG(level, fillPct, size, opts) {
+  opts = opts || {};
+  const sil = !!opts.silhouette, L = Math.max(1, level | 0);
+  const pal = { fur:'#fffdf5', furDark:'#e7dfc8', horn:'#d6a45c', hornDark:'#92602a', muzzle:'#fde4d3', nose:'#c2705a', ear:'#fbcfc0', line:'#4a3728', eye:'#1c1917', blush:'#fb7185', hoof:'#6b4f3a',
+                scarf:'#4f46e5', scarfDark:'#312e81', card:'#ffffff', cardEdge:'#16a34a', ink:'#1f2937', red:'#dc2626', brush:'#b45309', book:'#6366f1', bookDark:'#3730a3', page:'#fffbeb', crown:'#fbbf24', star:'#fde68a', egg:'#fdf6e3', spot:'#e9d8b4' };
+  const c = sil ? petSilPalette(pal) : pal;
+  const bg = petRingBG(fillPct, '#818cf8', sil);
+  const deco = petCommonDeco(L, opts.stars, c.star, sil);
+  let body;
+  if (L === 1) {
+    body = petEggBody(c, `
+      <path d="M88 80 Q80 64 68 66 Q74 76 80 86 Z M112 80 Q120 64 132 66 Q126 76 120 86 Z" fill="${c.horn}" stroke="${c.hornDark}" stroke-width="2.4" stroke-linejoin="round"/>`);
+  } else {
+    // Lv3 ことわざかるた・Lv4 ふで・Lv5 本
+    const karuta = L >= 3 ? `<g transform="rotate(-10 40 140)">
+        <rect x="24" y="116" width="32" height="44" rx="3" fill="${c.card}" stroke="${c.cardEdge}" stroke-width="3.4"/>
+        <circle cx="47" cy="126" r="5" fill="none" stroke="${c.red}" stroke-width="1.8"/>
+        <path d="M33 124 v28 M40 134 v18 M47 137 v11" stroke="${c.ink}" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="5 3"/>
+      </g>` : '';
+    const brush = L >= 4 ? `<g transform="rotate(14 160 122)">
+        <path d="M160 82 V128" stroke="${c.brush}" stroke-width="6" stroke-linecap="round"/>
+        <path d="M154.500 126 h11 v6 h-11 z" fill="${c.crown}" stroke="${c.line}" stroke-width="1.4"/>
+        <path d="M154.500 132 h11 Q167 143 160 152 Q153 143 154.500 132 Z" fill="${c.ink}" stroke="${c.line}" stroke-width="1.4" stroke-linejoin="round"/>
+      </g>` : '';
+    const book = L >= 5 ? `<g>
+        <path d="M74 158 L100 163 L126 158 V184 L100 189 L74 184 Z" fill="${c.book}" stroke="${c.bookDark}" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M78 156 Q90 154 100 160 Q110 154 122 156 V180 Q110 178 100 184 Q90 178 78 180 Z" fill="${c.page}" stroke="${c.line}" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M100 160 V184" stroke="${c.line}" stroke-width="1.4"/>
+        <path d="M84 162 v12 M90 163 v13 M110 163 v13 M116 162 v12" stroke="${c.ink}" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+      </g>` : '';
+    const crown = L >= 6 ? `<path d="M85 60 L87 42 L95 53 L100 38 L105 53 L113 42 L115 60 Z" fill="${c.crown}" stroke="${c.line}" stroke-width="1.8" stroke-linejoin="round"/>` : '';
+    body = `
+      <path d="M132 150 q12 -8 14 2 q-4 8 -14 8" fill="${c.fur}" stroke="${c.line}" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M80 168 h15 v17 h-15 z M105 168 h15 v17 h-15 z" fill="${c.fur}" stroke="${c.line}" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M80 179 h15 v8 h-15 z M105 179 h15 v8 h-15 z" fill="${c.hoof}" stroke="${c.line}" stroke-width="2.2" stroke-linejoin="round"/>
+      <ellipse cx="100" cy="149" rx="35" ry="29" fill="${c.fur}" stroke="${c.line}" stroke-width="3"/>
+      <path d="M72 138 Q58 142 56 152" fill="none" stroke="${c.line}" stroke-width="15" stroke-linecap="round"/>
+      <path d="M72 138 Q58 142 56 152" fill="none" stroke="${c.fur}" stroke-width="10" stroke-linecap="round"/>
+      <path d="M128 138 Q142 138 148 128" fill="none" stroke="${c.line}" stroke-width="15" stroke-linecap="round"/>
+      <path d="M128 138 Q142 138 148 128" fill="none" stroke="${c.fur}" stroke-width="10" stroke-linecap="round"/>
+      <path d="M84 66 Q80 42 58 38 Q50 38 52 46 Q66 50 71 74 Z" fill="${c.horn}" stroke="${c.hornDark}" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M116 66 Q120 42 142 38 Q150 38 148 46 Q134 50 129 74 Z" fill="${c.horn}" stroke="${c.hornDark}" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M64 45 l5 -4 M72 53 l6 -4 M136 45 l-5 -4 M128 53 l-6 -4" stroke="${c.hornDark}" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M70 84 Q50 78 40 90 Q50 102 70 98 Z" fill="${c.fur}" stroke="${c.line}" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M66 88 Q54 85 48 91 Q56 96 66 94 Z" fill="${c.ear}"/>
+      <path d="M130 84 Q150 78 160 90 Q150 102 130 98 Z" fill="${c.fur}" stroke="${c.line}" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M134 88 Q146 85 152 91 Q144 96 134 94 Z" fill="${c.ear}"/>
+      <path d="M100 56 Q134 56 133 88 Q132 122 100 124 Q68 122 67 88 Q66 56 100 56 Z" fill="${c.fur}" stroke="${c.line}" stroke-width="3"/>
+      <path d="M88 60 Q92 74 98 66 Q101 78 106 66 Q110 72 113 60 Q100 54 88 60 Z" fill="${c.furDark}" stroke="${c.line}" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M74 124 Q100 138 126 124 L128 134 Q100 148 72 134 Z" fill="${c.scarf}" stroke="${c.scarfDark}" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M92 119 Q100 124 108 119 Q108 134 100 141 Q92 134 92 119 Z" fill="${c.furDark}" stroke="${c.line}" stroke-width="2" stroke-linejoin="round"/>
+      <ellipse cx="100" cy="108" rx="18" ry="12.500" fill="${c.muzzle}" stroke="${c.line}" stroke-width="1.8"/>
+      <path d="M94 101 h12 q0 6 -6 7 q-6 -1 -6 -7 z" fill="${c.nose}"/>
+      <path d="M100 108 v3 M93 111 q3.500 5 7 0 q3.500 5 7 0" fill="none" stroke="${c.eye}" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="77" cy="101" rx="6" ry="4" fill="${c.blush}" opacity="0.55"/>
+      <ellipse cx="123" cy="101" rx="6" ry="4" fill="${c.blush}" opacity="0.55"/>
+      ${petEyes(c, sil, 84, 116, 88, 5.6)}
+      ${karuta}${brush}${book}${crown}`;
   }
   return petWrapSVG(L, size, bg, deco, body);
 }

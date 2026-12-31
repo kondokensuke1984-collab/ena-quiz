@@ -335,7 +335,7 @@ export function IslandScreen() {
         f.level > 1 && heartsOf(save.friendsPlay[f.char]?.pts ?? 0) >= FOLLOW_HEARTS && !save.friendsPlay[f.char]?.followOff);
     }
     if (area === 'east' || area === 'nov') return vis;
-    // 1月の島：1月の なかま（クルル・ヒビキ・ミナモ）が いつも いる ＋ あそびに きた 住人
+    // 1月の島：1月の なかま（クルル・ヒビキ・フミ・ミナモ）が いつも いる ＋ あそびに きた 住人
     if (area === 'jan') {
       const jan = snap.friends.filter((f) => f.month === '202701');
       return [...jan, ...vis.filter((f) => !jan.some((j) => j.char === f.char))].slice(0, 6);
