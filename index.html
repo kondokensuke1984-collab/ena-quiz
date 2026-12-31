@@ -26023,6 +26023,17 @@ function publishIslandFriends() {
 function loadWrongCounts(){ try { return JSON.parse(localStorage.getItem(wrongCountKey()) || '{}'); } catch(e) { return {}; } }
 function saveWrongCounts(c){ localStorage.setItem(wrongCountKey(), JSON.stringify(c)); }
 function loadSuperWrongSet(){ try { return new Set(JSON.parse(localStorage.getItem(superWrongKey()) || '[]')); } catch(e) { return new Set(); } }
+// 🔥 画面に 出す 超苦手：おすと ほんとうに 出る 問題だけ（この月の はんい・⭐完璧は のぞく）。数も 出題も かならず これを つかう。
+//   きろく（loadSuperWrongSet）からは けさないので、⭐を とりけすと 超苦手に もどる
+function superWrongShown() {
+  const sw = loadSuperWrongSet(), mastered = loadMasteredSet();
+  return new Set(reviewPool().filter(q => sw.has(q.id) && !mastered.has(q.id)).map(q => q.id));
+}
+// ⚠️「苦手問題を復習」で 出る 問題（苦手＋超苦手）
+function reviewShown() {
+  const w = loadWrongSet(), sw = superWrongShown();
+  return new Set(reviewPool().filter(q => w.has(q.id) || sw.has(q.id)).map(q => q.id));
+}
 function saveSuperWrongSet(s){ localStorage.setItem(superWrongKey(), JSON.stringify([...s])); }
 function lastResultKey()    { return 'ena_last_result_' + state.selectedMonth; }
 function loadLastResults()  { try { return JSON.parse(localStorage.getItem(lastResultKey()) || '{}'); } catch(e) { return {}; } }
@@ -26453,8 +26464,7 @@ function initHome() {
     state.selectedMonth === '202606' ? '' : 'none';
 
   const stats = loadStats();
-  const wrongSet = loadWrongSet();
-  const qs = monthQuestions();
+  const reviewSet = reviewShown();
 
   // カテゴリタイル表示
   renderCategoryTiles();
@@ -26462,17 +26472,20 @@ function initHome() {
 
   // 苦手問題ボタン
   const reviewBtn = document.getElementById('review-btn');
-  reviewBtn.textContent = `⚠️ 苦手問題を復習 (${wrongSet.size}問)`;
-  reviewBtn.style.opacity = wrongSet.size > 0 ? '1' : '0.5';
+  reviewBtn.textContent = `⚠️ 苦手問題を復習 (${reviewSet.size}問)`;
+  reviewBtn.style.opacity = reviewSet.size > 0 ? '1' : '0.5';
 
   const mastered = loadMasteredSet();
   const masteredBtn = document.getElementById('mastered-btn');
   masteredBtn.textContent = `⭐ もう完璧 ${mastered.size}問`;
   masteredBtn.disabled = mastered.size === 0;
 
-  const superWrong = loadSuperWrongSet();
+  const superWrong = superWrongShown();
   const superWrongBtn = document.getElementById('super-wrong-btn');
-  superWrongBtn.textContent = `🔥 超苦手 ${superWrong.size}問`;
+  // 合格判定模試で ついた ほかの月の ぶんは、単元の 画面の 数に 入らないので 書きそえる
+  const inMonthIds = new Set(monthQuestions().map(q => q.id));
+  const swMoshi = [...superWrong].filter(id => !inMonthIds.has(id)).length;
+  superWrongBtn.textContent = `🔥 超苦手 ${superWrong.size}問` + (swMoshi ? `（うち模試 ${swMoshi}問）` : '');
   superWrongBtn.disabled = superWrong.size === 0;
   renderKidAdviceCard();
 
@@ -26672,7 +26685,7 @@ function showCategoryTopics(catKey) {
 
   const mastered = loadMasteredSet();
   const wrongSet = loadWrongSet();
-  const superWrong = loadSuperWrongSet();
+  const superWrong = superWrongShown();
   const lastResults = loadLastResults();
   const catTopics = Object.entries(SUBJECTS).filter(([, v]) => v.category === catKey);
 
@@ -26983,7 +26996,7 @@ function startGouhanExam() {
 }
 
 function startSuperWrongQuiz() {
-  const superWrong = loadSuperWrongSet();
+  const superWrong = superWrongShown();
   if (superWrong.size === 0) { alert('超苦手な問題はまだないよ！'); return; }
   const qs = reviewPool();
   state.mode = 'review';
@@ -27011,13 +27024,12 @@ function startMasteredQuiz() {
 }
 
 function startReview() {
-  const wrongSet = loadWrongSet();
-  if (wrongSet.size === 0) { alert('苦手問題がまだありません。'); return; }
+  const ids = reviewShown();
+  if (ids.size === 0) { alert('苦手問題がまだありません。'); return; }
   const qs = reviewPool();
-  const superWrongAll = loadSuperWrongSet();
   state.mode = 'review';
   state.currentSubject = null;
-  state.queue = shuffle(qs.filter(q => wrongSet.has(q.id) || superWrongAll.has(q.id)));
+  state.queue = shuffle(qs.filter(q => ids.has(q.id)));
   state.weakAllIds = new Set(state.queue.map(q => q.id));   // 🏝 あんりの 島の条件：この回の ぜんぶ を ふくしゅう したか
   state.current = 0;
   state.correct = 0;
@@ -27051,7 +27063,7 @@ function startSubjectMastered(subjectKey) {
 }
 
 function startSubjectSuperWrong(subjectKey) {
-  const superWrong = loadSuperWrongSet();
+  const superWrong = superWrongShown();
   const qs = unitPool();
   const queue = shuffle(qs.filter(q => q.subject === subjectKey && superWrong.has(q.id)));
   if (queue.length === 0) { alert('この科目の超苦手問題はまだないよ！'); return; }
@@ -34613,8 +34625,8 @@ function buildKidAdvice() {
   const qs = monthQuestions();
   const inMonth = new Set(qs.map(q => q.id));
   const mastered = loadMasteredSet();
-  const superWrong = [...loadSuperWrongSet()].filter(id => inMonth.has(id) && !mastered.has(id));
-  const review = loadWrongSet().size > 0 ? 'review' : undefined;   // 苦手が 0もんなら ボタンは 出さない
+  const superWrong = [...superWrongShown()];
+  const review = reviewShown().size > 0 ? 'review' : undefined;   // 苦手が 0もんなら ボタンは 出さない
 
   if (answered === 0) out.push({ icon: '📚', text: 'きょうは まだ クイズを といて いないよ。まず 5もん やってみよう！' });
 
@@ -34691,8 +34703,8 @@ async function sendReportEmail(userMessage, senderName) {
   btn.disabled = true;
   try {
     const stats     = loadStats();
-    const wrongSet  = loadWrongSet();
-    const superWrong= loadSuperWrongSet();
+    const wrongSet  = new Set((w => reviewPool().filter(q => w.has(q.id)))(loadWrongSet()).map(q => q.id));   // おすと 出る 問題だけ
+    const superWrong= superWrongShown();
     const mastered  = loadMasteredSet();
     const daily     = loadDaily();
     const qs        = monthQuestions();
@@ -34879,7 +34891,7 @@ function weekHistoryMailHtml() {
 function generateShareURL() {
   const stats = loadStats();
   const mastered = loadMasteredSet();
-  const superWrong = loadSuperWrongSet();
+  const superWrong = superWrongShown();
   let totalCorrect = 0, totalDone = 0;
   Object.values(stats).forEach(s => { totalCorrect += s.correct; totalDone += s.total; });
   const data = {
