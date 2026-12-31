@@ -222,5 +222,93 @@
 "category": "sansu",
 "month": "eikoh_202701",
 "parent": "wari_san"
+},
+"touki_kok": {
+"label": "冬期講習",
+"icon": "🎿",
+"tag": "tag-touki",
+"category": "kokugo",
+"month": "eikoh_202701",
+"isGroup": true
+},
+"tkok_1": {
+"label": "1 物語①",
+"icon": "🎬",
+"tag": "tag-touki",
+"category": "kokugo",
+"month": "eikoh_202701",
+"parent": "touki_kok"
+},
+"tkok_2": {
+"label": "2 物語②",
+"icon": "🥁",
+"tag": "tag-touki",
+"category": "kokugo",
+"month": "eikoh_202701",
+"parent": "touki_kok"
+},
+"tkok_3": {
+"label": "3 説明文①",
+"icon": "🚦",
+"tag": "tag-touki",
+"category": "kokugo",
+"month": "eikoh_202701",
+"parent": "touki_kok"
+},
+"tkok_4": {
+"label": "4 説明文②",
+"icon": "🐢",
+"tag": "tag-touki",
+"category": "kokugo",
+"month": "eikoh_202701",
+"parent": "touki_kok"
+},
+"tkok_5": {
+"label": "5 情報",
+"icon": "📊",
+"tag": "tag-touki",
+"category": "kokugo",
+"month": "eikoh_202701",
+"parent": "touki_kok"
+},
+"tkok_6": {
+"label": "6 短歌・俳句・古典",
+"icon": "🌸",
+"tag": "tag-touki",
+"category": "kokugo",
+"month": "eikoh_202701",
+"parent": "touki_kok"
+},
+"tkok_w": {
+"label": "言葉",
+"icon": "💬",
+"tag": "tag-touki",
+"category": "kokugo",
+"month": "eikoh_202701",
+"parent": "touki_kok"
+},
+"tkok_y": {
+"label": "漢字の読み",
+"icon": "👀",
+"tag": "tag-touki",
+"category": "kokugo",
+"month": "eikoh_202701",
+"parent": "touki_kok"
+},
+"tkok_k": {
+"label": "漢字の書き",
+"icon": "✏️",
+"tag": "tag-touki",
+"category": "kokugo",
+"month": "eikoh_202701",
+"parent": "touki_kok"
+},
+"tkok_s": {
+"label": "総合問題",
+"icon": "🏁",
+"tag": "tag-touki",
+"category": "kokugo",
+"month": "eikoh_202701",
+"parent": "touki_kok"
 }
 }
