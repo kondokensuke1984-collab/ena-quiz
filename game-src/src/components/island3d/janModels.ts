@@ -1,20 +1,17 @@
 // 1月の島（jan）の たてもの 3D。2D の絵（components/BuildingSVG.tsx）の 形と 色に あわせる。単位は 2D の px × 0.1。
 import * as THREE from 'three';
-import { toon, part, boxG, gableG, blobShadow } from './common';
+import { toon, part, boxG, blobShadow } from './common';
 import type { Model } from './models';
+import { tileRoof } from './detail';
 import { board, door, gableHouse, win } from './novModels';
 
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const GLOW = () => [{ p: V(-2.6, 2.7, 0.4), r: 4 }, { p: V(2.6, 2.7, 0.4), r: 4 }];
 
-/** やねに つもった ゆき（やねより すこし 小さく、うえに ずらす） */
-function snowRoof(W: number, roofH: number, D: number, y: number, x = 0): THREE.Object3D {
-  return part(gableG(W * 0.8, roofH * 0.8, D + 1.5), toon(0xffffff), x, y + roofH * 0.26, -D / 2, false);
-}
 function hut(wall: number, roof: number): THREE.Group {
   const D = 6;
-  const g = gableHouse({ W: 10, H: 4.4, D, wall, roof, win: 0xfde68a, door: 0x92400e, roofH: 4.4 });
-  g.add(snowRoof(11.6, 4.4, D, 4.4), board(4.0, 2.8, 6.2, 0.9), blobShadow(6.4, 4.4).translateZ(-D / 2));
+  const g = gableHouse({ W: 10, H: 4.4, D, wall, roof, win: 0xfde68a, door: 0x92400e, roofH: 4.4, snow: true });
+  g.add(board(4.0, 2.8, 6.2, 0.9), blobShadow(6.4, 4.4).translateZ(-D / 2));
   return g;
 }
 const ball = (r: number, c: number, x: number, y: number, z: number) => part(new THREE.SphereGeometry(r, 12, 8), toon(c), x, y, z, false);
@@ -62,7 +59,7 @@ function denki(): Model {
 }
 function boueki(): Model {
   const g = new THREE.Group(), D = 5.6, x = -2.8;
-  g.add(part(boxG(5.6, 4.0, D), toon(0xfee2e2), x, 2.0, -D / 2), part(gableG(6.8, 2.6, D + 1.0), toon(0xb91c1c), x, 4.0, -D / 2), snowRoof(6.8, 2.6, D, 4.0, x));
+  g.add(part(boxG(5.6, 4.0, D), toon(0xfee2e2), x, 2.0, -D / 2), tileRoof(7.2, 2.6, D, 4.0, 0xb91c1c, { x, wall: 0xfee2e2, snow: true, attic: false }));
   g.add(win(1.6, 1.3, x - 1.4, 2.6, 0.02, 0xfde68a), door(1.5, 2.6, x + 1.1, 0.02, 0x92400e));
   ([[0x38bdf8, 2.0, 0.8], [0x4ade80, 4.7, 0.8], [0xfb923c, 3.3, 2.4]] as const).forEach(([c, cx, y]) => g.add(part(boxG(2.6, 1.6, 1.9), toon(c), cx, y, -1.2)));
   const o = toon(0xf59e0b);

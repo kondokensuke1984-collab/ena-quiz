@@ -62,6 +62,8 @@ import { YakiimoModal } from '../components/YakiimoModal';
 import { ArborModal } from '../components/ArborModal';
 import { XtreeModal } from '../components/XtreeModal';
 import { SnowHutModal } from '../components/SnowHutModal';
+import { OnsenModal } from '../components/OnsenModal';
+import { TenkiModal } from '../components/TenkiModal';
 import { ForestryModal } from '../components/ForestryModal';
 import { ZukeiModal } from '../components/ZukeiModal';
 import { TaneModal } from '../components/TaneModal';
@@ -183,7 +185,7 @@ function todayKey(): string {
 
 type ModalKind =
   | 'feed' | 'roster' | 'stamp' | 'mail' | 'fish' | 'farm' | 'stars' | 'detective' | 'harvest' | 'kojo' | 'nenga' | 'moonView'
-  | 'imo' | 'arbor' | 'spaceGo' | 'spaceDex' | 'library' | 'desk' | 'organ' | 'micro' | 'transfer' | 'board' | 'opening' | 'iken' | 'forestry' | JanBd | 'zukei' | 'tane' | 'suisan' | 'suisanVoyage' | 'dex' | 'wish' | 'xmas' | 'xtree' | 'snowhut';
+  | 'imo' | 'arbor' | 'spaceGo' | 'spaceDex' | 'library' | 'desk' | 'organ' | 'micro' | 'transfer' | 'board' | 'opening' | 'iken' | 'forestry' | JanBd | 'zukei' | 'tane' | 'suisan' | 'suisanVoyage' | 'dex' | 'wish' | 'xmas' | 'xtree' | 'snowhut' | 'onsen' | 'tenki';
 
 /** むきと あしだけ かわる しゅじんこう（島の 画面ぜんぶを かきなおさない） */
 function PosedKid({ poseRef, subRef, ...rest }: {
@@ -863,6 +865,8 @@ export function IslandScreen() {
     if (area === 'main' && raw.x >= FARM_BOX.x0 && raw.x <= FARM_BOX.x1 && raw.y >= FARM_BOX.y0 && raw.y <= FARM_BOX.y1) { setModal('farm'); return; }
     if (area === 'main' && save.buildings.includes('bd_observ') && dist(raw, BUILDING_SPOTS.bd_observ) < 0.09) { openObserv(); return; }
     if (area === 'main' && save.buildings.includes('bd_moon') && dist(raw, BUILDING_SPOTS.bd_moon) < 0.09) { openMoonView(); return; }
+    if (area === 'main' && save.buildings.includes('bd_onsen') && dist(raw, BUILDING_SPOTS.bd_onsen) < 0.09) { setModal('onsen'); return; }
+    if (area === 'main' && save.buildings.includes('bd_tenki') && dist(raw, BUILDING_SPOTS.bd_tenki) < 0.09) { setModal('tenki'); return; }
     // 🎄 クリスマスツリー（本島の ツリー・となりの島の ツリーひろば）を タップ → クリスマスの 画面
     if (area === 'main' && seasonNow() === 12 && dist(raw, XMAS_MAIN_TAP) < 0.08) { openXmas(); return; }
     if (area === 'east' && save.buildings.includes('bd_xtree') && dist(raw, { x: BUILDING_SPOTS.bd_xtree.x, y: BUILDING_SPOTS.bd_xtree.y - 0.07 }) < 0.09) { setModal('xtree'); return; }
@@ -1108,6 +1112,8 @@ export function IslandScreen() {
   const nearFarm = area === 'main' && pp.x >= FARM_BOX.x0 - 0.02 && pp.x <= FARM_BOX.x1 + 0.02 && pp.y >= FARM_BOX.y0 - 0.01 && pp.y <= FARM_BOX.y1 + 0.05;
   const nearObserv = area === 'main' && save.buildings.includes('bd_observ') && dist(playerPos.current, BUILDING_SPOTS.bd_observ) <= 0.1;
   const nearMoonPlat = area === 'main' && save.buildings.includes('bd_moon') && dist(playerPos.current, BUILDING_SPOTS.bd_moon) <= 0.1;
+  const nearOnsen = area === 'main' && save.buildings.includes('bd_onsen') && dist(playerPos.current, BUILDING_SPOTS.bd_onsen) <= 0.12;
+  const nearTenki = area === 'main' && save.buildings.includes('bd_tenki') && dist(playerPos.current, BUILDING_SPOTS.bd_tenki) <= 0.12;
   const nearImo = area === 'east' && save.buildings.includes('bd_imo') && dist(playerPos.current, IMO_SPOT) <= 0.1;
   const nearEastBd = (id: string) => area === 'east' && save.buildings.includes(id) && dist(playerPos.current, BUILDING_SPOTS[id]) <= 0.1;
   const nearArbor = nearEastBd('bd_arbor');
@@ -1566,6 +1572,8 @@ export function IslandScreen() {
   act(nearFarm, 'farm', `🌱 はたけ${farmStages.some((n, i) => isRipe(save.farm.plots[i], n)) ? '（とれるよ！）' : ''}`, () => setModal('farm'));
   act(nearObserv, 'observ', '🔭 星座を みる', openObserv);
   act(nearMoonPlat, 'moon', '🎑 おだんごを おそなえ', openMoonView);
+  act(nearOnsen, 'onsen', '♨️ おんせんに はいる', () => setModal('onsen'));
+  act(nearTenki, 'tenki', '🌤️ あしたの 天気を みる', () => setModal('tenki'));
   act(nearImo, 'imo', '🍠 やきいもやさん', () => setModal('imo'));
   act(nearArbor, 'arbor', '🍁 あずまやで ひとやすみ', () => setModal('arbor'));
   act(nearXtree, 'xtree', '🎄 ひろばで あそぶ', () => setModal('xtree'));
@@ -2148,6 +2156,8 @@ export function IslandScreen() {
       {modal === 'detective' && <DetectiveScreen onClose={() => setModal(null)} />}
       {modal === 'xmas' && <XmasModal onClose={() => setModal(null)} />}
       {modal === 'xtree' && <XtreeModal friends={imoCustomers} onDecorate={openXmas} onClose={() => setModal(null)} />}
+      {modal === 'onsen' && <OnsenModal who={save.player ?? 'anri'} friends={imoCustomers} onClose={() => setModal(null)} />}
+      {modal === 'tenki' && <TenkiModal onClose={() => setModal(null)} />}
       {modal === 'snowhut' && <SnowHutModal friends={imoCustomers} onClose={() => setModal(null)} />}
       {modal === 'wish' && <WishModal onClose={() => setModal(null)} />}
       {modal === 'harvest' && <HarvestModal onClose={() => setModal(null)} />}

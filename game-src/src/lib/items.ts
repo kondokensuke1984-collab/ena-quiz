@@ -107,6 +107,10 @@ export const ITEMS: Item[] = [
   { id: 'bd_xtree',   kind: 'building', name: 'クリスマスツリー ひろば', emoji: '🎄', price: 850, desc: 'となりの しまに たつ。おおきな ツリーが よるに ピカピカ ひかる', once: true },
   { id: 'bd_kotatsu', kind: 'building', name: 'ゆきの こや',         emoji: '⛄', price: 900, desc: 'となりの しまに たつ。なかまの なぞなぞで ゆきだるまづくり！', once: true },
 
+  // 1月（本島の ひろげた土地に たつ。理科「天気の変化」）
+  { id: 'bd_onsen', kind: 'building', name: 'ゆきみ おんせん', emoji: '♨️', price: 1000, desc: 'しまの にしに たつ。なかまと いっしょに ゆぶねで ほかほか', once: true },
+  { id: 'bd_tenki', kind: 'building', name: 'おてんき タワー', emoji: '🌤️', price: 1100, desc: 'しまの ひがしに たつ。あしたの しまの 天気が わかる！', once: true },
+
   // ── 季節の品（その月のあいだだけ 並ぶ。かったものは ずっと つかえる）──
   { id: 'gf_pumpkin', kind: 'gift',  name: 'かぼちゃだんご', emoji: '🎃', price: 4, desc: '10月だけ・なかよし +3', love: 3, season: 10 },
   { id: 'fw_pumpkin', kind: 'fwear', name: 'かぼちゃの ぼうし', emoji: '🎃', price: 12, desc: '10月だけの きせかえ', once: true, season: 10 },
@@ -308,7 +312,7 @@ export function onSale(item: Item, ownedIds: string[]): boolean {
 }
 
 /** 建てる順番。前のを建てると次が出る */
-export const BUILD_ORDER = ['bd_house', 'bd_pier', 'bd_light', 'bd_school', 'bd_bridge', 'bd_wheel', 'bd_observ', 'bd_moon', 'bd_imo', 'bd_arbor', 'bd_base', 'bd_planet', 'bd_xtree', 'bd_kotatsu'];
+export const BUILD_ORDER = ['bd_house', 'bd_pier', 'bd_light', 'bd_school', 'bd_bridge', 'bd_wheel', 'bd_observ', 'bd_moon', 'bd_imo', 'bd_arbor', 'bd_base', 'bd_planet', 'bd_xtree', 'bd_kotatsu', 'bd_onsen', 'bd_tenki'];
 /** たてると いっしょに もらえる おまけの たてもの（BUILD_ORDER には いれない） */
 export const BUILD_BONUS: Record<string, string[]> = { bd_base: ['bd_rocket'] };
 /** けんすけの 端末は 建物が ぜんぶ たっている（おまけも ふくむ） */

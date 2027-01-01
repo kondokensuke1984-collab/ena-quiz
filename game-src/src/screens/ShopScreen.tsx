@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Shell } from '../components/Shell';
 import { useGame } from '../state/useGame';
+import { BLD_PICS, bldPic } from '../components/BuildingSVG';
 import { BUILD_ORDER, ITEMS, ITEM_BY_ID, KIND_TABS, nextBuildId, onSale, slotOf } from '../lib/items';
 import type { Item } from '../types';
 
@@ -44,12 +45,12 @@ export function ShopScreen() {
             const cant = g.balance < it.price;
             return (
               <div key={id} className={`panel flex items-center gap-3 !py-3 ${!built && !isNext ? 'opacity-55' : ''}`}>
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-2xl">
-                  {built || isNext ? it.emoji : '🔒'}
+                <div className={`${isNext ? 'h-24 w-24' : 'h-16 w-16'} flex shrink-0 items-center justify-center rounded-2xl overflow-hidden bg-gradient-to-b from-sky-200 to-emerald-200 text-2xl`}>
+                  {built || isNext ? !BLD_PICS.includes(id) ? it.emoji : <img src={bldPic(id)} alt="" className="h-full w-full object-contain" /> : '🔒'}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-[13px] font-black text-ink">{built || isNext ? it.name : '？？？'}</div>
-                  <div className="truncate text-[11px] font-bold text-indigo-900/55">
+                  <div className={`${isNext ? '' : 'truncate'} text-[11px] font-bold text-indigo-900/55`}>
                     {built ? 'たてたよ！' : isNext ? it.desc : 'まえの たてものを たてると みられるよ'}
                   </div>
                   {isNext && cant && (

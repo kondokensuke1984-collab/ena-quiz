@@ -16,11 +16,11 @@ import {
   windowMat, lampMat, blobShadow, glowMat, rng, PX, outlineMat, seeThru, bakeStatic,
 } from './common';
 import { loadArt, signArt, emojiArt, type ArtSpec, type SpriteArt } from './sprites';
-import { eastBuildingModel } from './eastModels';
+import { richBuilding } from './richModels';
 import { novBuildingModel, NOV_LABEL } from './novModels';
 import { janBuildingModel, JAN_LABEL } from './janModels';
 import {
-  buildingModel, mailbox, ikenBox, chest as chestModel, forest, rock, flowers, grassTufts, pumpkin, xmasTree, kadomatsu, acorn,
+  mailbox, ikenBox, chest as chestModel, forest, rock, flowers, grassTufts, pumpkin, xmasTree, kadomatsu, acorn,
   type Model, type TreeSpot,
   balloons, birthdayCake, birthdaySign,
 } from './models';
@@ -360,6 +360,7 @@ export class IslandEngine {
     const FOOT: Record<string, [number, number, number][]> = {   // [dx, dz, r]（足もとの 点から）
       bd_house: [[0, -4, 6]], bd_light: [[0, -3, 3.6]], bd_school: [[-4, -4.5, 5], [4, -4.5, 5]],
       bd_wheel: [[0, -2, 4]], bd_observ: [[0, -4, 5.4]], bd_moon: [[0, -1.8, 4.2]],
+      bd_onsen: [[-3.4, -6.4, 4.2], [2, -0.8, 4.4], [5.4, -3, 2]], bd_tenki: [[0, -3, 4.2], [-5, -1.6, 0.6], [4.9, -1.2, 1.7]],
       bd_imo: [[0, -2.5, 4.5]], bd_arbor: [[0, -3.5, 5]], bd_base: [[0, -3, 4.5]], bd_planet: [[0, -3.5, 5.5]],
       bd_rocket: [[0, -3, 2.4], [4, -3, 1]], bd_xtree: [[0, -2, 2.6]], bd_kotatsu: [[0, -3, 4.8]],
       bd_zukei: [[0, -3, 5]], bd_tane: [[0, -3, 5]], bd_forest: [[0, -2.5, 4.2]], bd_port: [[-1.9, -2.8, 4.2], [3.5, -1, 1.2]], bd_detective: [[0, -3, 5]],
@@ -370,7 +371,7 @@ export class IslandEngine {
     for (const id of built) {
       const spot = BUILDING_SPOTS[id];
       if (!spot || (spot.area ?? 'main') !== this.area) continue;   // いまの 島の 建物だけ
-      const m = this.area === 'east' ? eastBuildingModel(id) : this.area === 'nov' ? novBuildingModel(id) : this.area === 'jan' ? janBuildingModel(id) : buildingModel(id);
+      const m = this.area === 'nov' ? novBuildingModel(id) : this.area === 'jan' ? janBuildingModel(id) : richBuilding(id);
       if (!m) continue;
       this.addModel('bld', this.buildings, m, fx(spot), fz(spot));
       // タップしたら 建物の 正面へ 歩く（足もとの 点だと 建物に めりこむ）
@@ -394,8 +395,9 @@ export class IslandEngine {
     const clear: { x: number; z: number; r: number }[] = [];
     for (const [id, s] of Object.entries(BUILDING_SPOTS)) {
       if (s.area) continue;
-      const r = id === 'bd_school' ? 13 : id === 'bd_wheel' ? 10 : 9;
+      const r = id === 'bd_school' ? 13 : id === 'bd_wheel' ? 10 : id === 'bd_onsen' ? 11 : 9;
       clear.push({ x: fx(s), z: fz(s) - 3, r });
+      if (id === 'bd_onsen' || id === 'bd_tenki') clear.push({ x: fx(s), z: fz(s) + 9, r: 9 });   // 手前の 木が かさなって 見えなくならないように
     }
     for (const d of Object.values(DOORS)) clear.push({ x: fx(d), z: fz(d), r: 6 });
     clear.push({ x: fx(MAIL_POS), z: fz(MAIL_POS), r: 5 }, { x: fx(CHEST_POS), z: fz(CHEST_POS), r: 5 }, { x: fx(IKEN_POS), z: fz(IKEN_POS), r: 4 });

@@ -13,7 +13,7 @@ function siteRoot(): Plugin {
   const types: Record<string, string> = {
     '.js': 'text/javascript', '.json': 'application/json',
     '.mp3': 'audio/mpeg',
-    '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml',
+    '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp',
   };
   return {
     name: 'anrino-site-root',

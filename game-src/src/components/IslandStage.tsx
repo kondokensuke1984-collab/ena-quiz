@@ -200,7 +200,8 @@ const OUTER_DECO = Array.from({ length: 22 }, (_, i) => {
   return { x: G0.cx + Math.cos(a) * G0.grassRx * k, y: G0.cy + Math.sin(a) * G0.grassRy * k, kind: i % 4, a };
 }).filter((d) => Math.abs(d.x - 360) > 90 || d.y > 100)          // さんばしの前は あける
   .filter((d) => !(d.x > 1222 && Math.abs(d.y - 450) < 90))       // はしの前も あける
-  .filter((d) => !inPitch(d.x, d.y));                              // サッカー場も あける
+  .filter((d) => !inPitch(d.x, d.y))                               // サッカー場も あける
+  .filter((d) => Math.hypot(d.x + 120, d.y - 390) > 130 && Math.hypot(d.x - 1080, d.y - 170) > 130);   // おんせん・おてんきタワーの ところも あける
 
 function OuterDeco() {
   return (

@@ -149,6 +149,9 @@ def check_buildings() -> None:
     spot_ids = set(re.findall(r'^\s+(bd_\w+):', spots.group(1), re.M)) if spots else set()
     draw = re.search(r'const DRAW[^{]*\{(.*?)\n\};', bsvg, re.S)
     draw_ids = set(re.findall(r'(bd_\w+):', draw.group(1))) if draw else set()
+    # 3D から 書き出した 絵（images/island-bld/<id>.webp）。一覧に あって ファイルも あるものだけ 数える
+    pics = re.search(r'export const BLD_PICS = \[(.*?)\];', bsvg, re.S)
+    draw_ids |= {i for i in re.findall(r"'(bd_\w+)'", pics.group(1)) if (SRC.parent.parent / 'images' / 'island-bld' / f'{i}.webp').exists()} if pics else set()
     prices = {i: int(p) for i, p in re.findall(r"id: '(bd_\w+)',\s*kind: 'building'.*?price: (\d+)", items_ts)}
     last = 0
     for bid in ids:
@@ -159,7 +162,7 @@ def check_buildings() -> None:
             if bid not in spot_ids:
                 ng(f'{bid}: BUILDING_SPOTS に 置き場所が ない')
             if bid not in draw_ids:
-                ng(f'{bid}: BuildingSVG の DRAW に 絵が ない')
+                ng(f'{bid}: 絵が ない（BLD_PICS と images/island-bld/<id>.webp、または DRAW）')
         if prices[bid] < last:
             ng(f'{bid}: 値段 {prices[bid]} が 前の建物（{last}）より 安い')
         last = max(last, prices[bid])

@@ -3,31 +3,25 @@
 // 足もとが 原点・うしろが -z・正面（カメラがわ）が +z。
 
 import * as THREE from 'three';
-import { toon, toonNew, part, boxG, gableG, windowMat, blobShadow } from './common';
+import { toon, toonNew, part, boxG, blobShadow } from './common';
+import { plankWall, richDoor, richWin, shade, stoneBase, tileRoof } from './detail';
 import type { Model } from './models';
 
-export function win(w: number, h: number, x: number, y: number, z: number, color?: number): THREE.Group {
-  const g = new THREE.Group();
-  g.add(part(boxG(w + 0.4, h + 0.4, 0.2), toon(0xffffff), x, y, z));
-  g.add(part(boxG(w, h, 0.3), color ? toon(color, { emissive: color }) : windowMat, x, y, z + 0.05, false));
-  return g;
+/** まど・とびら（detail.ts の ていねいな 部品を つかう。窓は 夜に 光る） */
+export function win(w: number, h: number, x: number, y: number, z: number, _color?: number): THREE.Group {
+  return richWin(w, h, x, y, z + 0.06);
 }
-
 export function door(w: number, h: number, x: number, z: number, color: number): THREE.Group {
-  const g = new THREE.Group();
-  g.add(part(boxG(w, h, 0.3), toon(color), x, h / 2, z));
-  g.add(part(new THREE.SphereGeometry(0.18, 8, 6), toon(0xfde68a), x + w * 0.28, h * 0.48, z + 0.2, false));
-  return g;
+  return richDoor(w, h, x, z + 0.06, color);
 }
 
-/** 三角やねの こや（ずけい・たね・たんてい は おなじ かたちで 色と かんばんが ちがう） */
-export function gableHouse(o: { W: number; H: number; D: number; wall: number; roof: number; win?: number; door: number; roofH: number }): THREE.Group {
+/** 三角やねの こや（ずけい・たね・たんてい・1月の島の こやは おなじ かたちで 色と かんばんが ちがう） */
+export function gableHouse(o: { W: number; H: number; D: number; wall: number; roof: number; win?: number; door: number; roofH: number; snow?: boolean }): THREE.Group {
   const g = new THREE.Group();
-  g.add(part(boxG(o.W, o.H, o.D), toon(o.wall), 0, o.H / 2, -o.D / 2));
-  g.add(part(gableG(o.W + 1.6, o.roofH, o.D + 1.2), toon(o.roof), 0, o.H, -o.D / 2));
-  g.add(win(2.0, 1.6, -2.6, o.H * 0.62, 0.02, o.win));
-  g.add(win(2.0, 1.6, 2.6, o.H * 0.62, 0.02, o.win));
-  g.add(door(1.6, o.H * 0.66, 0, 0.02, o.door));
+  g.add(plankWall(o.W, o.H, o.D, o.wall), stoneBase(o.W, o.D, 0.6));
+  g.add(tileRoof(o.W + 2.0, o.roofH, o.D, o.H, o.roof, { wall: shade(o.wall, -0.06), front: 0.12, attic: false, snow: o.snow }));
+  for (const x of [-3.1, 3.1]) g.add(win(1.7, 1.5, x, o.H * 0.6, 0.02, o.win));
+  g.add(richDoor(1.6, o.H * 0.64, 0, 0.08, o.door, { base: 0.3, hood: o.roof }));
   return g;
 }
 
@@ -90,7 +84,7 @@ function forestHut(): Model {
     g.add(log);
   }
   g.add(part(boxG(W - 0.2, H, D - 0.4), toon(0xd6a85f), 0, H / 2, -D / 2));
-  g.add(part(gableG(W + 1.8, 3.0, D + 1.2), toon(0x65a30d), 0, H, -D / 2));
+  g.add(tileRoof(W + 1.8, 3.0, D, H, 0x65a30d, { wall: 0xd6a85f, trim: 0x7c4a1d, attic: false }), stoneBase(W, D, 0.5));
   g.add(door(1.4, 2.6, 0, 0.15, 0x7c4a1d));
   // りょうがわの とがった 木
   for (const [x, h, c] of [[-4.6, 3.4, 0x2f6f3e], [4.6, 4.0, 0x43914f]] as const) {
@@ -108,9 +102,10 @@ function fishPort(): Model {
   const D = 5.6;
   // そうこ（2D では 左に よっている）
   const wx = -1.9;
-  g.add(part(boxG(7, 4.0, D), toon(0xbae6fd), wx, 2.0, -D / 2));
-  g.add(part(gableG(7.8, 2.4, D + 1.0), toon(0x0369a1), wx, 4.0, -D / 2));
-  g.add(part(boxG(2.0, 2.6, 0.3), toon(0x475569), wx - 1.5, 1.3, 0.02));
+  g.add(plankWall(7, 4.0, D, 0xbae6fd, { post: 0xffffff }).translateX(wx), stoneBase(7, D, 0.5).translateX(wx));
+  g.add(tileRoof(8.4, 2.6, D, 4.0, 0x0369a1, { x: wx, wall: 0xe0f2fe, attic: false }));
+  g.add(part(boxG(2.5, 2.9, 0.26), toon(0xffffff), wx - 1.5, 1.45, 0.12, 0.05), part(boxG(2.0, 2.6, 0.3), toon(0x475569), wx - 1.5, 1.3, 0.16, false));
+  for (let i = 0; i < 4; i++) g.add(part(boxG(2.0, 0.08, 0.06), toon(0x94a3b8), wx - 1.5, 0.5 + i * 0.6, 0.34, false));   // シャッター
   // さかなの かんばん
   g.add(part(new THREE.SphereGeometry(1, 14, 10).scale(1.2, 0.55, 0.2), toon(0xffffff), wx + 1.4, 3.0, 0.15, 0.05));
   const tail = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(0.6, 0.45), new THREE.Vector2(0.6, -0.45)]);
