@@ -49,13 +49,13 @@ const TENKEN = { on: /[?&]tenken=1(&|$)/.test(location.search), freeze: false, g
     b.onclick = tenkenOpen;
     document.body.appendChild(b);
     // #base／#volcano／#sky：ひらいたら すぐ その ステージへ（もんだいの よみこみを まってから）
-    if (location.hash === '#base' || location.hash === '#volcano' || location.hash === '#sky') {
+    if (location.hash === '#base' || location.hash === '#volcano' || location.hash === '#sky' || location.hash === '#kaitei') {
       const t0 = Date.now(), h = location.hash;
       const iv = setInterval(() => {
         const ready = typeof STAGES !== 'undefined' && STAGES.length && typeof tenkenBase === 'function' && document.getElementById('title-hero') && document.getElementById('title-hero').innerHTML;
         if (!ready && Date.now() - t0 < 15000) return;
         clearInterval(iv);
-        if (ready) { if (h === '#sky') tenkenSky(false); else if (h === '#volcano') tenkenVolcano(false); else tenkenBase(false); }
+        if (ready) { if (h === '#kaitei') tenkenKaitei(false); else if (h === '#sky') tenkenSky(false); else if (h === '#volcano') tenkenVolcano(false); else tenkenBase(false); }
       }, 200);
     }
   });
@@ -74,6 +74,12 @@ function tenkenOpen() {
     (inBattle ? '<div class="tk-h">⚔️ たたかい</div>' +
       '<button class="tk" onclick="tenkenWin(true)">🏆 かったことに する</button>' +
       '<button class="tk" onclick="tenkenWin(false)">💥 まけたことに する</button>' : '') +
+    '<div class="tk-h">🌊 しんかいの うみ</div>' +
+    '<button class="tk" onclick="tenkenKaitei(\'sub\')">▶ うみべの せんすいかんの まえ（ポンと であう）</button>' +
+    '<button class="tk" onclick="tenkenKaitei(false)">▶ うみの いりぐちから（しんじゅ 0こ）</button>' +
+    '<button class="tk" onclick="tenkenKaitei(\'two\')">▶ しんじゅ 2こ・しんかいの いりぐち</button>' +
+    '<button class="tk" onclick="tenkenKaitei(\'boss\')">▶ しんじゅ 3こ・ぬしの まえ</button>' +
+    '<button class="tk" onclick="tenkenKaitei(\'peace\')">▶ へいわに なった あとの うみ</button>' +
     '<div class="tk-h">☁️ そらの しろ</div>' +
     '<button class="tk" onclick="tenkenSky(\'balloon\')">▶ かざんの ききゅうの まえ（しずくと であう）</button>' +
     '<button class="tk" onclick="tenkenSky(false)">▶ そらの しろの いりぐちから（かね 0こ）</button>' +
@@ -163,4 +169,20 @@ function tenkenSky(step) {
   if (step === 'boss') return forestGoArea('sky', [9, 2], 'up', '🔧 点検：めのまえの そらのぬしを しらべると しょうぶ');
   if (step === 'two') return forestGoArea('sky', [2, 5], 'up', '🔧 点検：うえの ⬆ かぜに のって、ひだり うえの かねへ');
   forestGoArea('sky', SKY_SPOTS.start, 'left', step === 'peace' ? '🔧 点検：🕊 へいわな そらの しろ' : '☁️ そらの しろへ ようこそ！ 3つの 🔔 かねを ならそう。');
+}
+
+function tenkenKaitei(step) {
+  tenkenClose();
+  tenkenForest();
+  const f = save.forest;
+  save.volcanoPeace = true; save.skyPeace = true; save.shizukuHome = true;
+  save.kaiteiPeace = step === 'peace';
+  delete f.kaiteiDay; delete f.ktTalk;
+  if (step === 'sub') delete save.ponMet;
+  f.kt = { pearls: step === 'boss' ? [0, 1, 2] : step === 'two' ? [0, 1] : [], found: step === 'boss' ? [0, 1, 2, 3, 4, 5] : step === 'two' ? [0, 1, 2, 3] : [], talk: [] };
+  persist();
+  if (step === 'sub') return forestGoArea('beach', KAITEI_BEACH_BACK, 'left', '🔧 点検：ひだりの せんすいかんを しらべる');
+  if (step === 'two') return forestGoArea('kaitei', [15, 15], 'down', '🔧 点検：📡 ピーンで さいごの しんじゅを さがす');
+  if (step === 'boss') return forestGoArea('kaitei', [9, 21], 'up', '🔧 点検：めのまえの しんかいのぬしを しらべると しょうぶ');
+  forestGoArea('kaitei', KAITEI_SPOTS.start, 'down', step === 'peace' ? '🔧 点検：🕊 へいわな しんかい' : '🌊 しんかいの うみへ ようこそ！ 📡 ピーンを おしてみよう。');
 }

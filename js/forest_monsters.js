@@ -507,6 +507,100 @@ const FMON_DRAW = {
     '<circle cx="85" cy="123" r="3.5" fill="#fff" stroke="none"/><circle cx="121" cy="123" r="3.5" fill="#fff" stroke="none"/>' +
     '<ellipse cx="68" cy="146" rx="9" ry="6" fill="#f9a8d4" stroke="none" opacity=".8"/><ellipse cx="132" cy="146" rx="9" ry="6" fill="#f9a8d4" stroke="none" opacity=".8"/>' +
     '<path d="M90 148 Q100 158 110 148" fill="none" stroke-width="4"/>',
+  // ── 🌊 しんかいの うみ ──
+  // たつのこん（タツノオトシゴ。くるんと まいた しっぽ・おなかの しま）
+  tatsu: (p) =>
+    '<path d="M132 96 C158 90 168 108 164 128 C154 122 146 124 136 130 Z" fill="' + p[2] + '"/>' +
+    '<path d="M96 84 C74 104 72 134 92 150 C108 164 106 178 92 180 C80 181 74 172 80 164 M92 150" fill="none" stroke-width="12"/>' +
+    '<path d="M84 60 C66 92 66 128 88 146 C104 160 104 172 94 174 C88 175 84 170 87 166 C74 162 68 176 78 184 C96 194 124 182 122 160 C148 138 146 100 124 80 Z" fill="' + p[0] + '"/>' +
+    '<path d="M86 98 C80 116 84 134 98 144 C112 134 116 114 108 96 Z" fill="' + p[1] + '" stroke-width="3"/>' +
+    '<path d="M83 110 L111 110 M84 122 L110 122 M90 134 L105 134" fill="none" stroke-width="3" opacity=".6"/>' +
+    '<path d="M78 28 L84 10 L94 24 L106 8 L112 26 L126 20 L122 40 Z" fill="' + p[2] + '"/>' +
+    '<path d="M70 52 C70 28 132 24 134 58 C134 82 112 90 94 84 C84 82 76 78 72 72 L34 80 C26 82 24 66 32 64 L70 56 Z" fill="' + p[0] + '"/>' +
+    fmonShine('M82 42 C88 34 98 32 106 34') +
+    fmonEye(92, 56, 10, -1) + '<ellipse cx="112" cy="68" rx="8" ry="5" fill="#fb7185" stroke="none" opacity=".6"/>',
+  // ハリプク（ハリセンボン。水を すって まんまる）
+  hari: (p) =>
+    Array.from({ length: 18 }, (_, i) => { const a = i / 18 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), x = 100 + c * 58, y = 114 + s * 54;
+      return '<path d="M' + (x - s * 8).toFixed(1) + ' ' + (y + c * 8).toFixed(1) + ' L' + (100 + c * 82).toFixed(1) + ' ' + (114 + s * 74).toFixed(1) + ' L' + (x + s * 8).toFixed(1) + ' ' + (y - c * 8).toFixed(1) + ' Z" fill="' + p[2] + '" stroke-width="4"/>'; }).join('') +
+    '<path d="M44 108 C18 94 12 118 22 134 C32 138 42 130 46 122 Z M156 108 C182 94 188 118 178 134 C168 138 158 130 154 122 Z" fill="' + p[2] + '"/>' +
+    '<circle cx="100" cy="114" r="60" fill="' + p[0] + '"/>' +
+    '<path d="M44 130 Q100 112 156 130 C150 158 128 174 100 174 C72 174 50 158 44 130 Z" fill="' + p[1] + '" stroke="none"/><circle cx="100" cy="114" r="60" fill="none"/>' +
+    [[70, 76], [92, 68], [116, 70], [134, 84]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="5" fill="' + FMON_INK + '" stroke="none" opacity=".35"/>').join('') +
+    fmonShine('M54 100 C58 84 68 74 80 68') +
+    fmonEye(76, 104, 13, 1) + fmonEye(124, 104, 13, -1) +
+    '<path d="M88 132 Q100 124 112 132 Q112 146 100 146 Q88 146 88 132 Z" fill="#fb7185"/><path d="M94 134 L106 134 L104 140 L96 140 Z" fill="#fff" stroke-width="2.5"/>' +
+    '<ellipse cx="60" cy="126" rx="9" ry="6" fill="#fb7185" stroke="none" opacity=".55"/><ellipse cx="140" cy="126" rx="9" ry="6" fill="#fb7185" stroke="none" opacity=".55"/>',
+  // カブトガニン（カブトガニ。かぶとの ような こうら・とがった しっぽ）
+  kabuto: (p) =>
+    '<path d="M150 150 L194 96 L164 160 Z" fill="' + p[1] + '"/>' +
+    ['M52 160 L36 184', 'M74 168 L64 190', 'M98 170 L98 192', 'M122 168 L132 190'].map(d => '<path d="' + d + '" fill="none" stroke-width="13"/><path d="' + d + '" fill="none" stroke="' + p[2] + '" stroke-width="6"/>').join('') +
+    '<path d="M118 92 C154 92 176 122 168 156 L154 148 L150 164 L134 154 L126 168 L108 158 Z" fill="' + p[1] + '"/>' +
+    '<path d="M134 112 C146 120 152 132 150 144" fill="none" stroke-width="3" opacity=".6"/>' +
+    '<path d="M18 156 C12 92 48 56 88 56 C128 56 146 96 138 160 C124 148 108 166 88 166 C62 168 40 150 18 156 Z" fill="' + p[0] + '"/>' +
+    '<path d="M88 60 C80 84 80 100 84 118 M44 90 C40 104 40 116 42 128 M120 84 C126 98 128 110 128 126" fill="none" stroke-width="4" opacity=".4"/>' +
+    fmonShine('M36 108 C42 88 54 76 68 70') +
+    '<path d="M30 124 Q78 104 130 126 L126 148 Q80 130 32 148 Z" fill="' + FMON_INK + '"/>' +
+    '<ellipse cx="58" cy="132" rx="10" ry="7" fill="' + p[2] + '" stroke="none"/><ellipse cx="102" cy="132" rx="10" ry="7" fill="' + p[2] + '" stroke="none"/><circle cx="60" cy="132" r="3.5" fill="#fff" stroke="none"/><circle cx="100" cy="132" r="3.5" fill="#fff" stroke="none"/>',
+  // サメッチ（サメ。ギザギザの は・せびれ・かたに きず）
+  same: (p) =>
+    '<path d="M148 118 L194 74 C188 102 188 130 196 160 L150 138 Z" fill="' + p[0] + '"/>' +
+    '<path d="M84 72 C92 42 108 24 130 18 C122 42 126 62 138 80 Z" fill="' + p[0] + '"/>' +
+    '<path d="M78 150 C70 172 56 186 38 190 C40 172 42 158 50 142 Z M118 150 C126 172 138 184 154 188 C152 170 148 154 138 142 Z" fill="' + p[0] + '"/>' +
+    '<path d="M8 104 C24 72 64 60 100 64 C136 68 160 92 164 122 C154 150 126 164 92 164 C52 164 20 142 8 104 Z" fill="' + p[0] + '"/>' +
+    '<path d="M16 120 C40 126 54 124 76 122 C112 126 140 132 158 134 C146 154 122 164 92 164 C56 164 28 148 16 120 Z" fill="' + p[1] + '" stroke-width="3"/>' +
+    '<path d="M22 120 C44 128 66 126 86 116 C84 140 66 152 48 150 C36 144 26 134 22 120 Z" fill="#7f1d1d"/>' +
+    '<path d="M26 122 L34 134 L40 125 L48 138 L55 126 L63 136 L69 123 L77 130 L83 118 Z" fill="#fff" stroke-width="3"/><path d="M42 148 L48 139 L55 149 L62 139 L68 145 Z" fill="#fff" stroke-width="3"/>' +
+    '<path d="M108 98 C102 106 102 118 108 126 M120 98 C114 106 114 118 120 126 M132 100 C127 108 127 118 132 126" fill="none" stroke-width="4"/>' +
+    fmonShine('M36 90 C48 80 62 76 76 75') + fmonEye(66, 98, 11, -1, p[2]) +
+    '<path d="M134 82 L148 94 M138 92 L146 82" fill="none" stroke-width="3.5" opacity=".7"/>',
+  // めんだこん（メンダコ。みみの ような ひれ・スカートの ような あし）
+  mendako: (p) =>
+    '<path d="M52 74 C34 44 18 48 16 64 C16 80 34 92 54 94 Z M148 74 C166 44 182 48 184 64 C184 80 166 92 146 94 Z" fill="' + p[2] + '"/>' +
+    '<path d="M14 160 C22 120 38 62 100 60 C162 62 178 120 186 160 C188 174 172 180 164 170 C158 184 142 186 134 174 C126 188 110 188 100 176 C90 188 74 188 66 174 C58 186 42 184 36 170 C28 180 12 174 14 160 Z" fill="' + p[0] + '"/>' +
+    '<path d="M30 148 C64 166 136 166 170 148 C174 156 176 162 174 166 C168 162 164 160 162 160 C156 172 142 174 134 164 C124 176 110 176 100 166 C90 176 76 176 66 164 C58 174 44 172 38 160 C34 160 30 164 26 166 C24 160 26 154 30 148 Z" fill="' + p[1] + '" stroke="none" opacity=".75"/>' +
+    [[50, 158], [74, 164], [126, 164], [150, 158]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="#fff" stroke="none" opacity=".7"/>').join('') +
+    fmonShine('M52 104 C60 86 72 76 88 73') +
+    '<ellipse cx="74" cy="116" rx="15" ry="18" fill="#fff"/><ellipse cx="126" cy="116" rx="15" ry="18" fill="#fff"/><ellipse cx="77" cy="119" rx="10" ry="13" fill="' + FMON_INK + '" stroke="none"/><ellipse cx="123" cy="119" rx="10" ry="13" fill="' + FMON_INK + '" stroke="none"/><circle cx="73" cy="113" r="4.5" fill="#fff" stroke="none"/><circle cx="119" cy="113" r="4.5" fill="#fff" stroke="none"/>' +
+    '<path d="M58 92 L84 98 M142 92 L116 98" fill="none"/><ellipse cx="54" cy="136" rx="10" ry="6" fill="#fb7185" stroke="none" opacity=".7"/><ellipse cx="146" cy="136" rx="10" ry="6" fill="#fb7185" stroke="none" opacity=".7"/>' +
+    '<path d="M92 138 Q100 132 108 138" fill="none"/>',
+  // よろいグソク（ダイオウグソクムシ。かさなった よろい・たくさんの あし）
+  gusoku: (p) =>
+    [0, 1, 2, 3].map(i => '<path d="M' + (44 - i * 3) + ' ' + (106 + i * 18) + ' L' + (16 + i * 3) + ' ' + (122 + i * 19) + ' M' + (156 + i * 3) + ' ' + (106 + i * 18) + ' L' + (184 - i * 3) + ' ' + (122 + i * 19) + '" fill="none" stroke-width="12"/><path d="M' + (44 - i * 3) + ' ' + (106 + i * 18) + ' L' + (16 + i * 3) + ' ' + (122 + i * 19) + ' M' + (156 + i * 3) + ' ' + (106 + i * 18) + ' L' + (184 - i * 3) + ' ' + (122 + i * 19) + '" fill="none" stroke="' + p[1] + '" stroke-width="5"/>').join('') +
+    '<path d="M76 46 C64 22 46 14 28 20 M124 46 C136 22 154 14 172 20" fill="none" stroke-width="6"/>' +
+    '<path d="M66 162 L56 190 L84 180 L100 192 L116 180 L144 190 L134 162 Z" fill="' + p[1] + '"/>' +
+    [[152, 42], [132, 54], [112, 60], [92, 62]].map(([y, w], i) => '<path d="M' + (100 - w) + ' ' + (y + 8) + ' Q' + (100 - w) + ' ' + (y - 24) + ' 100 ' + (y - 28) + ' Q' + (100 + w) + ' ' + (y - 24) + ' ' + (100 + w) + ' ' + (y + 8) + ' Q100 ' + (y + 30) + ' ' + (100 - w) + ' ' + (y + 8) + ' Z" fill="' + (i % 2 ? p[0] : p[1]) + '"/>').join('') +
+    '<path d="M46 88 C44 50 68 34 100 34 C132 34 156 50 154 88 Q100 112 46 88 Z" fill="' + p[0] + '"/>' + fmonShine('M60 70 C64 56 74 48 88 45') +
+    '<path d="M54 80 L86 70 L88 88 Q68 92 54 80 Z M146 80 L114 70 L112 88 Q132 92 146 80 Z" fill="' + p[2] + '"/><path d="M62 80 L78 76 M138 80 L122 76" fill="none" stroke="#fff" stroke-width="4"/>' +
+    '<path d="M90 96 L94 106 M110 96 L106 106" fill="none"/>',
+  // 🏮 しんかいのぬし ちょうちんアンコウ（大きな くち・ひかる ちょうちん）
+  ankou: (p) =>
+    '<circle cx="42" cy="44" r="34" fill="' + p[3] + '" stroke="none" opacity=".28"/><circle cx="42" cy="44" r="24" fill="' + p[3] + '" stroke="none" opacity=".35"/>' +
+    '<path d="M108 62 C104 16 66 4 46 28" fill="none" stroke-width="12"/><path d="M108 62 C104 16 66 4 46 28" fill="none" stroke="' + p[0] + '" stroke-width="5"/>' +
+    '<circle cx="42" cy="44" r="15" fill="' + p[3] + '"/><path d="M34 40 Q36 34 42 33" fill="none" stroke="#fff" stroke-width="5"/>' +
+    '<path d="M158 108 C176 84 190 82 196 92 C190 106 190 126 198 142 C188 152 172 146 158 130 Z" fill="' + p[2] + '"/>' +
+    '<path d="M118 56 L128 32 L138 58 L152 42 L156 72 Z" fill="' + p[2] + '"/>' +
+    '<path d="M70 168 C60 184 48 190 36 188 C38 174 44 164 54 156 Z M132 166 C140 184 154 190 166 186 C164 172 156 162 146 154 Z" fill="' + p[2] + '"/>' +
+    '<path d="M12 120 C14 76 52 52 98 54 C144 56 170 84 168 120 C166 158 134 182 92 180 C44 180 12 158 12 120 Z" fill="' + p[0] + '"/>' +
+    [[138, 92, 7], [150, 112, 5], [130, 76, 4], [146, 134, 6], [72, 68, 4]].map(([x, y, r]) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + p[1] + '" stroke="none"/>').join('') +
+    '<path d="M16 116 C40 102 98 102 130 118 C130 152 104 170 72 168 C40 168 16 148 16 116 Z" fill="#3b0764"/>' +
+    '<path d="M34 156 Q72 138 110 158 Q94 168 72 168 Q48 168 34 156 Z" fill="#fb7185" stroke="none"/>' +
+    '<path d="M18 114 L28 136 L38 108 L50 134 L60 106 L73 136 L84 106 L96 134 L106 110 L116 130 L126 116" fill="#fff" stroke-width="4"/>' +
+    '<path d="M26 146 L36 130 L44 158 M54 164 L62 142 L72 168 M82 168 L92 144 L100 164 M108 158 L118 136 L124 144" fill="#fff" stroke-width="4"/>' +
+    '<path d="M16 116 C40 102 98 102 130 118" fill="none" stroke-width="6"/>' + fmonShine('M36 82 C48 72 62 67 76 66') +
+    fmonEye(60, 86, 12, 1, '#0ea5e9') + fmonEye(102, 86, 12, -1, '#0ea5e9') +
+    '<path d="M136 116 C156 108 164 124 156 142 C148 140 140 134 134 128 Z" fill="' + p[2] + '"/>',
+  // 🐋 ポン・おかあさんクジラ（なかま。たたかわない。p[3] が あれば リボン）
+  kujira: (p) =>
+    '<path d="M96 40 C96 22 84 14 72 20 M104 40 C104 22 116 14 128 20" fill="none" stroke="#7dd3fc" stroke-width="8"/>' +
+    '<path d="M150 124 C168 112 168 94 160 78 C176 76 184 84 184 92 C188 84 196 80 198 84 C200 112 184 142 158 152 Z" fill="' + p[0] + '"/>' +
+    '<path d="M16 124 C14 76 50 46 96 46 C142 46 166 82 164 122 C162 162 132 184 92 184 C46 184 18 164 16 124 Z" fill="' + p[0] + '"/>' +
+    '<path d="M18 136 C46 146 76 142 104 136 C128 132 148 136 160 144 C150 170 126 184 92 184 C50 184 22 166 18 136 Z" fill="' + p[1] + '" stroke-width="3"/>' +
+    '<path d="M44 150 C46 162 52 172 60 178 M66 150 C68 164 72 174 78 182 M90 146 C91 162 94 174 98 183" fill="none" stroke-width="3" opacity=".4"/>' +
+    '<path d="M112 142 C124 158 126 176 116 186 C102 180 94 166 96 148 Z" fill="' + p[2] + '"/>' + fmonShine('M36 96 C44 78 58 66 76 62') +
+    '<ellipse cx="50" cy="112" rx="9" ry="12" fill="' + FMON_INK + '" stroke="none"/><ellipse cx="98" cy="112" rx="9" ry="12" fill="' + FMON_INK + '" stroke="none"/><circle cx="53" cy="107" r="4" fill="#fff" stroke="none"/><circle cx="101" cy="107" r="4" fill="#fff" stroke="none"/>' +
+    '<ellipse cx="34" cy="128" rx="9" ry="6" fill="#fb7185" stroke="none" opacity=".65"/><ellipse cx="116" cy="128" rx="9" ry="6" fill="#fb7185" stroke="none" opacity=".65"/><path d="M62 126 Q74 138 86 126" fill="none"/>' +
+    (p[3] ? '<path d="M130 62 L108 46 L110 76 Z M130 62 L154 48 L150 78 Z" fill="' + p[3] + '"/><circle cx="130" cy="62" r="7" fill="' + p[3] + '"/>' : ''),
 };
 
 // key → [かたち, いろ（[からだ, こい色, アクセント, …]）, なまえ]
@@ -579,6 +673,14 @@ const FOREST_MONSTERS = {
   fm_uroko:     ['uroko', ['#f8fafc', '#bfdbfe', '#a5b4fc'], 'うろこぐもん'],
   fm_usu:       ['usu', ['#f1f5f9', '#94a3b8', '#fde047'], 'うすぐもん'],
   fm_sky_nushi: ['nyudo', ['#e2e8f0', '#f8fafc', '#d97706', '#facc15'], 'そらのぬし かみなりグリフォン'],
+  // 🌊 しんかいの うみ（あさい うみ・しずんだ ふね・しんかい）
+  fm_tatsu:     ['tatsu', ['#fbbf24', '#fef3c7', '#f97316'], 'たつのこん'],
+  fm_hari:      ['hari', ['#fcd34d', '#fffbeb', '#d97706'], 'ハリプク'],
+  fm_kabuto:    ['kabuto', ['#a16207', '#713f12', '#fde047'], 'カブトガニン'],
+  fm_same:      ['same', ['#64748b', '#f1f5f9', '#dc2626'], 'サメッチ'],
+  fm_mendako:   ['mendako', ['#fb7185', '#fda4af', '#f43f5e'], 'めんだこん'],
+  fm_gusoku:    ['gusoku', ['#c4b5fd', '#8b7bb8', '#1e1b4b'], 'よろいグソク'],
+  fm_kaitei_nushi: ['ankou', ['#4c3f78', '#7c6bb0', '#8b5cf6', '#fde047'], 'しんかいのぬし ちょうちんアンコウ'],
   // どうくつ・ぬし
   fm_golem:     ['golem', ['#a8a29e', '#78716c', '#22d3ee', '#4d7c0f'], 'いわゴーレム'],
   fm_nushi:     ['nushi', ['#5b3a1f', '#c8a27a', '#4d7c0f'], 'もりのぬし グランベア'],
@@ -597,7 +699,10 @@ const FOREST_MOBS = {
   // マグマの かざん（さばくの アジトが へいわに なると ヘリで いける）
   volcano: ['fm_maguma', 'fm_maguma2', 'fm_tokage', 'fm_tokage2', 'fm_hinotori'],  // そらの しろ（マグマの かざんが へいわに なると ききゅうで いける）。でる だんは SKY_ZONE_MOBS
   sky: ['fm_wata', 'fm_ame', 'fm_kiri', 'fm_hitsuji', 'fm_kousou', 'fm_suji', 'fm_uroko', 'fm_usu'],
+  // しんかいの うみ（そらの しろが へいわに なると うみべの せんすいかんで いける）。でる ふかさは KAITEI_ZONE_MOBS
+  kaitei: ['fm_tatsu', 'fm_hari', 'fm_kabuto', 'fm_same', 'fm_mendako', 'fm_gusoku'],
 };
+const KAITEI_ZONE_MOBS = { asai: ['fm_tatsu', 'fm_hari'], fune: ['fm_kabuto', 'fm_same'], fukai: ['fm_mendako', 'fm_gusoku'] };
 // ☁️ そらの しろは 高さで 3だん。ほんとうの 雲と おなじ 高さの だんに でる（下層雲は 下・中層雲は まんなか・上層雲は うえ）
 const SKY_ZONE_MOBS = { low: ['fm_wata', 'fm_ame', 'fm_kiri'], mid: ['fm_hitsuji', 'fm_kousou'], high: ['fm_suji', 'fm_uroko', 'fm_usu'] };
 const FOREST_MIMIC_KEY = 'fm_mimic', FOREST_UMI_KEY = 'fm_umi_nushi';
@@ -605,6 +710,7 @@ const FOREST_GUARD_KEY = 'fm_golem', FOREST_NUSHI_KEY = 'fm_nushi';
 const FOREST_KAGE_KEY = 'fm_kage', FOREST_LOCK_KEY = 'fm_lock';
 const FOREST_VOLCANO_KEY = 'fm_volcano_nushi';
 const FOREST_SKY_KEY = 'fm_sky_nushi', FOREST_SHIZUKU_KEY = 'fm_shizuku';
+const FOREST_KAITEI_KEY = 'fm_kaitei_nushi', FOREST_PON_KEY = 'fm_pon', FOREST_MAMA_KEY = 'fm_mama';
 Object.entries(FOREST_MONSTERS).forEach(([key, [shape, pal, name]]) => {
   CHARS[key] = (lv, fill, size, opts) => fmonSvg(size || 160, FMON_DRAW[shape](pal), opts && opts.silhouette);
   CHAR_NAME[key] = name;
@@ -615,6 +721,11 @@ CHAR_NAME[FOREST_LOCK_KEY] = 'ろうやの ロック';
 // 💧 しずく（そらの しろで ついてくる なかま。ずかんには のせない）
 CHARS[FOREST_SHIZUKU_KEY] = (lv, fill, size, opts) => fmonSvg(size || 160, FMON_DRAW.shizuku(['#7dd3fc', '#0284c7']), opts && opts.silhouette);
 CHAR_NAME[FOREST_SHIZUKU_KEY] = 'しずく';
+// 🐋 ポンと おかあさんクジラ（しんかいの うみ。ずかんには のせない）
+CHARS[FOREST_PON_KEY] = (lv, fill, size, opts) => fmonSvg(size || 160, FMON_DRAW.kujira(['#60a5fa', '#eff6ff', '#3b82f6']), opts && opts.silhouette);
+CHAR_NAME[FOREST_PON_KEY] = 'ポン';
+CHARS[FOREST_MAMA_KEY] = (lv, fill, size, opts) => fmonSvg(size || 160, FMON_DRAW.kujira(['#3b6fb5', '#e0f2fe', '#2b558f', '#f472b6']), opts && opts.silhouette);
+CHAR_NAME[FOREST_MAMA_KEY] = 'おかあさんクジラ';
 
 // 📖 ずかんの せつめい（たおすと 読める）
 const FOREST_MONSTER_INFO = {
@@ -679,6 +790,14 @@ const FOREST_MONSTER_INFO = {
   fm_uroko:     '「巻積雲（けんせきうん）」。魚の うろこの ような 白い 雲で、「うろこ雲」「いわし雲」とも いう。やく 7000mより 高い 上層雲。',
   fm_usu:       '「巻層雲（けんそううん）」。うすい きぬの ような 雲（うす雲）。太陽や 月の まわりに できる 光の わ「かさ」の もとに なる。上層雲。',
   fm_sky_nushi: '入道雲（積乱雲）の てっぺんに すむ そらのぬし。積乱雲は 積雲が たてに 大きく のびた 雲で、てっぺんは 13000mを こえる ことも ある。はげしい 雨や かみなりを ふらせる。',
+  // しんかいの うみ
+  fm_tatsu:     'タツノオトシゴの なかま。しっぽを かいそうに まきつけて ながされないように している。たまごは おとうさんが おなかの ふくろで そだてる。',
+  fm_hari:      'ハリセンボンの なかま。びっくりすると 水を すいこんで まんまるに ふくらむ。おこって いる わけでは ない らしい。',
+  fm_kabuto:    'カブトガニの なかま。おおむかしから すがたが ほとんど かわらないので「生きた 化石」と よばれる。',
+  fm_same:      'しずんだ ふねを なわばりに する サメ。とおくの においも かぎわける。じつは おばけが にがて。',
+  fm_mendako:   'しんかいに すむ メンダコの なかま。みみの ような ひれを ぱたぱたさせて およぐ。',
+  fm_gusoku:    'ダイオウグソクムシの なかま。ダンゴムシの しんせきで、よろいの ような からを きている。とても がまんづよい。',
+  fm_kaitei_nushi: 'まっくらな しんかいの ぬし。あたまの さきの ひかりで えものを さそう。ひとりぼっちが さみしくて、ドンドン 音を たてて いた。',
 };
 // ずかんの ならび と ばしょ
 const FOREST_DEX_ORDER = [
@@ -696,6 +815,8 @@ const FOREST_DEX_ORDER = [
   ...FOREST_MOBS.volcano.map(k => [k, 'マグマの かざん']),
   [FOREST_VOLCANO_KEY, 'マグマの かざん'],  ...FOREST_MOBS.sky.map(k => [k, 'そらの しろ']),
   [FOREST_SKY_KEY, 'そらの しろ'],
+  ...FOREST_MOBS.kaitei.map(k => [k, 'しんかいの うみ']),
+  [FOREST_KAITEI_KEY, 'しんかいの うみ'],
 ];
 
 // ============================================================
@@ -711,6 +832,7 @@ const FMON_CROWN_AT = {
   soldier: [100, 62], drone: [100, 74], light: [100, 30], maguma: [100, 62], tokage: [92, 54], hinotori: [100, 48],
   kani: [100, 104], kurage: [100, 62], hitode: [100, 30], utsubo: [92, 38], obake: [100, 54], hebi: [100, 50], hana: [100, 26], imomushi: [146, 68], chibidora: [100, 50],
   kumo: [112, 64], hitsuji: [96, 64], suji: [70, 80], uroko: [88, 70], usu: [100, 18],
+  tatsu: [104, 30], hari: [100, 58], kabuto: [88, 60], same: [74, 68], mendako: [100, 64], gusoku: [100, 38],
 };
 function fmonEvo(shape, pal) {
   const [x, y] = FMON_CROWN_AT[shape] || [100, 50];
@@ -785,6 +907,12 @@ const FOREST_EVOS = {
   fm_suji:      ['suji', ['#e0f2fe', '#a78bfa', '#f472b6'], 'ほうきぼし すじぐも'],
   fm_uroko:     ['uroko', ['#fef9c3', '#fde68a', '#f59e0b'], 'いわしぐも しょうぐん'],
   fm_usu:       ['usu', ['#fdf4ff', '#c084fc', '#f472b6'], 'にじの かさひめ'],
+  fm_tatsu:     ['tatsu', ['#2dd4bf', '#ccfbf1', '#a855f7'], 'りゅうぐうの たつ'],
+  fm_hari:      ['hari', ['#f472b6', '#fdf2f8', '#9333ea'], 'だいまんまる ハリプク'],
+  fm_kabuto:    ['kabuto', ['#b91c1c', '#450a0a', '#fde047'], 'いにしえの しょうぐんガニン'],
+  fm_same:      ['same', ['#1e3a8a', '#dbeafe', '#f59e0b'], 'キャプテン サメッチ'],
+  fm_mendako:   ['mendako', ['#c084fc', '#f5d0fe', '#ec4899'], 'めんだこひめ'],
+  fm_gusoku:    ['gusoku', ['#fde68a', '#d97706', '#7f1d1d'], 'おうごんグソク'],
 };
 Object.entries(FOREST_EVOS).forEach(([key, [shape, pal, name]]) => {
   CHARS[key + '_evo'] = (lv, fill, size, opts) => fmonSvg(size || 160, fmonEvo(shape, pal), opts && opts.silhouette);
@@ -845,5 +973,11 @@ Object.assign(FOREST_MONSTER_INFO, {
   fm_suji_evo:      'すじの しっぽが ほうきぼしの ように のびた。いちばん 高い 空を すいすい とぶ。',
   fm_uroko_evo:     'いわし雲の むれを ひきいる しょうぐん。うろこの かずは だれも かぞえきれない。',
   fm_usu_evo:       'うすい きぬを まとった おひめさま。うしろの「かさ」が にじいろに ひかる。',
+  fm_tatsu_evo:     'りゅうぐうじょうへの みちを しっている と いわれる。せなかの ひれが むらさきに ひかる。',
+  fm_hari_evo:      'いつもより もっと まんまるに ふくらんだ。ころがった ほうが およぐより はやい。',
+  fm_kabuto_evo:    'なんおくねんも まえの うみの はなしを してくれる。ただし とても ながい。',
+  fm_same_evo:      'しずんだ ふねの せんちょうに なった サメ。ふねの なかの そうじを まいにち かかさない。',
+  fm_mendako_evo:   'しんかいの おひめさま。くるくる まわると スカートが ふわっと ひろがる。',
+  fm_gusoku_evo:    'きんいろの よろいを まとった グソク。なにも たべなくても ずっと にこにこ している。',
 });
 FOREST_DEX_ORDER.push(...Object.keys(FOREST_EVOS).map(k => [k + '_evo', '✨ しんか']));

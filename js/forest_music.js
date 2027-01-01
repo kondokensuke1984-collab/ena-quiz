@@ -196,6 +196,16 @@ const FM_SONGS = {
       ['lead', 'r.16 r.16 r.16 r.8 E6.8  r.16 r.16 r.8 C#6.4 E6.4 D6.16', 0.45]],
     drums: ['k.......h...h...', 'k...h...h.h.h...'],
   },
+  // 🌊 しんかいの うみ：ゆらゆら ふしぎな 音（イ短調・オリジナル）
+  kaitei: {
+    bpm: 88, pad: 0.6, padUp: 12, bass: 'march', gain: 0.85,
+    chords: '| Am | F | C | G | Am | Dm | Em | Am |',
+    lead: [['bell',
+      'A5.4 C6.4 E6.8  F5.4 A5.4 C6.8  G5.4 C6.4 E6.6 D6.2  B5.8 G5.8 ' +
+      'A5.4 E6.4 C6.4 A5.4  F5.4 A5.4 D6.8  E6.6 D6.2 B5.4 G5.4  A5.16', 0.8],
+      ['horn', 'E5.16  C5.16  E5.16  D5.16  E5.16  F5.16  G5.8 E5.8  E5.16', 0.55]],
+    drums: ['k...............', 'k.......h.......'],
+  },
   // ❗ みはりに みつかった！
   alert: { bpm: 180, loop: false, lead: [['brass', 'C6.2 r.1 C6.2 r.1 C6.2 r.1 Eb6.10'], ['lead', 'G5.2 r.1 G5.2 r.1 G5.2 r.1 Bb5.10', 0.7]], drums: ['x..x..x.r.......'] },
   // 🚁 さくせん せいこう！（ファンファーレ。1かいだけ）
@@ -404,4 +414,20 @@ function fmToggle() {
   if (FM.on) { const w = FM.want; fmUnlock(); if (w) { FM.name = null; fmPlay(w); } }
   else { const w = FM.want; fmStop(); FM.want = w; }
   return FM.on;
+}
+
+/** 📡 ソナー「ピーン… コーン」（しんかいの うみ）。hit：なにか 見つけた ときは はねかえりが つよい */
+function fmSonar(hit) {
+  if (!FM.on) return;
+  const ctx = fmEnsure();
+  if (!ctx || ctx.state !== 'running') return;
+  const ping = (t, hz, v, len) => {
+    const g = ctx.createGain(); g.connect(FM.sfx);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    fmOsc('sine', hz, t, t + len + 0.02, g);
+  };
+  const t0 = ctx.currentTime + 0.02;
+  ping(t0, 1320, 0.3, 1.1);
+  if (hit) { ping(t0 + 0.5, 1320, 0.2, 0.9); ping(t0 + 0.62, 1760, 0.2, 1.1); }
+  else { ping(t0 + 0.6, 1320, 0.07, 0.8); }
 }

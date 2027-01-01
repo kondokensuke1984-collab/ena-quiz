@@ -132,17 +132,17 @@ function forestSkyFace(who) {
   if (who === 'luna') return '<svg viewBox="0 0 200 200"><text x="100" y="128" font-size="96" text-anchor="middle">🌈</text></svg><span>&nbsp;</span>';
   return CHARS[FOREST_SHIZUKU_KEY](6, 100, 88, {}) + '<span>しずく</span>';
 }
-function forestSkyTalk(lines, done, head) {
+function forestSkyTalk(lines, done, head, opt) {   // opt：{ face, cls }（しんかいの うみ から つかう）
   const old = document.getElementById('fz-brief');
   if (old) old.remove();
   forestHeld.length = 0;
   let i = 0;
   const w = document.createElement('div');
-  w.id = 'fz-brief'; w.className = 'sky';
+  w.id = 'fz-brief'; w.className = (opt && opt.cls) || 'sky';
   const show = () => {
     const [who, html] = lines[i];
     w.innerHTML = '<div class="fz-brief-box">' +
-      '<div class="fz-brief-face">' + forestSkyFace(who) + '</div>' +
+      '<div class="fz-brief-face">' + ((opt && opt.face) || forestSkyFace)(who) + '</div>' +
       '<div class="fz-brief-text"><div class="fz-brief-ch">' + (head || '☁️ そらの しろ') + '　' + (i + 1) + ' / ' + lines.length + '</div>' + html +
         '<div class="fz-brief-next">' + (i < lines.length - 1 ? 'タップで つぎへ ▶' : 'タップで とじる ▶') + '</div></div>' +
     '</div>';
