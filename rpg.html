@@ -402,7 +402,26 @@ const EXP_HIT = 10, EXP_WIN = 50;
 //   台帳の形はクイズ側（index.html の medalFirstCorrect / medalAward）と同じ。数を減らす処理は書かない。
 let MEDAL_MONTH = '202609';   // クエストの月。boot() の pickQuestMonth() が決める（森・タイムトライアルも この月）
 
-// ── クエストの月：その月の6日から新しい月にする（manifest にある月だけ。問題の数は見ない）──
+// ── クエストの はんい：つぎの テスト（4科演習・学力判定テスト。data/tests.json）に あわせる（2027-01-01 ケンさん）──
+//   テストの日までは その はんい、つぎの日からは もう1つ先の テストの はんい・月に 自動で かわる
+//   先の テストが まだ 入っていないときだけ、下の「6日から新しい月」で 決める（しぼりこみ なし）
+let NEXT_TEST = null;      // { name, date, month, covers }
+function questToday() {
+  const t = new URLSearchParams(location.search).get('today') || '';
+  if (QUEST_IS_LOCAL && /^\d{4}-\d{1,2}-\d{1,2}$/.test(t)) return t.split('-').map(x => x.padStart(2, '0')).join('-');
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function pickNextTest(tests, months) {
+  const qm = QUEST_IS_LOCAL ? new URLSearchParams(location.search).get('month') : null;   // ?month= で月を 決めたときは その月の テストだけ
+  const today = questToday();
+  // テストの日を クイズの画面で 直していたら（ena_test_<key>）その日に あわせる（js/moshi.js と 同じ）
+  const dateOf = x => { let v = ''; try { v = localStorage.getItem('ena_test_' + x.key) || ''; } catch (e) {} return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : x.date; };
+  return (tests || []).map(x => Object.assign({}, x, { date: dateOf(x) })).filter(x => !x.extra && /^(学力判定テスト|4科演習)/.test(x.name || '') && x.date >= today &&
+      months.includes(x.month) && (!qm || x.month === qm) && Array.isArray(x.covers) && x.covers.length)
+    .sort((a, b) => (a.date < b.date ? -1 : 1))[0] || null;
+}
+// ── クエストの月（先の テストが 無いとき）：その月の6日から新しい月にする（manifest にある月だけ。問題の数は見ない）──
 //   localhost だけ ?month=202610 で月を、?today=2026-10-06 で日付を差しかえて確かめられる
 const QUEST_SWITCH_DAY = 6;
 const QUEST_IS_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -426,18 +445,16 @@ function questSchool() {
   try { const s = (JSON.parse(localStorage.getItem('ena_school_v1') || 'null') || {}).school; return s === 'eikoh' || s === 'g2' || s === 'kenchiku' ? s : null; } catch (e) { return null; }
 }
 let SCHOOL_QUEST = null;   // 栄光・2年生の子の クエスト { label, months }（data/quest_schools.json）。null＝ena の月
-// あんりは、その月の「学力判定テスト」（data/tests.json）の範囲の単元だけを クエストにする（2026-11-11 ケンさん）
+// あんりは、つぎの テスト（NEXT_TEST）の範囲の単元だけを クエストにする（2026-11-11・2027-01-01 ケンさん）
 //   森（js/forest.js）は 自分の はんい（forest_units.json）のままにするので、しぼる前の 問題を QUESTIONS_ALL に とっておく
-let GAKUHAN_RANGE = null;  // { name, date, covers }。あんり以外・その月に テストが無いときは null
+let GAKUHAN_RANGE = null;  // { name, date, covers }。あんり以外・先の テストが無いときは null
 let QUESTIONS_ALL = null;
 async function applyGakuhanRange() {
   let player = null;
   try { player = (JSON.parse(localStorage.getItem('ena_island_save_v1') || '{}') || {}).player || null; } catch (e) {}
   if (player !== 'anri') return;
-  let tests = [];
-  try { tests = (await fetch('data/tests.json', { cache: 'no-cache' }).then(r => r.json())).tests || []; } catch (e) { return; }
-  const t = tests.filter(x => x.name === '学力判定テスト' && x.month === MEDAL_MONTH).sort((a, b) => (a.date < b.date ? 1 : -1))[0];
-  if (!t || !Array.isArray(t.covers) || !t.covers.length) return;
+  const t = NEXT_TEST;
+  if (!t) return;
   const inRange = k => { const su = SUBJECTS[k] || {}; return t.covers.includes(k) || (!!su.parent && t.covers.includes(su.parent)); };
   const qs = QUESTIONS.filter(q => inRange(q.subject));
   if (!qs.length) return;
@@ -807,7 +824,9 @@ async function boot() {
   } else {
     try {
       const man = await fetch('data/quest_months.json', { cache: 'no-cache' }).then(r => r.json());
-      MEDAL_MONTH = pickQuestMonth((man.months || []).map(x => x.month));
+      const months = (man.months || []).map(x => x.month);
+      try { NEXT_TEST = pickNextTest((await fetch('data/tests.json', { cache: 'no-cache' }).then(r => r.json())).tests, months); } catch (e) {}
+      MEDAL_MONTH = NEXT_TEST ? NEXT_TEST.month : pickQuestMonth(months);
     } catch (e) { MEDAL_MONTH = '202609'; }
     questMonths = [MEDAL_MONTH];
   }

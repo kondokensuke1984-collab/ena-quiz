@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Shell } from '../components/Shell';
 import { readJSON } from '../lib/storage';
+import { loadTests, testDate, type MoshiTest } from '../lib/moshi';
 
 // バトルタブ＝その月のクエスト（rpg.html）への入口。
-// クエストの月は rpg.html と同じルール：data/quest_months.json にある月のうち、その月の6日から新しい月。
+// クエストの月は rpg.html と同じルール：つぎの テスト（4科演習・学力判定テスト。当日まで）の月。
+// 先の テストが まだ 入っていないときだけ、data/quest_months.json にある月のうち、その月の6日から新しい月。
 const QUEST_SWITCH_DAY = 6;
 function questMonthNow(months: string[]): string | undefined {
   const d = new Date();
@@ -12,6 +14,13 @@ function questMonthNow(months: string[]): string | undefined {
     : d.getDate() < QUEST_SWITCH_DAY && !(d.getFullYear() === 2026 && (d.getMonth() === 10 || d.getMonth() === 11)) ? new Date(d.getFullYear(), d.getMonth() - 1, 1) : d;
   const target = t.getFullYear() + String(t.getMonth() + 1).padStart(2, '0');
   return months.filter((m) => m <= target).sort().pop();
+}
+
+function nextTestMonth(tests: MoshiTest[], months: string[]): string | undefined {
+  const d = new Date(), today = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  return tests
+    .filter((t) => !t.extra && /^(学力判定テスト|4科演習)/.test(t.name) && months.includes(t.month) && t.covers?.length && testDate(t).getTime() >= today)
+    .sort((a, b) => testDate(a).getTime() - testDate(b).getTime())[0]?.month;
 }
 
 export function BattleScreen() {
@@ -29,8 +38,9 @@ export function BattleScreen() {
     }
     fetch('/data/quest_months.json', { cache: 'no-cache' })
       .then((r) => r.json())
-      .then((man: { months?: { month: string }[] }) => {
-        const m = questMonthNow((man.months ?? []).map((x) => x.month));
+      .then(async (man: { months?: { month: string }[] }) => {
+        const months = (man.months ?? []).map((x) => x.month);
+        const m = nextTestMonth(await loadTests(), months) ?? questMonthNow(months);
         if (alive && m) setLabel(Number(m.slice(4, 6)) + '月の ');
       })
       .catch(() => {});
